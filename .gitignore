@@ -183,3 +183,5 @@ storage/*
 *.rar
 *.7z
 *.iso
+# La llibreria de la web sí que s'ha de pujar
+!assets/vendor/
