@@ -28,10 +28,10 @@ window.SITE = {
         { id: "android/menus", title: "Menús", desc: "Barra superior i navegació inferior", untested: true },
         { id: "android/cicle-de-vida", title: "Cicle de vida", desc: "Estats d'una Activity i d'un Fragment", untested: true },
         { id: "android/arquitectura", title: "Arquitectura", desc: "Separar la interfície de les dades", untested: true },
-        { id: "android/persistencia", title: "Persistència", desc: "Desar dades al dispositiu", pending: true },
+        { id: "android/persistencia", title: "Persistència", desc: "Desar dades al dispositiu", untested: true },
         { id: "android/recyclerview", title: "RecyclerView", desc: "Mostrar llistes llargues", untested: true },
         { id: "android/internet", title: "Connexió a Internet", desc: "Demanar dades a un servidor amb Retrofit", untested: true },
-        { id: "android/workmanager", title: "Repositori i WorkManager", desc: "Tasques en segon pla", pending: true },
+        { id: "android/workmanager", title: "Repositori i WorkManager", desc: "Tasques en segon pla", untested: true },
         { id: "android/disseny-ui", title: "Disseny d'interfície", desc: "Material Design: colors, lletra i accessibilitat", untested: true },
         { id: "android/components", title: "Components", desc: "Botons, targetes, diàlegs i camps de text", untested: true }
       ]
