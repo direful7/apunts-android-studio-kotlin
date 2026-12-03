@@ -102,6 +102,8 @@ class MainActivity : AppCompatActivity() {
 
 ### L'alternativa: view binding
 
+Tens l'explicació completa al tema [View binding](#/android/view-binding).
+
 El codi anterior fa servir `findViewById`, que és vàlid. La documentació oficial recomana **view binding** en la majoria de casos: genera una classe per a cada layout, amb una propietat per a cada vista que té `id`. Així no et pots equivocar d'`id` ni de tipus.
 
 Per activar-lo, afegeix això a `app/build.gradle.kts` i sincronitza el projecte.

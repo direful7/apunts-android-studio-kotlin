@@ -22,17 +22,18 @@ window.SITE = {
         { id: "android/android-studio", title: "Android Studio", desc: "L'entorn de treball i l'emulador", untested: true },
         { id: "android/primera-app", title: "Primera app", desc: "Estructura d'un projecte i execució", untested: true },
         { id: "android/layouts-xml", title: "Layouts amb XML", desc: "Dibuixar pantalles i connectar-les amb Kotlin", untested: true },
+        { id: "android/view-binding", title: "View binding", desc: "Accedir a les vistes sense findViewById", untested: true },
         { id: "android/fragments", title: "Fragments", desc: "Parts reutilitzables d'una pantalla", untested: true },
         { id: "android/navegacio", title: "Navegació", desc: "Passar d'una pantalla a una altra", untested: true },
-        { id: "android/menus", title: "Menús", desc: "Barra superior i navegació inferior", pending: true },
+        { id: "android/menus", title: "Menús", desc: "Barra superior i navegació inferior", untested: true },
         { id: "android/cicle-de-vida", title: "Cicle de vida", desc: "Estats d'una Activity i d'un Fragment", untested: true },
         { id: "android/arquitectura", title: "Arquitectura", desc: "Separar la interfície de les dades", pending: true },
         { id: "android/persistencia", title: "Persistència", desc: "Desar dades al dispositiu", pending: true },
-        { id: "android/recyclerview", title: "RecyclerView", desc: "Mostrar llistes llargues", pending: true },
+        { id: "android/recyclerview", title: "RecyclerView", desc: "Mostrar llistes llargues", untested: true },
         { id: "android/internet", title: "Connexió a Internet", desc: "Demanar dades a un servidor", pending: true },
         { id: "android/workmanager", title: "Repositori i WorkManager", desc: "Tasques en segon pla", pending: true },
         { id: "android/disseny-ui", title: "Disseny d'interfície", desc: "Colors, temes i accessibilitat", pending: true },
-        { id: "android/components", title: "Components", desc: "Botons, targetes, diàlegs i camps de text", pending: true }
+        { id: "android/components", title: "Components", desc: "Botons, targetes, diàlegs i camps de text", untested: true }
       ]
     },
     {
