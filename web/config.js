@@ -1,0 +1,48 @@
+// Menú de la web. Per afegir un tema:
+//   1. Crea contingut/<carpeta>/<nom>.md a partir de plantilla.md
+//   2. Afegeix aquí una línia amb id "<carpeta>/<nom>"
+// pending: el tema encara no està escrit.
+// untested: els exemples encara no s'han provat a Android Studio.
+window.SITE = {
+  sections: [
+    {
+      id: "kotlin",
+      title: "Kotlin",
+      pages: [
+        { id: "kotlin/fonaments", title: "Fonaments", desc: "Variables, tipus, condicions i bucles", untested: true },
+        { id: "kotlin/funcions", title: "Funcions", desc: "Reutilitzar codi amb paràmetres i resultats", untested: true },
+        { id: "kotlin/classes-objectes", title: "Classes i objectes", desc: "Agrupar dades i comportament", untested: true },
+        { id: "kotlin/colleccions", title: "Col·leccions", desc: "Llistes, conjunts i mapes", untested: true }
+      ]
+    },
+    {
+      id: "android",
+      title: "Android amb XML",
+      pages: [
+        { id: "android/android-studio", title: "Android Studio", desc: "L'entorn de treball i l'emulador", untested: true },
+        { id: "android/primera-app", title: "Primera app", desc: "Estructura d'un projecte i execució", untested: true },
+        { id: "android/layouts-xml", title: "Layouts amb XML", desc: "Dibuixar pantalles i connectar-les amb Kotlin", untested: true },
+        { id: "android/fragments", title: "Fragments", desc: "Parts reutilitzables d'una pantalla", untested: true },
+        { id: "android/navegacio", title: "Navegació", desc: "Passar d'una pantalla a una altra", untested: true },
+        { id: "android/menus", title: "Menús", desc: "Barra superior i navegació inferior", pending: true },
+        { id: "android/cicle-de-vida", title: "Cicle de vida", desc: "Estats d'una Activity i d'un Fragment", untested: true },
+        { id: "android/arquitectura", title: "Arquitectura", desc: "Separar la interfície de les dades", pending: true },
+        { id: "android/persistencia", title: "Persistència", desc: "Desar dades al dispositiu", pending: true },
+        { id: "android/recyclerview", title: "RecyclerView", desc: "Mostrar llistes llargues", pending: true },
+        { id: "android/internet", title: "Connexió a Internet", desc: "Demanar dades a un servidor", pending: true },
+        { id: "android/workmanager", title: "Repositori i WorkManager", desc: "Tasques en segon pla", pending: true },
+        { id: "android/disseny-ui", title: "Disseny d'interfície", desc: "Colors, temes i accessibilitat", pending: true },
+        { id: "android/components", title: "Components", desc: "Botons, targetes, diàlegs i camps de text", pending: true }
+      ]
+    },
+    {
+      id: "consulta",
+      title: "Consulta",
+      pages: [
+        { id: "consulta/codi", title: "Fragments de codi", desc: "Tots els exemples en una sola pàgina", auto: "code" },
+        { id: "consulta/exercicis", title: "Exercicis", desc: "Practica i comprova la solució" },
+        { id: "consulta/recursos", title: "Recursos públics", desc: "Presentacions i documentació oficial" }
+      ]
+    }
+  ]
+};

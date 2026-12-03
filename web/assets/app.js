@@ -1,0 +1,425 @@
+(function () {
+  "use strict";
+
+  const SITE = window.SITE;
+  const pages = SITE.sections.flatMap(s => s.pages.map(p => Object.assign({ section: s }, p)));
+  const byId = new Map(pages.map(p => [p.id, p]));
+  const cache = new Map();
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const main = $("main");
+  const side = $(".side");
+  const toc = $(".toc");
+  const scrim = $(".scrim");
+  const menuBtn = $(".menu-btn");
+  const dialog = $("dialog.search");
+  const input = $("input", dialog);
+  const results = $(".results", dialog);
+  const status = $(".search-status", dialog);
+
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const fold = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const slugify = s => fold(s).replace(/·/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "apartat";
+  const unique = used => text => {
+    const base = slugify(text);
+    const n = used.get(base) || 0;
+    used.set(base, n + 1);
+    return n ? base + "-" + (n + 1) : base;
+  };
+  const LANG_NAMES = { kotlin: "Kotlin", xml: "XML", text: "Text", bash: "Terminal" };
+
+  async function load(id) {
+    if (cache.has(id)) return cache.get(id);
+    let text;
+    if (window.CONTENT && window.CONTENT[id] !== undefined) {
+      text = window.CONTENT[id];
+    } else {
+      const res = await fetch("contingut/" + id + ".md", { cache: "no-cache" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      text = await res.text();
+    }
+    cache.set(id, text);
+    return text;
+  }
+
+  /* ---------- Menú ---------- */
+  function buildMenu() {
+    side.innerHTML = '<ul><li><a class="home" href="#/" data-id="">Inici</a></li></ul>' +
+      SITE.sections.map(s =>
+        '<div data-section="' + s.id + '"><h2>' + esc(s.title) + "</h2><ul>" +
+        s.pages.map(p =>
+          '<li><a href="#/' + p.id + '" data-id="' + p.id + '"' + (p.pending ? ' class="pending"' : "") + ">" +
+          "<span>" + esc(p.title) + "</span>" + (p.pending ? '<span class="tag">Pendent</span>' : "") + "</a></li>"
+        ).join("") + "</ul></div>"
+      ).join("");
+  }
+
+  function setMenu(open) {
+    side.classList.toggle("open", open);
+    scrim.hidden = !open;
+    menuBtn.setAttribute("aria-expanded", String(open));
+  }
+
+  /* ---------- Codi ---------- */
+  function codeBlock(code, lang) {
+    const box = document.createElement("div");
+    box.className = "code";
+    box.dataset.lang = lang;
+    box.innerHTML = '<div class="code-head"><span>' + esc(LANG_NAMES[lang] || lang) +
+      '</span><button type="button" class="copy">Copia</button></div><pre><code>' +
+      window.colorize(code, lang) + "</code></pre>";
+    return box;
+  }
+
+  async function copy(button) {
+    const text = button.closest(".code").querySelector("code").textContent;
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } catch (e) {
+      const area = document.createElement("textarea");
+      area.value = text;
+      document.body.appendChild(area);
+      area.select();
+      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      area.remove();
+    }
+    button.textContent = ok ? "Copiat" : "No s'ha pogut copiar";
+    setTimeout(() => { button.textContent = "Copia"; }, 1800);
+  }
+
+  /* ---------- Pàgines ---------- */
+  function renderMarkdown(md) {
+    const doc = document.createElement("div");
+    doc.innerHTML = window.marked.parse(md);
+    const nextSlug = unique(new Map());
+    doc.querySelectorAll("h2, h3").forEach(h => { h.id = nextSlug(h.textContent); });
+    doc.querySelectorAll("pre > code").forEach(code => {
+      const lang = (code.className.match(/language-(\w+)/) || [])[1] || "text";
+      code.parentElement.replaceWith(codeBlock(code.textContent.replace(/\n$/, ""), lang));
+    });
+    doc.querySelectorAll("table").forEach(table => {
+      const wrap = document.createElement("div");
+      wrap.className = "table-wrap";
+      table.replaceWith(wrap);
+      wrap.appendChild(table);
+    });
+    doc.querySelectorAll('a[href^="http"]').forEach(a => { a.target = "_blank"; a.rel = "noopener noreferrer"; });
+    return doc;
+  }
+
+  function pager(page) {
+    const i = pages.findIndex(p => p.id === page.id);
+    const link = (p, cls, label) => p
+      ? '<a class="' + cls + '" href="#/' + p.id + '"><small>' + label + "</small>" + esc(p.title) + "</a>" : "";
+    return '<nav class="pager" aria-label="Tema anterior i següent">' +
+      link(pages[i - 1], "prev", "Anterior") + link(pages[i + 1], "next", "Següent") + "</nav>";
+  }
+
+  function shell(page) {
+    return '<article class="doc" data-section="' + page.section.id + '">' +
+      '<p class="crumbs"><a href="#/">Inici</a> / ' + esc(page.section.title) + "</p>" +
+      '<div class="body"></div>' + pager(page) + "</article>";
+  }
+
+  function buildToc(page, body) {
+    const heads = [...body.querySelectorAll("h2, h3")];
+    toc.innerHTML = "";
+    if (heads.length < 2) return;
+    const items = heads.map(h =>
+      '<li><a class="' + h.tagName.toLowerCase() + '" href="#/' + page.id + "?h=" + h.id + '" data-h="' + h.id + '">' +
+      esc(h.textContent) + "</a></li>").join("");
+    toc.innerHTML = "<p>En aquesta pàgina</p><ul>" + items + "</ul>";
+    const inline = document.createElement("details");
+    inline.className = "toc-inline";
+    inline.innerHTML = "<summary>En aquesta pàgina</summary><ul>" + items + "</ul>";
+    const h1 = body.querySelector("h1");
+    const after = h1 && h1.nextElementSibling && h1.nextElementSibling.tagName === "P" ? h1.nextElementSibling : h1;
+    if (after) after.after(inline); else body.prepend(inline);
+  }
+
+  function spy() {
+    const links = toc.querySelectorAll("a");
+    if (!links.length) return;
+    let current = links[0].dataset.h;
+    main.querySelectorAll(".body h2, .body h3").forEach(h => {
+      if (h.getBoundingClientRect().top < 140) current = h.id;
+    });
+    links.forEach(a => a.classList.toggle("active", a.dataset.h === current));
+  }
+
+  async function renderPage(page) {
+    main.innerHTML = shell(page);
+    const body = $(".body", main);
+    if (page.auto === "code") {
+      await renderCodeIndex(body);
+    } else {
+      const doc = renderMarkdown(await load(page.id));
+      body.append(...doc.childNodes);
+    }
+    buildToc(page, body);
+    if (page.untested) {
+      const note = document.createElement("p");
+      note.className = "note";
+      note.textContent = "Exemples pendents de provar a Android Studio.";
+      const h1 = body.querySelector("h1");
+      const lead = h1.nextElementSibling && h1.nextElementSibling.tagName === "P" ? h1.nextElementSibling : h1;
+      lead.after(note);
+    }
+    spy();
+  }
+
+  async function renderCodeIndex(body) {
+    body.innerHTML = "<h1>Fragments de codi</h1><p>Tots els exemples dels apunts, ordenats per tema.</p>" +
+      '<div class="filters" role="group" aria-label="Llenguatge">' +
+      '<button type="button" data-f="" aria-pressed="true">Tots</button>' +
+      '<button type="button" data-f="kotlin" aria-pressed="false">Kotlin</button>' +
+      '<button type="button" data-f="xml" aria-pressed="false">XML</button></div>';
+    for (const page of pages.filter(p => !p.auto && !p.pending)) {
+      const doc = renderMarkdown(await load(page.id));
+      const blocks = [...doc.querySelectorAll(".code")];
+      if (!blocks.length) continue;
+      const group = document.createElement("section");
+      group.innerHTML = "<h2>" + esc(page.title) + "</h2>";
+      let heading = null, title = null;
+      doc.querySelectorAll("h2, h3, .code").forEach(el => {
+        if (!el.classList.contains("code")) { heading = el; return; }
+        const item = document.createElement("div");
+        item.className = "snippet";
+        item.dataset.lang = el.dataset.lang;
+        if (heading && heading !== title) {
+          const h = document.createElement("p");
+          h.innerHTML = '<a href="#/' + page.id + "?h=" + heading.id + '">' + esc(heading.textContent) + "</a>";
+          item.appendChild(h);
+          title = heading;
+        }
+        item.appendChild(el);
+        group.appendChild(item);
+      });
+      group.querySelector("h2").id = slugify(page.title);
+      body.appendChild(group);
+    }
+    $(".filters", body).addEventListener("click", e => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      body.querySelectorAll(".filters button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      body.querySelectorAll(".snippet").forEach(s => { s.hidden = !!btn.dataset.f && s.dataset.lang !== btn.dataset.f; });
+      body.querySelectorAll("section").forEach(g => { g.hidden = !g.querySelector(".snippet:not([hidden])"); });
+    });
+  }
+
+  /* ---------- Portada ---------- */
+  const DEMO = [
+    ["root", '<LinearLayout\n    xmlns:android="http://schemas.android.com/apk/res/android"\n    android:layout_width="match_parent"\n    android:layout_height="match_parent"\n    android:orientation="vertical">', "<strong>LinearLayout</strong> col·loca els elements un sota l'altre."],
+    ["text", '    <TextView\n        android:layout_width="wrap_content"\n        android:layout_height="wrap_content"\n        android:text="Com et dius?" />', "<strong>TextView</strong> mostra un text que l'usuari no pot editar."],
+    ["input", '    <EditText\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"\n        android:hint="El teu nom" />', "<strong>EditText</strong> és un camp on l'usuari escriu."],
+    ["button", '    <Button\n        android:layout_width="wrap_content"\n        android:layout_height="wrap_content"\n        android:text="Saludar" />', "<strong>Button</strong> fa una acció quan es prem."]
+  ];
+
+  function renderHome() {
+    const code = DEMO.map(([key, xml]) =>
+      '<button type="button" class="demo-block" data-el="' + key + '">' + window.colorize(xml, "xml") + "</button>").join("") +
+      '<div class="demo-block">' + window.colorize("</LinearLayout>", "xml") + "</div>";
+    main.innerHTML = '<div class="home">' +
+      "<h1>Apunts d'Android Studio amb Kotlin</h1>" +
+      '<p class="lead">Teoria curta i codi clar: per a què serveix cada cosa, com funciona i com s\'escriu.</p>' +
+      '<figure class="demo"><div class="demo-code">' + code + "</div>" +
+      '<div class="demo-screen"><div class="phone"><div class="root-area" data-el="root">' +
+      '<button type="button" class="widget" data-el="text">Com et dius?</button>' +
+      '<button type="button" class="widget input" data-el="input">El teu nom</button>' +
+      '<button type="button" class="widget button" data-el="button">Saludar</button>' +
+      "</div></div></div>" +
+      '<figcaption aria-live="polite">Toca el codi o la pantalla per veure què dibuixa cada part.</figcaption></figure>' +
+      '<div class="index">' + SITE.sections.map(s =>
+        '<section data-section="' + s.id + '"><h2>' + esc(s.title) + "</h2><ul>" + s.pages.map(p =>
+          '<li><a href="#/' + p.id + '"><strong>' + esc(p.title) + "</strong><span>" + esc(p.desc) + "</span>" +
+          (p.pending ? '<span class="tag">Pendent</span>' : "") + "</a></li>").join("") + "</ul></section>"
+      ).join("") + "</div>" +
+      "<footer>Apunts redactats amb paraules pròpies. Els enllaços porten a fonts públiques oficials.</footer></div>";
+    toc.innerHTML = "";
+
+    const demo = $(".demo", main);
+    const caption = $("figcaption", demo);
+    const select = key => {
+      demo.querySelectorAll("[data-el]").forEach(el => el.classList.toggle("on", el.dataset.el === key));
+      caption.innerHTML = DEMO.find(d => d[0] === key)[2];
+    };
+    const pick = e => {
+      const el = e.target.closest("[data-el]");
+      if (el) select(el.dataset.el);
+    };
+    demo.addEventListener("click", pick);
+    demo.addEventListener("mouseover", pick);
+    demo.addEventListener("focusin", pick);
+  }
+
+  /* ---------- Rutes ---------- */
+  let shown = null;
+
+  function scrollToHeading(id) {
+    const el = id && document.getElementById(id);
+    if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
+  }
+
+  async function route() {
+    const [path, query] = location.hash.replace(/^#\/?/, "").split("?");
+    const heading = new URLSearchParams(query || "").get("h");
+    setMenu(false);
+    if (dialog.open) dialog.close();
+    side.querySelectorAll("a").forEach(a => {
+      if (a.dataset.id === path) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+
+    $(".shell").classList.toggle("is-home", !path);
+
+    if (shown !== path) {
+      shown = path;
+      const page = byId.get(path);
+      try {
+        if (!path) renderHome();
+        else if (page) await renderPage(page);
+        else {
+          toc.innerHTML = "";
+          main.innerHTML = '<article class="doc"><h1>Aquesta pàgina no existeix</h1><p><a href="#/">Torna a l\'inici</a> o fes servir el cercador.</p></article>';
+        }
+      } catch (err) {
+        toc.innerHTML = "";
+        shown = null;
+        main.innerHTML = '<article class="doc"><h1>No s\'ha pogut carregar el tema</h1><p>' +
+          (location.protocol === "file:"
+            ? "Has obert el fitxer directament. Obre un terminal a la carpeta de la web, executa <code>python -m http.server</code> i visita <code>http://localhost:8000</code>."
+            : "Comprova que el fitxer existeix a <code>contingut/</code> i torna a carregar la pàgina.") + "</p></article>";
+      }
+      document.title = (page ? page.title + " | " : "") + "Apunts d'Android Studio amb Kotlin";
+    }
+    scrollToHeading(heading);
+  }
+
+  /* ---------- Cercador ---------- */
+  let index = null;
+  let selected = 0;
+
+  const plain = s => s.replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/<\/?(details|summary)[^>]*>/g, "").replace(/[`*]/g, "");
+
+  async function buildIndex() {
+    const entries = [];
+    for (const page of pages.filter(p => !p.auto)) {
+      let md;
+      try { md = await load(page.id); } catch (e) { continue; }
+      const nextSlug = unique(new Map());
+      let entry = { page, heading: "", slug: "", text: page.desc + " " };
+      let inCode = false;
+      for (const line of md.split("\n")) {
+        if (line.startsWith("```")) { inCode = !inCode; continue; }
+        const m = !inCode && line.match(/^(#{2,3})\s+(.*)$/);
+        if (m) {
+          entries.push(entry);
+          const heading = plain(m[2]).trim();
+          entry = { page, heading, slug: nextSlug(heading), text: "" };
+        } else if (!line.startsWith("# ")) {
+          entry.text += (inCode ? line : plain(line)) + " ";
+        }
+      }
+      entries.push(entry);
+    }
+    return entries;
+  }
+
+  function excerpt(text, terms) {
+    const folded = fold(text);
+    const at = Math.max(0, Math.min(...terms.map(t => folded.indexOf(t)).filter(i => i >= 0), folded.length));
+    const start = at >= text.length ? 0 : Math.max(0, at - 40);
+    const part = text.slice(start, start + 120);
+    const low = fold(part);
+    let out = "", i = 0;
+    while (i < part.length) {
+      const term = terms.find(t => low.startsWith(t, i));
+      if (term) { out += "<mark>" + esc(part.slice(i, i + term.length)) + "</mark>"; i += term.length; }
+      else { out += esc(part[i]); i += 1; }
+    }
+    return (start ? "…" : "") + out + (start + 120 < text.length ? "…" : "");
+  }
+
+  async function search() {
+    const terms = fold(input.value).split(/\s+/).filter(Boolean);
+    if (!terms.length) { results.innerHTML = ""; status.textContent = "Escriu una paraula o un tros de codi."; return; }
+    index = index || buildIndex();
+    const entries = await index;
+    if (terms.join() !== fold(input.value).split(/\s+/).filter(Boolean).join()) return;
+    const found = entries.map(e => {
+      const title = fold(e.page.title + " " + e.heading);
+      const all = title + " " + fold(e.text);
+      if (!terms.every(t => all.includes(t))) return null;
+      return { e, score: terms.filter(t => title.includes(t)).length };
+    }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 20);
+
+    status.textContent = found.length
+      ? (found.length === 1 ? "1 resultat" : found.length + " resultats")
+      : "Cap resultat. Prova amb una paraula més curta.";
+    results.innerHTML = found.map(({ e }) =>
+      '<li><a href="#/' + e.page.id + (e.slug ? "?h=" + e.slug : "") + '"><strong>' + esc(e.page.title) + "</strong>" +
+      (e.heading ? ": " + esc(e.heading) : "") + "<small>" + excerpt(e.text.trim(), terms) + "</small></a></li>").join("");
+    selected = 0;
+    mark();
+  }
+
+  function mark() {
+    const links = results.querySelectorAll("a");
+    links.forEach((a, i) => a.classList.toggle("sel", i === selected));
+    if (links[selected]) links[selected].scrollIntoView({ block: "nearest" });
+  }
+
+  function openSearch() {
+    setMenu(false);
+    if (!dialog.open) dialog.showModal();
+    input.select();
+    search();
+  }
+
+  /* ---------- Esdeveniments ---------- */
+  document.addEventListener("click", e => {
+    if (e.target.closest(".copy")) copy(e.target.closest(".copy"));
+    const skip = e.target.closest(".skip");
+    if (skip) { e.preventDefault(); main.focus(); }
+    const link = e.target.closest('a[href^="#/"]');
+    if (link) {
+      if (dialog.open) dialog.close();
+      setMenu(false);
+      if (link.getAttribute("href") === location.hash) route();
+    }
+  });
+  menuBtn.addEventListener("click", () => setMenu(!side.classList.contains("open")));
+  scrim.addEventListener("click", () => setMenu(false));
+  $(".search-trigger").addEventListener("click", openSearch);
+  $(".search-close", dialog).addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
+  input.addEventListener("input", search);
+  input.addEventListener("keydown", e => {
+    const links = results.querySelectorAll("a");
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      selected = Math.max(0, Math.min(links.length - 1, selected + (e.key === "ArrowDown" ? 1 : -1)));
+      mark();
+    } else if (e.key === "Enter" && links[selected]) {
+      e.preventDefault();
+      links[selected].click();
+    }
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") setMenu(false);
+    const typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
+    if ((e.key === "/" && !typing) || (e.key === "k" && (e.ctrlKey || e.metaKey))) { e.preventDefault(); openSearch(); }
+  });
+  $(".theme-btn").addEventListener("click", () => {
+    const root = document.documentElement;
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("tema", root.dataset.theme); } catch (e) { /* sense emmagatzematge */ }
+  });
+  window.addEventListener("scroll", spy, { passive: true });
+  window.addEventListener("hashchange", route);
+
+  buildMenu();
+  route();
+})();

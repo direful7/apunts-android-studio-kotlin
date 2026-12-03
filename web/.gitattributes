@@ -1,0 +1,7 @@
+# Finals de línia iguals (LF) a qualsevol ordinador
+* text=auto eol=lf
+
+# Fitxers binaris: Git no els ha de convertir
+*.woff binary
+*.woff2 binary
+*.png binary

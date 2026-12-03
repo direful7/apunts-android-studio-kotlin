@@ -1,0 +1,185 @@
+# Originals de classe: no es publiquen mai
+*.pdf
+*.ppt
+*.pptx
+*.doc
+*.docx
+*.odt
+*.odp
+*.zip
+
+# Dades sensibles d'Android
+local.properties
+google-services.json
+*.jks
+*.keystore
+.env
+
+# Fitxers del sistema
+.DS_Store
+Thumbs.db
+__pycache__/
+
+# ==========================================
+# 1. SECRETOS, CLAVES Y VARIABLES DE ENTORNO
+# ==========================================
+.env
+.env.*
+!.env.example
+*.env
+secrets.*
+*secret*
+*credential*
+credentials.json
+service-account.json
+firebase-adminsdk*.json
+client_secret*.json
+wp-config.php
+settings.local.php
+application-local.yml
+appsettings.Development.json
+
+# ==========================================
+# 2. CERTIFICADOS Y CLAVES CRIPTOGRÁFICAS
+# ==========================================
+*.pem
+*.key
+*.crt
+*.cer
+*.pfx
+*.p12
+*.jks
+*.keystore
+*.ppk
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+*.gpg
+*.asc
+
+# ==========================================
+# 3. BASES DE DATOS Y DATOS SENSIBLES
+# ==========================================
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+*.mdb
+*.dump
+*.bak
+dumps/
+backups/
+
+# ==========================================
+# 4. DEPENDENCIAS Y GESTORES DE PAQUETES
+# ==========================================
+node_modules/
+jspm_packages/
+bower_components/
+vendor/
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.gradle/
+.m2/
+Pods/
+
+# ==========================================
+# 5. COMPILADOS, BUILDS Y DISTRIBUCIÓN
+# ==========================================
+dist/
+build/
+out/
+target/
+bin/
+obj/
+release/
+debug/
+.next/
+.nuxt/
+.output/
+.vercel/
+.netlify/
+*.exe
+*.dll
+*.so
+*.dylib
+*.o
+*.a
+*.class
+*.jar
+*.war
+*.apk
+*.ipa
+*.aab
+
+# ==========================================
+# 6. INFRAESTRUCTURA Y DESPLIEGUE LOCAL
+# ==========================================
+.terraform/
+*.tfstate
+*.tfstate.*
+.vagrant/
+.docker/
+docker-compose.override.yml
+.aws/
+.kube/
+
+# ==========================================
+# 7. LOGS, CACHÉ Y ARCHIVOS TEMPORALES
+# ==========================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.cache/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+coverage/
+.nyc_output/
+.pytest_cache/
+
+# ==========================================
+# 8. SISTEMA OPERATIVO Y EDITORES (IDEs)
+# ==========================================
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.iml
+*.suo
+*.user
+*.code-workspace
+.project
+.classpath
+.settings/
+
+# ==========================================
+# 9. ARCHIVOS DE USUARIO Y MULTIMEDIA PESADA
+# ==========================================
+uploads/
+media/
+storage/*
+!storage/.gitkeep
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+*.iso

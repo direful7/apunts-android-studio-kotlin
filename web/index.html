@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apunts d'Android Studio amb Kotlin</title>
+  <meta name="description" content="Apunts de desenvolupament d'apps Android amb Kotlin i XML: teoria curta i exemples de codi.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    try { var t = localStorage.getItem('tema'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#contingut">Salta al contingut</a>
+
+  <header class="top">
+    <button type="button" class="icon-btn menu-btn" aria-label="Menú" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="#/">
+      <img src="assets/favicon.svg" alt="" width="28" height="28">
+      <span>Apunts Android</span>
+    </a>
+    <button type="button" class="search-trigger" aria-label="Cerca">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Cerca codi o teoria</span>
+      <kbd>/</kbd>
+    </button>
+    <button type="button" class="icon-btn theme-btn" aria-label="Canvia entre tema clar i fosc">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" class="fill"/></svg>
+    </button>
+  </header>
+
+  <div class="shell">
+    <nav id="menu" class="side" aria-label="Temes"></nav>
+    <div class="scrim" hidden></div>
+    <main id="contingut" tabindex="-1"></main>
+    <aside class="toc" aria-label="En aquesta pàgina"></aside>
+  </div>
+
+  <dialog class="search" aria-label="Cerca">
+    <div class="search-head">
+      <input type="search" placeholder="Per exemple: findViewById, val, LinearLayout" aria-label="Text a cercar" autocomplete="off" spellcheck="false">
+      <button type="button" class="search-close">Tanca</button>
+    </div>
+    <p class="search-status" aria-live="polite"></p>
+    <ul class="results"></ul>
+  </dialog>
+
+  <noscript><p style="padding:2rem">Cal activar JavaScript per veure els apunts.</p></noscript>
+
+  <script src="config.js"></script>
+  <script src="assets/vendor/marked.umd.js"></script>
+  <script src="assets/colors.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

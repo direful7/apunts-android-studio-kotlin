@@ -1,0 +1,47 @@
+# Apunts d'Android Studio amb Kotlin
+
+Apunts de desenvolupament d'apps Android amb Kotlin i vistes XML: teoria curta i exemples de codi, en forma de web amb menú i cercador.
+
+## Veure la web a l'ordinador
+
+Des d'aquesta carpeta:
+
+```bash
+python -m http.server
+```
+
+Després obre `http://localhost:8000`. Obrir `index.html` amb doble clic no carrega els temes.
+
+## Estructura
+
+| Ruta | Què hi ha |
+| --- | --- |
+| `index.html` | La pàgina |
+| `config.js` | El menú: seccions i temes |
+| `contingut/` | Un fitxer Markdown per tema |
+| `assets/` | Disseny, funcionament i tipografia |
+| `plantilla.md` | Model per a un tema nou |
+| `eines/revisa.py` | Revisió abans de publicar |
+
+## Afegir un tema
+
+1. Copia `plantilla.md` a `contingut/<carpeta>/<nom>.md` i escriu-lo.
+2. Afegeix el tema a `config.js`.
+3. Executa `python eines/revisa.py`.
+
+Quan un tema deixi d'estar pendent, treu `pending: true`. Quan hagis provat els exemples, treu `untested: true`.
+
+## Publicar
+
+La web no necessita compilació: es pot servir tal com és amb GitHub Pages, des de l'arrel del repositori. Inclou el fitxer `.nojekyll`.
+
+## Normes de contingut
+
+- Cap dada personal, adreça, contrasenya ni clau d'API.
+- Cap PDF, presentació o enunciat de classe: la teoria es redacta amb paraules pròpies.
+- Només enllaços a fonts públiques.
+
+## Components de tercers
+
+- [marked](https://github.com/markedjs/marked), llicència MIT: `assets/vendor/LICENSE-marked.txt`
+- Tipografia Source Sans 3, llicència OFL: `assets/fonts/OFL.txt`
