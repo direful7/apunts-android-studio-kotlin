@@ -31,6 +31,16 @@ Els `LayoutManager` que venen fets:
 - `GridLayoutManager`: una quadrícula.
 - `StaggeredGridLayoutManager`: quadrícula amb caselles de mides diferents.
 
+Una manera de recordar-ho: el `RecyclerView` és la prestatgeria, l'`Adapter` sap quins productes hi ha, cada `ViewHolder` és la fitxa d'un producte i el `LayoutManager` decideix com es col·loquen les fitxes.
+
+Els passos, sempre en aquest ordre:
+
+1. Una `data class` amb les dades d'un element.
+2. El layout d'**una** fila (`item_...xml`), amb un `id` a cada vista que canvia segons la dada i sense `android:text`.
+3. El `RecyclerView` al layout de la pantalla.
+4. El `ViewHolder` i l'`Adapter`.
+5. A l'Activity, després de `setContentView`: `layoutManager` i `adapter`. Si en falta un, la llista surt buida.
+
 ## Preparar el projecte
 
 L'exemple fa servir [view binding](#/android/view-binding). A `app/build.gradle.kts`:
@@ -175,6 +185,136 @@ class MainActivity : AppCompatActivity() {
 }
 ```
 
+## El ViewHolder en un fitxer a part
+
+A classe el `ViewHolder` sol anar en un fitxer propi, amb una funció `bind()` que pinta una dada. L'adaptador només crida `bind`. El resultat és el mateix que a l'exemple anterior; tria la forma que prefereixis.
+
+```kotlin
+import androidx.recyclerview.widget.RecyclerView
+// Android Studio t'afegirà l'import d'ItemTascaBinding
+
+// TascaViewHolder.kt
+class TascaViewHolder(
+    val binding: ItemTascaBinding   // sense private: l'adaptador hi accedeix
+) : RecyclerView.ViewHolder(binding.root) {
+
+    fun bind(tasca: Tasca) {
+        binding.textTitol.text = tasca.titol
+        binding.textDetall.text = tasca.detall
+    }
+}
+```
+
+A l'adaptador, `RecyclerView.Adapter<TascaViewHolder>()` i:
+
+```kotlin
+override fun onBindViewHolder(holder: TascaViewHolder, position: Int) {
+    val tasca = tasques[position]
+    holder.bind(tasca)
+    holder.itemView.setOnClickListener { onClic(tasca) }
+}
+```
+
+Si el clic s'escriu amb `holder.binding.root`, el `binding` del ViewHolder no pot ser `private`. `holder.itemView` és el mateix i funciona sempre.
+
+## El clic amb una interfície
+
+En lloc d'una lambda, l'adaptador pot rebre un objecte que implementa una **interfície**. Normalment és la mateixa Activity (o el Fragment), que es passa a si mateixa amb `this`.
+
+```kotlin
+// OnTascaClicListener.kt
+interface OnTascaClicListener {
+    fun onTascaClic(tasca: Tasca)
+}
+
+// A l'adaptador: rep el listener en lloc de la lambda
+class TascaAdapter(
+    private val tasques: List<Tasca>,
+    private val listener: OnTascaClicListener
+) : RecyclerView.Adapter<TascaViewHolder>() {
+    // onCreateViewHolder i getItemCount, igual que abans
+
+    override fun onBindViewHolder(holder: TascaViewHolder, position: Int) {
+        val tasca = tasques[position]
+        holder.bind(tasca)
+        holder.itemView.setOnClickListener { listener.onTascaClic(tasca) }
+    }
+}
+```
+
+```kotlin
+class MainActivity : AppCompatActivity(), OnTascaClicListener {
+    // ... a onCreate:
+    // binding.llista.adapter = TascaAdapter(tasques, this)
+
+    override fun onTascaClic(tasca: Tasca) {
+        Toast.makeText(this, tasca.titol, Toast.LENGTH_SHORT).show()
+    }
+}
+```
+
+El `override fun` ha de tenir exactament el nom i els paràmetres de la interfície.
+
+## La llista dins d'un Fragment
+
+L'adaptador, el ViewHolder, les dades i la fila no canvien. El que canvia:
+
+| | Activity | [Fragment](#/android/fragments) |
+| --- | --- | --- |
+| On es configura | `onCreate` | `onViewCreated`, quan el binding ja existeix |
+| Context | `this` | `requireContext()` |
+| Canviar de pantalla en tocar | `supportFragmentManager` | `parentFragmentManager` |
+
+```kotlin
+override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    super.onViewCreated(view, savedInstanceState)
+    binding.llista.layoutManager = LinearLayoutManager(requireContext())
+    binding.llista.adapter = TascaAdapter(tasques) { tasca ->
+        // Obrir el detall i passar-li la dada amb arguments
+        val detall = DetallFragment().apply {
+            arguments = Bundle().apply { putInt("id", tasca.id) }
+        }
+        parentFragmentManager.beginTransaction()
+            .replace(R.id.contenidor, detall)
+            .addToBackStack(null)
+            .commit()
+    }
+}
+```
+
+## Aspecte diferent segons la dada
+
+Si una fila s'ha de veure diferent segons la dada (un color, una transparència), es decideix a `bind()` o a `onBindViewHolder`. Com que les files es reciclen, **posa sempre els dos casos**: si només canvies l'aspecte quan es compleix la condició, una fila reciclada arrossega l'aspecte de la dada anterior.
+
+Suposa que `Tasca` té també `prioritat: String` i `feta: Boolean`, i que la fila té un `textPrioritat`. A `res/values/colors.xml`:
+
+```xml
+<color name="prioritat_alta">#C62828</color>
+<color name="prioritat_mitjana">#EF6C00</color>
+<color name="prioritat_baixa">#2E7D32</color>
+```
+
+```kotlin
+import androidx.core.content.ContextCompat
+
+fun bind(tasca: Tasca) {
+    val context = binding.root.context   // el context dins d'un ViewHolder
+    binding.textTitol.text = tasca.titol
+    binding.textPrioritat.text = tasca.prioritat
+
+    val color = when (tasca.prioritat) {
+        "Alta" -> R.color.prioritat_alta
+        "Mitjana" -> R.color.prioritat_mitjana
+        else -> R.color.prioritat_baixa
+    }
+    binding.textPrioritat.setTextColor(ContextCompat.getColor(context, color))
+
+    binding.root.alpha = if (tasca.feta) 0.5f else 1f   // els dos casos
+}
+```
+
+Els colors van a `colors.xml`, no escrits al codi.
+
 ## Quan la llista canvia: ListAdapter
 
 L'adaptador anterior serveix per a una llista fixa. Si les dades canvien, és millor un `ListAdapter`: li passes una llista nova amb `submitList` i ell calcula quines files han canviat. La comparació la fa **DiffUtil**, a qui has de dir dues coses:
@@ -240,7 +380,12 @@ adaptador.submitList(tasques)
 
 ## Errors habituals
 
-- No posar `layoutManager`: la llista surt buida i l'app no es tanca; només surt un avís al Logcat.
+- No posar `layoutManager` o `adapter`, o que `getItemCount` torni 0: la llista surt buida i l'app no es tanca; només surt un avís al Logcat.
+- Posar `wrap_content` com a alçada del `RecyclerView` a la pantalla: pot no desplaçar-se bé. Fes servir `match_parent` o `0dp` amb restriccions.
+- Posar el `setOnClickListener` a `onCreateViewHolder`: encara no saps quina dada té la fila. Va a `onBindViewHolder`.
+- Configurar la llista a `onCreate` d'un Fragment: la vista encara no existeix.
+- Canviar el nom d'un `id` a l'XML i no al codi: *Unresolved reference*. El binding de `item_x.xml` és `ItemXBinding`.
+- Deixar sense vista a la fila un camp de la `data class` que s'ha de mostrar: no es veurà.
 - Posar `match_parent` com a alçada de la fila: cada element ocupa tota la pantalla.
 - Passar `true` al final d'`inflate` dins `onCreateViewHolder`: l'app es tanca.
 - Canviar la mateixa llista i tornar-la a passar a `submitList`: no es refresca. Passa-li una llista nova.
@@ -252,6 +397,8 @@ adaptador.submitList(tasques)
 2. Quin mètode omple les vistes amb les dades?
 3. Per a què serveix el `LayoutManager`?
 4. Quina diferència hi ha entre `areItemsTheSame` i `areContentsTheSame`?
+5. On es configura un `RecyclerView` dins d'un Fragment?
+6. Per què cal posar `alpha = 1f` a les tasques no fetes?
 
 <details>
 <summary>Respostes</summary>
@@ -260,6 +407,8 @@ adaptador.submitList(tasques)
 2. `onBindViewHolder`.
 3. Decideix com es col·loquen les files: en columna, en quadrícula, etc.
 4. El primer diu si és el mateix element; el segon, si el seu contingut ha canviat.
+5. A `onViewCreated`, amb `requireContext()` com a context.
+6. Perquè les files es reciclen: una fila que abans era d'una tasca feta conservaria la transparència.
 
 </details>
 

@@ -61,7 +61,7 @@ A classe pots veure `LifecycleObserver` amb l'anotació `@OnLifecycleEvent`. Est
 
 ### Veure els callbacks
 
-Escriu a Logcat cada canvi d'estat. Filtra amb `tag:Cicle`.
+Escriu a Logcat cada canvi d'estat. **Logcat** és la pestanya d'Android Studio on surten els missatges de l'app. `Log.d("etiqueta", "missatge")` hi escriu; l'etiqueta és lliure i serveix per filtrar: escriu `tag:Cicle` al cercador de Logcat. Necessita `import android.util.Log`.
 
 ```kotlin
 import android.os.Bundle
@@ -116,6 +116,7 @@ class MainActivity : AppCompatActivity() {
 | Obrir l'app | `onCreate`, `onStart`, `onResume` |
 | Anar a la pantalla d'inici | `onPause`, `onStop` |
 | Tornar a l'app | `onRestart`, `onStart`, `onResume` |
+| Prémer Enrere | `onPause`, `onStop`, `onDestroy` |
 | Girar la pantalla | `onPause`, `onStop`, `onDestroy`, `onCreate`, `onStart`, `onResume` |
 
 ### Conservar un comptador en girar
@@ -159,6 +160,8 @@ class MainActivity : AppCompatActivity() {
 ## Errors habituals
 
 - Oblidar `super` en un callback.
+- Esperar `onDestroy` en prémer el botó d'inici: només es criden `onPause` i `onStop`.
+- No veure res a Logcat: falta l'import de `Log` o l'etiqueta del filtre no coincideix.
 - Engegar càmera o sensors i no aturar-los quan la pantalla deixa d'usar-se.
 - Esperar que les variables sobrevisquin a un gir.
 - Posar dades grans al Bundle: l'app pot fallar.

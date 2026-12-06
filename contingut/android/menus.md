@@ -28,6 +28,8 @@ Un menú es defineix en un fitxer XML a `res/menu/` (**New > Android Resource Fi
 | `<item>` | Una opció. Pot contenir un altre `<menu>`: és un submenú |
 | `<group>` | Agrupa opcions per tractar-les juntes |
 
+Cada `<item>` porta un `android:id` (per reconèixer-lo al codi), un `android:title` (obligatori, encara que tingui icona; sense ell dona error) i, si vols, un `android:icon` de `drawable`.
+
 `app:showAsAction` decideix on surt cada opció de la barra superior:
 
 | Valor | Significat |
@@ -44,7 +46,7 @@ Es poden combinar amb `|`, com ara `ifRoom|withText`.
 
 `ActionBar` és la barra que posa el tema. `MaterialToolbar` és una vista que col·loques tu al layout i que és més flexible. Per fer-la servir, el tema ha d'acabar en `NoActionBar`, per exemple `Theme.Material3.DayNight.NoActionBar` (a `res/values/themes.xml`).
 
-Els exemples fan servir [view binding](#/android/view-binding).
+Com triar el tema i com posar la barra en un fitxer propi amb `<include>` s'explica a [Temes i estils](#/android/temes-estils). Els exemples fan servir [view binding](#/android/view-binding).
 
 ## Exemple de codi
 
@@ -358,7 +360,10 @@ El *navigation drawer* es fa amb `DrawerLayout` i `NavigationView`. Les guies m�
 
 - Fer `setSupportActionBar` amb un tema que ja té barra: l'app es tanca.
 - Fer servir `AppCompatActivity` amb un tema `android:Theme.Material...`: l'app es tanca. El tema ha de ser d'AppCompat o de Material Components.
-- Escriure `android:showAsAction` en lloc d'`app:showAsAction`.
+- Escriure `android:showAsAction` en lloc d'`app:showAsAction`, o oblidar `xmlns:app` a l'arrel del menú.
+- No retornar `true` a `onCreateOptionsMenu`: el menú no surt.
+- Comparar al `when` amb un `id` que no és el de l'`<item>` del menú.
+- No cridar `setSupportActionBar` a `onCreate`: el menú no apareix.
 - Retornar `false` després d'atendre un clic.
 - Posar més de 5 destinacions a la barra inferior.
 

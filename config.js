@@ -21,7 +21,9 @@ window.SITE = {
       pages: [
         { id: "android/android-studio", title: "Android Studio", desc: "L'entorn de treball i l'emulador", untested: true },
         { id: "android/primera-app", title: "Primera app", desc: "Estructura d'un projecte i execució", untested: true },
-        { id: "android/layouts-xml", title: "Layouts amb XML", desc: "Dibuixar pantalles i connectar-les amb Kotlin", untested: true },
+        { id: "android/layouts-xml", title: "Layouts amb XML", desc: "Dibuixar pantalles i triar el contenidor", untested: true },
+        { id: "android/recursos", title: "Recursos", desc: "Textos, colors i imatges fora del codi", untested: true },
+        { id: "android/temes-estils", title: "Temes i estils", desc: "L'aspecte de tota l'app, el mode fosc i els estils", untested: true },
         { id: "android/view-binding", title: "View binding", desc: "Accedir a les vistes sense findViewById", untested: true },
         { id: "android/fragments", title: "Fragments", desc: "Parts reutilitzables d'una pantalla", untested: true },
         { id: "android/navegacio", title: "Navegació", desc: "Passar d'una pantalla a una altra", untested: true },
