@@ -96,7 +96,21 @@ A classe o en tutorials antics pots veure fitxers `build.gradle` (Groovy), `comp
 
 ### L'Activity
 
-`onCreate` és el primer mètode que s'executa en crear la pantalla. `setContentView` hi carrega el layout.
+Una **Activity** és una pantalla. Cada pantalla té tres peces:
+
+| Peça | On | Què fa |
+| --- | --- | --- |
+| Classe `NomActivity : AppCompatActivity()` | `java/.../NomActivity.kt` | El que fa la pantalla |
+| Layout | `res/layout/activity_nom.xml` | El que es veu |
+| Línia `<activity>` | `AndroidManifest.xml` | La declara al sistema |
+
+- `onCreate` és el primer mètode que s'executa en crear la pantalla. `super.onCreate(...)` va sempre primer.
+- `setContentView` hi carrega el layout (amb [view binding](#/android/view-binding), `binding.root`).
+- A `android:name=".MainActivity"`, el punt del davant vol dir «dins del paquet de l'app».
+- Només una Activity porta l'`intent-filter` amb `MAIN` i `LAUNCHER`: és la que s'obre des de la icona. Si en canvies la pantalla d'inici, treu-lo de l'anterior.
+- Les altres pantalles es declaren sense `intent-filter`, amb `android:exported="false"`. Com obrir-les ho explica [Navegació](#/android/navegacio).
+
+Per crear-ne una de nova, el més segur és **File > New > Activity > Empty Views Activity**: Android Studio crea la classe i el layout i l'afegeix al manifest.
 
 ## Exemple de codi
 
@@ -180,6 +194,7 @@ Gira el dispositiu: el comptador torna a 0. A [Cicle de vida](#/android/cicle-de
 - Canviar un fitxer de Gradle i no sincronitzar.
 - Copiar números de versió de tutorials antics.
 - Escriure els textos directament al layout.
+- Deixar dues Activities amb `MAIN` i `LAUNCHER`: s'obre la que no toca.
 
 ## Per repassar
 

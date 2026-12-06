@@ -9,8 +9,17 @@ Amb view binding, Android Studio genera una classe per a cada layout XML, amb un
 ## Com funciona
 
 - S'activa a cada mòdul, a `app/build.gradle.kts`.
-- El nom de la classe surt del nom del fitxer: `activity_main.xml` genera `ActivityMainBinding`.
+- El nom de la classe surt del nom del fitxer, no del nom de l'Activity: cada paraula amb majúscula, sense `_`, i `Binding` al final.
 - El nom de la propietat surt de l'`id`: `text_titol` o `textTitol` es converteixen en `textTitol`.
+- Cada layout té la seva classe: no facis servir la d'una altra pantalla.
+
+| Al projecte | Es genera |
+| --- | --- |
+| `activity_main.xml` | `ActivityMainBinding` |
+| `item_llibre.xml` | `ItemLlibreBinding` |
+| `t4_exercici2.xml` | `T4Exercici2Binding` |
+| `android:id="@+id/btn_resum"` | `binding.btnResum` |
+| Import | `com.example.myapp.databinding.ActivityMainBinding` (el teu paquet + `.databinding`) |
 - `binding.root` és la vista arrel del layout.
 - **Inflar** vol dir crear les vistes a partir de l'XML.
 
@@ -24,7 +33,7 @@ Amb view binding, Android Studio genera una classe per a cada layout XML, amb un
 
 ## Activar-lo
 
-Afegeix aquestes línies a `app/build.gradle.kts` i sincronitza el projecte (**Sync Now**).
+Afegeix aquestes línies a `app/build.gradle.kts` (el del mòdul, que Android Studio marca com *Module :app*, no el del projecte), dins del bloc `android { }`. Després prem **Sync Now** a la barra groga i espera que acabi. Només cal fer-ho una vegada per mòdul.
 
 ```kotlin
 android {
@@ -62,7 +71,16 @@ class MainActivity : AppCompatActivity() {
 }
 ```
 
-`lateinit` indica que donaràs valor a la variable abans de fer-la servir.
+Sempre són els mateixos quatre passos:
+
+1. **Declarar**: `private lateinit var binding: ActivityMainBinding`. `lateinit` indica que donaràs valor a la variable abans de fer-la servir.
+2. **Inflar**: `ActivityMainBinding.inflate(layoutInflater)`.
+3. **Mostrar**: `setContentView(binding.root)`.
+4. **Fer servir**: `binding.idDeLaVista`.
+
+L'ordre importa: si fas servir `binding` abans d'inflar, l'app es tanca. `binding` és només el nom de la variable; el pots canviar, però igual a tota la classe. `layoutInflater` va en minúscula (`LayoutInflater` amb majúscula és la classe).
+
+Si la plantilla del projecte busca la vista arrel amb `findViewById(R.id.main)` per ajustar els insets, pots canviar-ho per `binding.main` (l'arrel ha de tenir `android:id="@+id/main"`).
 
 ### En un Fragment
 

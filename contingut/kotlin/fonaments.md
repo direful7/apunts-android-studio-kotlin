@@ -68,6 +68,27 @@ fun main() {
 
 Resultat: `Aprovat (Notable)`
 
+`when` té dues formes:
+
+- **Sense argument** (com a dalt): comprova condicions de dalt a baix i guanya **la primera** que es compleix. L'ordre importa.
+- **Amb argument**: compara un valor amb cada cas. Pots ajuntar casos amb comes.
+
+```kotlin
+fun main() {
+    val dia = 6
+
+    val tipus = when (dia) {
+        1, 2, 3, 4, 5 -> "Feiner"
+        6, 7 -> "Cap de setmana"
+        else -> "Dia incorrecte"
+    }
+
+    println(tipus)   // Cap de setmana
+}
+```
+
+Cada cas acaba sol: no cal `break`. Si el `when` torna un valor, necessita `else`, tret que cobreixi tots els valors possibles d'un `enum` (mira [Classes i objectes](#/kotlin/classes-objectes)). A Android és molt habitual fer un `when` amb l'opció marcada d'un `RadioGroup` o amb l'opció premuda d'un menú.
+
 ### Repetir amb for
 
 Serveix per fer la mateixa acció amb cada element d'una llista o un nombre de vegades.
@@ -98,6 +119,22 @@ fun main() {
     println(comentari?.length ?: 0)   // 0: valor alternatiu
 }
 ```
+
+- `?.` és la **crida segura**: si el valor és `null`, no fa res i torna `null`.
+- `?:` és l'operador **Elvis**: si el de l'esquerra és `null`, fa servir el de la dreta.
+- `?.let { }` executa el bloc només si el valor no és `null`; a dins, `it` és el valor.
+
+```kotlin
+fun main() {
+    val text: String? = "42"
+
+    text?.let { println("Has escrit $it") }   // només si no és null
+    val numero = text?.toIntOrNull() ?: 0       // 42; amb "abc" o null, 0
+    println(numero)
+}
+```
+
+Dins d'un text, `$variable` posa una variable i `${...}` una expressió: `"Total: ${preu * 2}"`.
 
 ### Gestionar errors amb try i catch
 
@@ -137,6 +174,7 @@ fun main() {
 2. Què mostra `println(comentari?.length ?: 0)` si `comentari` és `null`?
 3. Quan és millor `when` que `if`?
 4. Quan s'executa el bloc `finally`?
+5. En un `when` sense argument, quina branca s'executa si se'n compleixen dues?
 
 <details>
 <summary>Respostes</summary>
@@ -145,6 +183,7 @@ fun main() {
 2. Mostra `0`.
 3. Quan hi ha més de dues opcions.
 4. Sempre, tant si hi ha error com si no.
+5. La primera que es compleix.
 
 </details>
 

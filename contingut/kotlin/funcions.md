@@ -119,6 +119,37 @@ fun main() {
 
 Dins de la funció, `this` és l'objecte sobre el qual la crides (sovint es pot ometre). Una extensió no pot accedir als membres privats d'aquell tipus.
 
+### Funcions d'àmbit: apply i let
+
+Kotlin porta unes funcions que executen un bloc de codi sobre un objecte. Les dues que més veuràs a Android:
+
+| Funció | Dins del bloc | Torna | Per a què |
+| --- | --- | --- | --- |
+| `apply { }` | `this` és l'objecte | L'objecte | Configurar-lo en crear-lo |
+| `let { }` | `it` és l'objecte | L'última línia del bloc | Sobretot amb `?.let`: fer alguna cosa només si no és `null` |
+
+```kotlin
+class Comanda {
+    var plat = ""
+    var unitats = 0
+}
+
+fun main() {
+    // apply: crea i configura de cop
+    val comanda = Comanda().apply {
+        plat = "Amanida"
+        unitats = 2
+    }
+    println("${comanda.unitats} x ${comanda.plat}") // 2 x Amanida
+
+    // let: només s'executa si no és null
+    val nota: String? = "Sense gluten"
+    nota?.let { println("Nota: $it") }             // Nota: Sense gluten
+}
+```
+
+A Android, `apply` és molt comú per omplir un `Intent` o un `Bundle`: `Intent(this, DetallActivity::class.java).apply { putExtra("nom", nom) }`.
+
 ## Exemple de codi
 
 ### Què fa l'exemple

@@ -21,12 +21,14 @@ Material Design: com fer que l'app sigui clara, coherent i accessible.
 | `colorPrimary` | Accions i elements principals |
 | `colorPrimaryContainer` | Fons destacats però més suaus |
 | `colorSecondary`, `colorTertiary` | Accents i detalls |
-| `colorSurface` | Fons de pantalles i components |
+| `colorSurface` | Fons de pantalles i components: targetes, menús, diàlegs |
 | `colorSurfaceContainer` | Zones que s'han de distingir del fons |
+| `android:colorBackground` | Fons general de la pantalla (el seu text, `colorOnBackground`) |
 | `colorError` | Avisos de problemes |
 | `colorOnPrimary`, `colorOnSurface`, `colorOnError`... | Text i icones **a sobre** del color corresponent |
+| `colorOnSurfaceVariant` | Text secundari, menys destacat |
 
-La regla més important: cada color va amb la seva parella `On`. Si el fons és `colorPrimary`, el text és `colorOnPrimary`.
+La regla més important: cada color va amb la seva parella `On`. Si el fons és `colorPrimary`, el text és `colorOnPrimary`. Una targeta és **Surface** (i el seu text, **On Surface**), no Primary.
 
 En materials de Material 2 veuràs `colorPrimaryVariant` i `colorSecondaryVariant`. A Material 3 ja no es fan servir: el seu paper el fan els rols `Container` i els nous colors d'accent.
 
@@ -57,6 +59,8 @@ A `res/values/themes.xml` (fes servir el nom de tema que ja té el teu projecte)
 ```
 
 Posa als colors noms que descriguin com són (`blau_fosc`) i no per a què serveixen.
+
+Com s'activa un tema, l'herència, el mode fosc i els estils s'expliquen a [Temes i estils](#/android/temes-estils). Com es defineixen els colors a `colors.xml`, a [Recursos](#/android/recursos).
 
 ### Mode fosc
 
@@ -94,6 +98,7 @@ Cal indicar la classe al manifest, dins de l'etiqueta `application`: `android:na
 
 És la distància d'un element respecte del fons, i indica què hi ha per sobre de què. Es pot veure amb una **ombra** o amb un **to** de color diferent.
 
+- A una vista qualsevol: `android:elevation="4dp"`. A una targeta: `app:cardElevation`.
 - Deixa l'elevació que porten els components de Material 3.
 - Fes servir pocs nivells.
 - Exemples: un botó flotant que se separa del contingut o un diàleg que passa al davant.
@@ -134,7 +139,7 @@ Al layout:
 
 ## Tipografia
 
-Material 3 té una escala d'estils: **display**, **headline**, **title**, **body** i **label**, cadascun en mida gran, mitjana i petita. Són 15 estils base; la versió més recent hi afegeix 15 variants destacades.
+Material 3 té una escala d'estils: **display**, **headline**, **title**, **body** i **label**, cadascun en mida gran, mitjana i petita. Són 15 estils base; la versió més recent hi afegeix 15 variants destacades. `android:textAppearance` aplica un d'aquests estils (mida i gruix alhora). Si vols canviar el text a mà, tens `textSize` (en `sp`), `textStyle` (`bold`, `italic`, `normal`) i `fontFamily` (tipus de lletra).
 
 ```xml
 <TextView

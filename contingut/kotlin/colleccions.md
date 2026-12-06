@@ -153,6 +153,25 @@ fun main() {
 }
 ```
 
+Un cas molt habitual a Android és un cercador: filtrar una llista amb el que l'usuari ha escrit.
+
+```kotlin
+fun main() {
+    val noms = listOf("Anna", "Lluís", "Marta", "Pau", "Paula")
+    val cerca = "pau"
+
+    // ignoreCase = true: no distingeix majúscules de minúscules
+    val trobats = noms.filter { it.contains(cerca, ignoreCase = true) }
+
+    println(
+        if (trobats.isEmpty()) "Sense resultats"
+        else "${trobats.size} resultats: ${trobats.joinToString(", ")}"
+    ) // 2 resultats: Pau, Paula
+}
+```
+
+Sense `ignoreCase = true`, `"pau"` no troba `"Pau"`. I si el text de cerca és buit, `contains("")` és cert per a tots: es mostra tota la llista.
+
 ### Seqüències
 
 Amb una llista, cada pas crea una llista intermèdia. Una **seqüència** processa els elements d'un en un i només quan cal (**avaluació mandrosa**). Val la pena amb moltes dades i diversos passos.

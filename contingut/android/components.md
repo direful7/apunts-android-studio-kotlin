@@ -29,13 +29,77 @@ Els exemples de Kotlin van dins d'`onCreate` d'una Activity amb [view binding](#
 | Faci una acció | Botó |
 | Triï diverses opcions | CheckBox |
 | Triï només una opció | RadioButton |
+| Triï una opció d'una llista desplegable | Spinner |
 | Activi o desactivi una cosa a l'instant | Switch |
 | Triï un valor dins d'un marge | Slider |
+| Puntuï amb estrelles | RatingBar |
+| Vegi com avança una tasca | ProgressBar |
 | Escrigui text | Camp de text |
 | Triï una data o una hora | Selector de data o hora |
 | Confirmi abans de continuar | Diàleg |
 | Cerqui | Cercador |
 | Canviï de vista dins la mateixa pantalla | Pestanyes |
+
+## Text: TextView i EditText
+
+`TextView` mostra text i `EditText` deixa que l'usuari n'escrigui. `hint` és la pista que es veu mentre el camp és buit; `text` és el contingut de debò.
+
+```xml
+<TextView
+    android:id="@+id/textTitol"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:text="@string/titol"
+    android:textSize="24sp"
+    android:textStyle="bold" />
+
+<EditText
+    android:id="@+id/entradaContrasenya"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:hint="@string/pista_contrasenya"
+    android:inputType="textPassword" />
+```
+
+`inputType` tria el teclat i com es mostra el text:
+
+| Valor | Per a què |
+| --- | --- |
+| `text` | Text normal |
+| `number`, `numberDecimal` | Números enters o amb decimals |
+| `phone` | Telèfon |
+| `textEmailAddress` | Correu electrònic |
+| `textPassword` | Contrasenya: amaga el que s'escriu |
+| `textPersonName` | Noms |
+
+Llegir i canviar el text des de Kotlin:
+
+```kotlin
+binding.textTitol.text = "Nou títol"                           // canviar un TextView
+val nom = binding.entradaNom.text.toString()                   // llegir: sempre amb toString()
+binding.entradaNom.setText("Text inicial")                     // escriure en un EditText
+val edat = binding.entradaEdat.text.toString().toIntOrNull() ?: 0   // si no és un número, 0
+```
+
+La propietat `text` d'un `EditText` no és un `String`: sense `.toString()` no la pots comparar ni sumar. I `toInt()` amb el camp buit tanca l'app; fes servir `toIntOrNull()`.
+
+## Mostrar, amagar i desactivar
+
+Qualsevol vista té `visibility`:
+
+| Valor | Resultat |
+| --- | --- |
+| `View.VISIBLE` | Es veu |
+| `View.INVISIBLE` | No es veu, però deixa el forat |
+| `View.GONE` | No es veu i no ocupa espai |
+
+```kotlin
+import android.view.View
+
+binding.textAvis.visibility = View.GONE
+binding.botoEnviar.isEnabled = false   // el botó es veu però no es pot prémer
+```
 
 ## Botons
 
@@ -68,7 +132,63 @@ binding.botoDesar.setOnClickListener {
 }
 ```
 
-El **FAB** (*floating action button*) és el botó flotant de l'acció principal. `contentDescription` el descriu per als lectors de pantalla. Per triar entre opcions en una fila de botons veuràs sovint `MaterialButtonToggleGroup` (botons segmentats); Material els està marcant com a obsolets a favor dels [grups de botons](https://github.com/material-components/material-components-android/blob/master/docs/components/ButtonGroup.md).
+### Altres esdeveniments
+
+Un **listener** és el codi que s'executa quan passa alguna cosa en una vista. S'escriu com una lambda dins d'`onCreate`, una sola vegada. Si una variable ha de recordar el seu valor entre clics (un comptador), declara-la fora d'`onCreate`.
+
+```kotlin
+import androidx.core.widget.doAfterTextChanged
+
+// Mantenir premut: l'última línia ha de ser true
+binding.botoReiniciar.setOnLongClickListener {
+    comptador = 0
+    binding.textComptador.text = "0"
+    true   // amb false, també salta el clic normal
+}
+
+// Cada vegada que canvia el text d'un camp
+binding.entradaNom.doAfterTextChanged { text ->
+    binding.botoEnviar.isEnabled = !text.isNullOrBlank()
+}
+```
+
+| Quan... | Listener |
+| --- | --- |
+| Es prem | `setOnClickListener { }` |
+| Es manté premut | `setOnLongClickListener { ...; true }` |
+| Canvia un `CheckBox` o un `Switch` | `setOnCheckedChangeListener { _, marcat -> }` |
+| Canvia un `RadioGroup` | `setOnCheckedChangeListener { _, idMarcat -> }` |
+| S'escriu en un `EditText` | `doAfterTextChanged { text -> }` |
+
+La `_` és un paràmetre que no fas servir. Dins de `setOnClickListener`, `it` és la vista premuda.
+
+### MaterialButton
+
+Amb un tema de Material, `Button` ja es converteix en `MaterialButton`. Els seus atributs propis:
+
+| Atribut | Què fa |
+| --- | --- |
+| `style="?attr/materialButtonOutlinedStyle"` | Botó amb vora |
+| `style="@style/Widget.Material3.Button.TextButton"` | Botó només de text |
+| `app:icon`, `app:iconGravity` | Icona dins del botó i on va |
+| `app:cornerRadius` | Arrodoniment de les cantonades |
+| `app:strokeColor`, `app:strokeWidth` | Color i gruix de la vora |
+| `android:backgroundTint` | Color de fons |
+
+```xml
+<com.google.android.material.button.MaterialButton
+    android:id="@+id/botoEditar"
+    style="?attr/materialButtonOutlinedStyle"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="@string/editar"
+    app:cornerRadius="12dp"
+    app:icon="@drawable/ic_edit" />
+```
+
+Per canviar el color de fons d'un botó de Material, fes servir `backgroundTint`: un `android:background` en trenca l'estil. Amb temes de Material Components (anteriors a Material 3) veuràs `?attr/borderlessButtonStyle` per al botó de text.
+
+El **FAB** (*floating action button*) és el botó flotant de l'acció principal. `contentDescription` el descriu per als lectors de pantalla. La icona es pot indicar amb `app:srcCompat` o amb `android:src`, i s'afegeix al projecte amb **New > Vector Asset**. Com qualsevol vista d'un `ConstraintLayout`, necessita una restricció horitzontal i una de vertical. Per triar entre opcions en una fila de botons veuràs sovint `MaterialButtonToggleGroup` (botons segmentats); Material els està marcant com a obsolets a favor dels [grups de botons](https://github.com/material-components/material-components-android/blob/master/docs/components/ButtonGroup.md).
 
 > En aquests exemples els textos són dins del XML per fer-los curts. En una app, posa'ls a `strings.xml`.
 
@@ -93,6 +213,17 @@ Agrupen informació sobre una sola cosa. Hi ha tres estils: amb ombra, plenes i 
 ```
 
 Els altres estils són `materialCardViewElevatedStyle` i `materialCardViewFilledStyle`.
+
+La targeta funciona com un `FrameLayout`: posa-hi **un sol fill directe**, normalment un `LinearLayout` amb el contingut. Els atributs per personalitzar-la:
+
+| Atribut | Què fa |
+| --- | --- |
+| `app:cardElevation` | Elevació (ombra) |
+| `app:cardCornerRadius` | Radi de les cantonades |
+| `app:cardBackgroundColor` | Color de fons |
+| `app:strokeWidth`, `app:strokeColor` | Gruix i color de la vora |
+
+El fons d'una targeta és del rol **Surface** i el seu text, **On Surface**; no facis servir el color principal. Els rols de color s'expliquen a [Disseny d'interfície](#/android/disseny-ui).
 
 ## Carrusel
 
@@ -123,17 +254,20 @@ binding.carrusel.layoutManager = CarouselLayoutManager()
 
 ## CheckBox
 
-Permet marcar diverses opcions independents.
+Permet marcar diverses opcions independents. `android:checked="true"` la fa començar marcada; si no el poses, comença desmarcada.
 
 ```xml
 <CheckBox
     android:id="@+id/casellaAvisos"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
+    android:checked="true"
     android:text="Vull rebre avisos" />
 ```
 
 ```kotlin
+val vol = binding.casellaAvisos.isChecked   // true o false
+
 binding.casellaAvisos.setOnCheckedChangeListener { _, marcada ->
     Log.d("Components", "Avisos: $marcada")
 }
@@ -141,18 +275,20 @@ binding.casellaAvisos.setOnCheckedChangeListener { _, marcada ->
 
 ## RadioButton
 
-Només se'n pot triar un de cada `RadioGroup`. Cada botó necessita un `id`.
+Només se'n pot triar un de cada `RadioGroup`. Un `RadioButton` fora d'un grup és independent i no es desmarca quan en tries un altre. Cada botó necessita un `id`. `android:orientation` del grup posa les opcions en columna o en fila, i `checked="true"` (només en un) marca l'opció per defecte.
 
 ```xml
 <RadioGroup
     android:id="@+id/grupMida"
     android:layout_width="wrap_content"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
 
     <RadioButton
         android:id="@+id/midaPetita"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:checked="true"
         android:text="Petita" />
 
     <RadioButton
@@ -169,11 +305,68 @@ binding.grupMida.setOnCheckedChangeListener { _, idTriat ->
     val mida = if (idTriat == R.id.midaGran) "gran" else "petita"
     Log.d("Components", "Mida $mida")
 }
+
+// Llegir l'opció en qualsevol moment: -1 si no n'hi ha cap de marcada
+val mida = when (binding.grupMida.checkedRadioButtonId) {
+    R.id.midaPetita -> "S"
+    R.id.midaGran -> "L"
+    else -> "?"
+}
 ```
+
+## Spinner
+
+Una llista desplegable per triar una opció. Les opcions poden sortir d'un `string-array` de `strings.xml` amb `android:entries`, sense escriure cap adaptador. Dona-li com a mínim 48 dp d'alçada.
+
+```xml
+<Spinner
+    android:id="@+id/desplegableTipus"
+    android:layout_width="match_parent"
+    android:layout_height="48dp"
+    android:entries="@array/tipus_menjar" />
+```
+
+A `res/values/strings.xml`:
+
+```xml
+<string-array name="tipus_menjar">
+    <item>Italiana</item>
+    <item>Japonesa</item>
+    <item>Mexicana</item>
+</string-array>
+```
+
+```kotlin
+import android.view.View
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
+
+// Llegir l'opció triada
+val tipus = binding.desplegableTipus.selectedItem.toString()
+val posicio = binding.desplegableTipus.selectedItemPosition   // comença a 0
+
+// Reaccionar quan canvia: no és una lambda, és un object
+binding.desplegableTipus.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+    override fun onItemSelected(pare: AdapterView<*>?, vista: View?, pos: Int, id: Long) {
+        binding.textTipus.text = binding.desplegableTipus.selectedItem.toString()
+    }
+
+    override fun onNothingSelected(pare: AdapterView<*>?) {}
+}
+
+// Si les opcions surten d'una llista de Kotlin
+val opcions = listOf("Petita", "Mitjana", "Gran")
+binding.desplegableTipus.adapter =
+    ArrayAdapter(this, android.R.layout.simple_spinner_item, opcions)
+```
+
+Dins d'un `object : ...`, `this` ja no és l'Activity: si necessites el context, escriu `this@MainActivity`.
 
 ## Switch
 
-Un interruptor per a un ajust que s'aplica a l'instant.
+Un interruptor per a un ajust que s'aplica a l'instant. Es llegeix i s'escolta igual que un `CheckBox` (`isChecked` i `setOnCheckedChangeListener`).
+
+Als materials de classe pots veure l'etiqueta `<Switch>` del sistema. Funciona, però Android Studio avisa que és millor `MaterialSwitch` (o `SwitchCompat`), que és el que fa servir aquest exemple.
 
 ```xml
 <com.google.android.material.materialswitch.MaterialSwitch
@@ -209,6 +402,70 @@ Per triar un número entre un mínim i un màxim.
 binding.volum.addOnChangeListener { _, valor, _ ->
     Log.d("Components", "Volum: ${valor.toInt()}")
 }
+
+binding.botoMaxim.setOnClickListener { binding.volum.value = 100f }   // f: és un Float
+```
+
+| Atribut | Què fa |
+| --- | --- |
+| `android:valueFrom`, `android:valueTo` | Mínim i màxim |
+| `android:value` | Valor inicial |
+| `android:stepSize` | Salt entre valors |
+
+El valor (al XML o des del codi) ha d'estar dins del marge i ser un múltiple de `stepSize` comptant des de `valueFrom`. Amb `stepSize="5"`, `value = 37f` tanca l'app. Els atributs del `Slider` porten `android:`, no `app:`. `value` és un `Float`: per passar-lo a un `Int`, `toInt()`.
+
+## ProgressBar
+
+Mostra que l'app està treballant. Per defecte és un cercle que gira sense valor (**indeterminat**). Amb l'estil horitzontal és una barra que va de 0 a `max`.
+
+```xml
+<!-- Cercle: carregant -->
+<ProgressBar
+    android:id="@+id/carregant"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content" />
+
+<!-- Barra amb valor -->
+<ProgressBar
+    android:id="@+id/progres"
+    style="?android:attr/progressBarStyleHorizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:max="100"
+    android:progress="60" />
+```
+
+```kotlin
+binding.progres.progress = 75                    // Int
+binding.carregant.visibility = View.GONE         // amagar-lo quan acaba
+
+// Un Slider que mou la barra
+binding.volum.addOnChangeListener { _, valor, _ ->
+    binding.progres.progress = valor.toInt()
+}
+```
+
+Sense l'estil horitzontal, la barra surt rodona encara que posis `max` i `progress`. També serveix `style="@style/Widget.AppCompat.ProgressBar.Horizontal"`. Altres atributs: `android:indeterminate="true"` (sense valor) i `android:progressTint` (color). Material té les seves versions, `LinearProgressIndicator` i `CircularProgressIndicator`, amb `app:indicatorColor`, `app:trackColor` i `app:trackThickness`.
+
+## RatingBar
+
+Estrelles per puntuar. `numStars` diu quantes n'hi ha i `stepSize`, de quant en quant es puntua (sense `stepSize` permet mitges estrelles).
+
+```xml
+<RatingBar
+    android:id="@+id/puntuacio"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:numStars="5"
+    android:stepSize="1" />
+```
+
+```kotlin
+val nota = binding.puntuacio.rating.toInt()   // rating és un Float; 0 si no s'ha tocat
+
+binding.puntuacio.setOnRatingBarChangeListener { _, valor, _ ->
+    binding.textNota.text = "Nota: ${valor.toInt()}"
+}
 ```
 
 ## Camps de text
@@ -238,9 +495,35 @@ binding.botoDesar.setOnClickListener {
 }
 ```
 
+- El `hint` va al `TextInputLayout`, no al camp de dins.
+- El text es llegeix del `TextInputEditText`. Si no té `id`: `binding.campNom.editText?.text.toString()`.
+- `error = "..."` mostra el missatge en vermell; `error = null` el treu.
+- `app:endIconMode="clear_text"` afegeix una icona per esborrar, i `password_toggle`, una per mostrar la contrasenya.
+
+Per validar un correu, per exemple: `if (correu.isBlank() || !correu.contains("@"))`. `isBlank()` és cert si el text és buit o només té espais.
+
 ## Diàlegs
 
-Una finestra que demana una decisió. El `null` del segon botó vol dir «només tanca».
+Una finestra amb títol, missatge i botons. Es construeix encadenant mètodes i s'acaba amb `.show()`: sense ell no surt res. Un botó amb `null` només tanca la finestra; `\n` fa un salt de línia.
+
+A classe es fa servir el diàleg d'AppCompat:
+
+```kotlin
+import androidx.appcompat.app.AlertDialog
+
+binding.botoEnviar.setOnClickListener {
+    AlertDialog.Builder(this)
+        .setTitle("Resum")
+        .setMessage("Tipus: Japonesa\nNota: 4")
+        .setPositiveButton("Acceptar", null)
+        .setNegativeButton("Cancel·lar") { _, _ ->
+            binding.textEstat.text = "Cancel·lat"
+        }
+        .show()
+}
+```
+
+Fixa't en l'import: `androidx.appcompat.app.AlertDialog`, no el d'`android.app`. Amb un tema de Material, `MaterialAlertDialogBuilder` fa el mateix amb l'estil de Material:
 
 ```kotlin
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -256,6 +539,34 @@ MaterialAlertDialogBuilder(this)
 ```
 
 ## Selectors de data i hora
+
+### Els diàlegs del sistema
+
+`DatePickerDialog` obre un calendari i `TimePickerDialog`, un rellotge. La lambda rep el que ha triat l'usuari. **El mes arriba de 0 a 11**: suma-hi 1 per mostrar-lo. El valor de partida s'obté amb `Calendar.getInstance()`.
+
+```kotlin
+import android.app.DatePickerDialog
+import android.app.TimePickerDialog
+import java.util.Calendar
+
+binding.botoData.setOnClickListener {
+    val avui = Calendar.getInstance()
+    DatePickerDialog(this, { _, any, mes, dia ->
+        binding.textData.text = "$dia/${mes + 1}/$any"
+    }, avui.get(Calendar.YEAR), avui.get(Calendar.MONTH), avui.get(Calendar.DAY_OF_MONTH)).show()
+}
+
+binding.botoHora.setOnClickListener {
+    // 12 i 0: hora i minut inicials; true: format de 24 hores
+    TimePickerDialog(this, { _, hora, minut ->
+        binding.textHora.text = "%02d:%02d".format(hora, minut)   // 9:5 -> 09:05
+    }, 12, 0, true).show()
+}
+```
+
+`$variable` posa una variable dins del text; si hi ha un càlcul, `${...}`. Desa la data triada en una variable si després l'has de validar.
+
+### Els selectors de Material
 
 El selector de data retorna mil·lisegons en horari UTC. `Instant` i `ZoneOffset` necessiten `minSdk` 26 o superior.
 
@@ -379,8 +690,14 @@ El separador (*divider*) és una línia fina entre blocs.
 ```xml
 <com.google.android.material.divider.MaterialDivider
     android:layout_width="match_parent"
-    android:layout_height="wrap_content" />
+    android:layout_height="wrap_content"
+    app:dividerColor="?attr/colorOutline"
+    app:dividerThickness="2dp"
+    app:dividerInsetStart="16dp"
+    app:dividerInsetEnd="16dp" />
 ```
+
+`dividerThickness` és el gruix i `dividerInsetStart` i `dividerInsetEnd` deixen un espai als costats. És només una línia: no porta text ni fills. Una alternativa senzilla és una `View` amb `layout_height="1dp"` i un `background`.
 
 Les llistes es fan amb [RecyclerView](#/android/recyclerview). Per posar separadors entre les files:
 
@@ -431,6 +748,24 @@ for ((titol, descripcio) in elements) {
 
 Amb molts elements, fes servir un [RecyclerView](#/android/recyclerview): aquí es creen totes les vistes de cop.
 
+## Toast
+
+Un missatge curt que apareix a baix i desapareix sol. Rep tres coses: el **context** (on es mostra), el text i la durada (`Toast.LENGTH_SHORT` o `Toast.LENGTH_LONG`). Acaba sempre amb `.show()`.
+
+```kotlin
+binding.botoDesar.setOnClickListener {
+    Toast.makeText(this, getString(R.string.avis_desat), Toast.LENGTH_SHORT).show()
+}
+```
+
+| On ets | Què poses com a context |
+| --- | --- |
+| A l'Activity o dins d'una lambda | `this` |
+| Dins d'un `object : Interficie { }` | `this@NomActivity` |
+| En un [Fragment](#/android/fragments) | `requireContext()` |
+
+El mateix context serveix per a `AlertDialog.Builder(this)` o `Intent(this, ...)`.
+
 Els exemples amb `Log` i `Toast` necessiten `import android.util.Log` i `import android.widget.Toast`.
 
 ## Errors habituals
@@ -439,7 +774,14 @@ Els exemples amb `Log` i `Toast` necessiten `import android.util.Log` i `import 
 - Donar al `Slider` un `value` que no encaixa amb `stepSize` o que és fora del marge: l'app es tanca.
 - No posar `id` als `RadioButton` d'un grup: se'n poden quedar de marcats dos.
 - Fer servir un `Switch` quan cal prémer «Desar» perquè s'apliqui: en aquest cas, millor un `CheckBox`.
-- No posar `contentDescription` a botons que només tenen icona.
+- No posar `contentDescription` a botons que només tenen icona, o fer zones tàctils de menys de 48 dp.
+- Oblidar `.show()` en un `Toast`, un diàleg o un selector: no apareix res.
+- Acabar un `setOnLongClickListener` amb `false`: també salta el clic normal.
+- Llegir un `EditText` sense `.toString()`, o convertir-lo amb `toInt()` quan és buit.
+- Mostrar el mes d'un `DatePickerDialog` sense sumar-hi 1.
+- Fer servir `this` com a context dins d'un `object` o d'un Fragment.
+- Posar una `ProgressBar` sense l'estil horitzontal i esperar una barra.
+- Canviar el fons d'un `MaterialButton` amb `android:background` en lloc de `backgroundTint`.
 
 ## Per repassar
 
@@ -447,6 +789,10 @@ Els exemples amb `Log` i `Toast` necessiten `import android.util.Log` i `import 
 2. Quin component posa el missatge d'error d'un camp de text?
 3. Quina diferència hi ha entre `SearchBar` i `SearchView`?
 4. Per què no convé crear mil vistes amb `addView`?
+5. Quina diferència hi ha entre `View.GONE` i `View.INVISIBLE`?
+6. Com omples un `Spinner` sense escriure cap adaptador?
+7. Què val `checkedRadioButtonId` si no hi ha cap opció marcada?
+8. Quin context fas servir per a un `Toast` dins d'un Fragment?
 
 <details>
 <summary>Respostes</summary>
@@ -455,9 +801,17 @@ Els exemples amb `Log` i `Toast` necessiten `import android.util.Log` i `import 
 2. `TextInputLayout`.
 3. `SearchBar` és la barra visible; `SearchView`, la vista que s'obre per escriure.
 4. Es creen totes de cop i gasten memòria; un `RecyclerView` les recicla.
+5. `GONE` no ocupa espai; `INVISIBLE` deixa el forat.
+6. Amb `android:entries="@array/nom"` i un `string-array` a `strings.xml`.
+7. `-1`.
+8. `requireContext()`.
 
 </details>
 
 ## Fonts públiques
 
 - [Documentació dels components (MDC-Android)](https://github.com/material-components/material-components-android/tree/master/docs/components)
+- [Spinner](https://developer.android.com/develop/ui/views/components/spinner)
+- [Diàlegs](https://developer.android.com/develop/ui/views/components/dialogs)
+- [Selectors de data i hora](https://developer.android.com/develop/ui/views/components/pickers)
+- [Toast](https://developer.android.com/guide/topics/ui/notifiers/toasts)

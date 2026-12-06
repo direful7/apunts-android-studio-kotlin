@@ -58,10 +58,77 @@ class DetallActivity : AppCompatActivity() {
 }
 ```
 
-Declara `DetallActivity` al manifest. Per tancar-la i tornar, crida `finish()`.
+Declara `DetallActivity` al manifest, sense `intent-filter`. Per tancar-la i tornar a l'anterior, crida `finish()`.
 
 ```xml
-<activity android:name=".DetallActivity" />
+<activity
+    android:name=".DetallActivity"
+    android:exported="false" />
+```
+
+Fixa't que s'escriu `DetallActivity::class.java`, amb dos punts dobles i `.java`. La clau ha de ser idèntica en enviar i en llegir (`"nom"` i `"Nom"` són diferents): per això l'exemple la guarda en una constant.
+
+### Tipus d'extres
+
+| Tipus | Enviar | Llegir |
+| --- | --- | --- |
+| Text | `putExtra("k", "a")` | `getStringExtra("k")`: pot ser `null`, afegeix `?: ""` |
+| Enter | `putExtra("k", 3)` | `getIntExtra("k", 0)` |
+| Booleà | `putExtra("k", true)` | `getBooleanExtra("k", false)` |
+| Decimal | `putExtra("k", 1.5)` | `getDoubleExtra("k", 0.0)` |
+
+El segon paràmetre de `getIntExtra` i companyia és el valor per defecte si l'extra no arriba. Amb `apply` pots crear i omplir l'intent de cop:
+
+```kotlin
+val intent = Intent(this, DetallActivity::class.java).apply {
+    putExtra("nom", binding.entradaNom.text.toString())
+    putExtra("edat", 17)
+}
+startActivity(intent)
+
+// A DetallActivity, dins d'onCreate
+val nom = intent.getStringExtra("nom") ?: ""
+val edat = intent.getIntExtra("edat", 0)
+binding.textSalutacio.text = "Hola, $nom. Tens $edat anys"
+```
+
+`intent` ja existeix a la pantalla de destinació: és el que l'ha oberta.
+
+### Formulari que valida i obre una altra pantalla
+
+Una pantalla típica: llegeix els camps, comprova que són correctes i només llavors obre la següent. Fa servir [view binding](#/android/view-binding); `activity_formulari.xml` té dos camps (`entradaNom`, `entradaEdat`) i un botó (`botoEnviar`). Recorda declarar les dues Activities al manifest.
+
+```kotlin
+import android.content.Intent
+import android.os.Bundle
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+// Android Studio t'afegirà l'import d'ActivityFormulariBinding
+
+class FormulariActivity : AppCompatActivity() {
+    private lateinit var binding: ActivityFormulariBinding
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityFormulariBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        binding.botoEnviar.setOnClickListener {
+            val nom = binding.entradaNom.text.toString()
+            val edat = binding.entradaEdat.text.toString().toIntOrNull() ?: 0
+
+            if (nom.isBlank()) {
+                Toast.makeText(this, getString(R.string.error_nom), Toast.LENGTH_SHORT).show()
+            } else {
+                val intent = Intent(this, DetallActivity::class.java).apply {
+                    putExtra("nom", nom)
+                    putExtra("edat", edat)
+                }
+                startActivity(intent)
+            }
+        }
+    }
+}
 ```
 
 ### Passar un objecte sencer
@@ -285,7 +352,8 @@ La barra superior i la navegació inferior connectades al graf són a [Menús](#
 ## Errors habituals
 
 - No declarar la segona Activity al manifest: l'app es tanca.
-- Fer servir una clau diferent en enviar i en llegir un extra: arriba `null`. Usa constants.
+- Fer servir una clau diferent en enviar i en llegir un extra: arriba `null` o el valor per defecte. Usa constants.
+- Posar l'`intent-filter` de `LAUNCHER` a la pantalla de destinació.
 - Tornar enrere obrint de nou la pantalla anterior: queda duplicada a la pila. Amb `finish()` n'hi ha prou.
 - Posar al graf un nom de paquet equivocat.
 - Enviar objectes molt grans entre pantalles: passa un identificador.
