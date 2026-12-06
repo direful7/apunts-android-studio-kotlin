@@ -44,6 +44,8 @@ window.SITE = {
       pages: [
         { id: "consulta/codi", title: "Fragments de codi", desc: "Tots els exemples en una sola pàgina", auto: "code" },
         { id: "consulta/exercicis", title: "Exercicis", desc: "Practica i comprova la solució" },
+        { id: "consulta/test", title: "Preguntes tipus test", desc: "88 preguntes amb resposta i freqüència probable" },
+        { id: "consulta/practica", title: "Prova pràctica", desc: "Què pot sortir i simulacre amb solucions", untested: true },
         { id: "consulta/recursos", title: "Recursos públics", desc: "Presentacions i documentació oficial" }
       ]
     }

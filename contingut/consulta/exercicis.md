@@ -2,6 +2,8 @@
 
 Prova de resoldre'ls abans d'obrir la solució.
 
+Per preparar l'examen tens també les [preguntes tipus test](#/consulta/test) i un [simulacre de la prova pràctica](#/consulta/practica).
+
 ## Comptar aprovats
 
 A partir d'una llista de notes, mostra quantes són un 5 o més.
