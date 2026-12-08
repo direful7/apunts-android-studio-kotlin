@@ -52,7 +52,7 @@ Un marcador de punts que no es perd en girar la pantalla, amb un botó per sumar
 
 ### El layout: res/layout/activity_main.xml
 
-```xml
+```xml preview
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"

@@ -248,7 +248,7 @@ class NotesViewModel(application: Application) : AndroidViewModel(application) {
 
 Un camp per escriure, dos botons i la llista.
 
-```xml
+```xml preview
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"

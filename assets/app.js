@@ -90,14 +90,27 @@
   }
 
   /* ---------- Pàgines ---------- */
+  // Textos de strings.xml que apareixen al mateix tema, per a les vistes prèvies.
+  function pageStrings(md) {
+    const strings = {};
+    md.replace(/<string name="(\w+)">([^<]*)<\/string>/g, (_, name, value) => { strings[name] = value; });
+    return strings;
+  }
+
   function renderMarkdown(md) {
     const doc = document.createElement("div");
-    doc.innerHTML = window.marked.parse(md);
+    // marked només conserva la primera paraula del bloc: «```xml preview» passa a «xml-preview».
+    doc.innerHTML = window.marked.parse(md.replace(/^```xml preview[ \t]*$/gm, "```xml-preview"));
+    const strings = pageStrings(md);
     const nextSlug = unique(new Map());
     doc.querySelectorAll("h2, h3").forEach(h => { h.id = nextSlug(h.textContent); });
     doc.querySelectorAll("pre > code").forEach(code => {
       const lang = (code.className.match(/language-(\w+)/) || [])[1] || "text";
-      code.parentElement.replaceWith(codeBlock(code.textContent.replace(/\n$/, ""), lang));
+      const text = code.textContent.replace(/\n$/, "");
+      const box = codeBlock(text, lang);
+      const preview = code.classList.contains("language-xml-preview") && window.layoutPreview
+        ? window.layoutPreview(box, text, strings) : null;
+      code.parentElement.replaceWith(preview || box);
     });
     doc.querySelectorAll("table").forEach(table => {
       const wrap = document.createElement("div");

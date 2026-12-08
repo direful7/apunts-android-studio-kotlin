@@ -21,7 +21,7 @@ Un layout defineix quins elements té una pantalla i on van: textos, camps per e
 
 Tot layout té **una sola etiqueta arrel** (un `ViewGroup`) i la resta d'elements van a dins.
 
-```xml
+```xml preview
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -61,7 +61,7 @@ Tot layout té **una sola etiqueta arrel** (un `ViewGroup`) i la resta d'element
 
 Per recordar `gravity` i `layout_gravity`: el que comença per `layout_` parla del pare. Per als marges, fes servir `Start` i `End` en lloc de `Left` i `Right`, perquè respecten els idiomes que s'escriuen de dreta a esquerra.
 
-```xml
+```xml preview
 <TextView
     android:id="@+id/textNom"
     android:layout_width="match_parent"
@@ -114,7 +114,7 @@ Amb `layout_weight`, els fills es reparteixen l'espai que sobra. En una fila, po
 
 Aquest exemple fa un títol i, a sota, dos botons que ocupen la meitat de l'amplada cadascun.
 
-```xml
+```xml preview
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -171,7 +171,7 @@ Cada fill es col·loca amb **restriccions**: es lliga al pare (`parent`) o a una
 - `layout_width="0dp"` vol dir «estira't entre les restriccions» (*match constraint*). No facis servir `match_parent` dins d'un `ConstraintLayout`.
 - Un marge només funciona si hi ha una restricció en aquell costat.
 
-```xml
+```xml preview
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -217,7 +217,7 @@ Cada fill es col·loca amb **restriccions**: es lliga al pare (`parent`) o a una
 
 Apila els fills com si fossin capes. Cada fill es col·loca amb `layout_gravity` (`center`, `top`, `bottom`, `start`, `end`...), i les posicions es combinen amb `|`. Sense `layout_gravity`, tots van a la cantonada de dalt a l'esquerra. Si dos fills coincideixen, el que és més avall a l'XML es dibuixa al damunt.
 
-```xml
+```xml preview
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -241,7 +241,7 @@ Apila els fills com si fossin capes. Cada fill es col·loca amb `layout_gravity`
 
 Permet desplaçar la pantalla en vertical quan el contingut no hi cap. Només admet **un fill directe**: s'hi posa un `LinearLayout` vertical i els elements van a dins. El fill ha de tenir l'alçada `wrap_content`.
 
-```xml
+```xml preview
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -274,7 +274,7 @@ Una pantalla que demana un nom i saluda.
 
 ### La pantalla: res/layout/activity_main.xml
 
-```xml
+```xml preview
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -388,7 +388,7 @@ class MainActivity : AppCompatActivity() {
 
 Una pantalla d'accés amb `ConstraintLayout`: títol, usuari, contrasenya, una casella per recordar la sessió i un botó a baix de tot. Serveix de base per muntar una pantalla sencera: canvia-hi els `id` i els textos.
 
-```xml
+```xml preview
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"

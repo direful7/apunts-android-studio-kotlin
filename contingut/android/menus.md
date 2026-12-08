@@ -95,7 +95,7 @@ Una pantalla amb una barra superior que té tres accions.
 
 ### La pantalla: res/layout/activity_main.xml
 
-```xml
+```xml preview
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"

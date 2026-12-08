@@ -132,7 +132,7 @@ L'Activity mostra un Fragment i li passa un nom perquè saludi. Necessita [view 
 
 ### El layout del Fragment: res/layout/fragment_salutacio.xml
 
-```xml
+```xml preview
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
