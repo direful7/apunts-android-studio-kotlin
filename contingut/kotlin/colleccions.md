@@ -70,7 +70,9 @@ fun main() {
     println(estoc["tisores"] ?: 0) // 0
 
     for ((producte, unitats) in estoc) {
-        println("$producte: $unitats") // una línia per producte
+        println("$producte: $unitats") // llapis: 12
+                                       // goma: 3
+                                       // regle: 5
     }
 }
 ```
@@ -100,13 +102,16 @@ fun main() {
     val colors = listOf("vermell", "verd")
 
     for (color in colors) {
-        println(color)
+        println(color) // vermell
+                       // verd
     }
 
-    colors.forEach { println(it.uppercase()) }
+    colors.forEach { println(it.uppercase()) } // VERMELL
+                                               // VERD
 
     for ((posicio, color) in colors.withIndex()) {
-        println("$posicio: $color")
+        println("$posicio: $color") // 0: vermell
+                                    // 1: verd
     }
 }
 ```

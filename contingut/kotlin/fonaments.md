@@ -39,7 +39,7 @@ fun main() {
 
     exercicisFets = exercicisFets + 1
 
-    println("$assignatura: $exercicisFets exercici fet")
+    println("$assignatura: $exercicisFets exercici fet") // Android: 1 exercici fet
 }
 ```
 
@@ -62,7 +62,7 @@ fun main() {
         else -> "Insuficient"
     }
 
-    println("$resultat ($qualificacio)")
+    println("$resultat ($qualificacio)") // Aprovat (Notable)
 }
 ```
 
@@ -98,11 +98,15 @@ fun main() {
     val temes = listOf("Variables", "Funcions", "Classes")
 
     for (tema in temes) {
-        println("Per repassar: $tema")
+        println("Per repassar: $tema") // Per repassar: Variables
+                                       // Per repassar: Funcions
+                                       // Per repassar: Classes
     }
 
     for (intent in 1..3) {
-        println("Intent $intent")
+        println("Intent $intent") // Intent 1
+                                  // Intent 2
+                                  // Intent 3
     }
 }
 ```
@@ -128,9 +132,9 @@ fun main() {
 fun main() {
     val text: String? = "42"
 
-    text?.let { println("Has escrit $it") }   // només si no és null
+    text?.let { println("Has escrit $it") }   // Has escrit 42 (només si no és null)
     val numero = text?.toIntOrNull() ?: 0       // 42; amb "abc" o null, 0
-    println(numero)
+    println(numero)                             // 42
 }
 ```
 
@@ -152,8 +156,10 @@ fun divideix(a: Int, b: Int) {
 }
 
 fun main() {
-    divideix(10, 2) // 5 i Operació acabada
-    divideix(10, 0) // missatge d'error i Operació acabada
+    divideix(10, 2) // 5
+                    // Operació acabada
+    divideix(10, 0) // No es pot dividir entre zero
+                    // Operació acabada
 
     // try també torna un valor
     val edat = try { "abc".toInt() } catch (e: NumberFormatException) { -1 }
