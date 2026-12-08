@@ -29,6 +29,8 @@ Després obre `http://localhost:8000`. Obrir `index.html` amb doble clic no carr
 2. Afegeix el tema a `config.js`.
 3. Executa `python eines/revisa.py`.
 
+Per mostrar un layout XML amb la vista prèvia del mòbil al costat, obre el bloc amb ` ```xml preview ` en lloc de ` ```xml `. Funciona amb un layout sencer (una sola arrel); els textos `@string/...` es busquen als `<string>` del mateix tema.
+
 Quan un tema deixi d'estar pendent, treu `pending: true`. Quan hagis provat els exemples, treu `untested: true`.
 
 ## Publicar

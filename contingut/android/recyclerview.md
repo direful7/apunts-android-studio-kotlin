@@ -81,7 +81,7 @@ Una llista de tasques. Quan en toques una, surt un missatge amb el títol.
 
 Es dissenya **una sola** fila. L'alçada ha de ser `wrap_content`.
 
-```xml
+```xml preview
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"

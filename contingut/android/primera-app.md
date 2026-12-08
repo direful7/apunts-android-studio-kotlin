@@ -120,7 +120,7 @@ Una pantalla amb un botó que compta les vegades que es prem.
 
 ### La pantalla: res/layout/activity_main.xml
 
-```xml
+```xml preview
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"

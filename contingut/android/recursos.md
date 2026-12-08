@@ -221,7 +221,7 @@ A `res/values/colors.xml` calen `blau_fosc` i `blau_suau`, i a `res/drawable`, u
 
 ### La pantalla: res/layout/activity_main.xml
 
-```xml
+```xml preview
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
