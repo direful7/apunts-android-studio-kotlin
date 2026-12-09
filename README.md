@@ -31,6 +31,8 @@ Després obre `http://localhost:8000`. Obrir `index.html` amb doble clic no carr
 
 Per mostrar un layout XML amb la vista prèvia del mòbil al costat, obre el bloc amb ` ```xml preview ` en lloc de ` ```xml `. Funciona amb un layout sencer (una sola arrel); els textos `@string/...` es busquen als `<string>` del mateix tema.
 
+Per fer una pregunta tipus test interactiva, escriu la pregunta, una llista d'opcions `- A) ...`, `- B) ...` i, just després, un `<details>` amb `<summary>Resposta</summary>` que comenci amb la lletra correcta en negreta (`**C.**`). La web converteix les opcions en botons que diuen si l'opció triada és correcta. Mira `contingut/consulta/test.md`.
+
 Quan un tema deixi d'estar pendent, treu `pending: true`. Quan hagis provat els exemples, treu `untested: true`.
 
 ## Publicar

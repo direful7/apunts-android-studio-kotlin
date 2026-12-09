@@ -89,6 +89,99 @@
     setTimeout(() => { button.textContent = "Copia"; }, 1800);
   }
 
+  /* ---------- Preguntes tipus test ---------- */
+  // Una pregunta al Markdown és una llista d'opcions «A) ...» seguida d'un <details>
+  // que comença amb «**C.**». Les opcions passen a ser botons que diuen si l'opció és correcta.
+  const OPTION = /^\s*([A-H])\)\s+/;
+
+  function buildQuiz(doc) {
+    let count = 0;
+    doc.querySelectorAll("ul").forEach(list => {
+      const items = [...list.children];
+      const details = list.nextElementSibling;
+      const answer = details && details.tagName === "DETAILS" && details.querySelector("p > strong:first-child");
+      const right = answer && (answer.textContent.match(/^([A-H])\.$/) || [])[1];
+      if (!right || items.length < 2 || !items.every(li => OPTION.test(li.textContent))) return;
+      const question = list.previousElementSibling;
+      const box = document.createElement("div");
+      box.className = "quiz";
+      box.dataset.right = right;
+      box.setAttribute("role", "group");
+      if (question) box.setAttribute("aria-label", question.textContent.replace(/\s*★.*$/, ""));
+      items.forEach(li => {
+        const letter = li.textContent.match(OPTION)[1];
+        const first = li.firstChild;
+        if (first && first.nodeType === Node.TEXT_NODE) first.textContent = first.textContent.replace(OPTION, "");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-opt";
+        btn.dataset.letter = letter;
+        btn.innerHTML = '<span class="quiz-letter">' + letter + "</span><span>" + li.innerHTML + "</span>";
+        box.appendChild(btn);
+      });
+      const feedback = document.createElement("p");
+      feedback.className = "quiz-feedback";
+      feedback.setAttribute("aria-live", "polite");
+      box.appendChild(feedback);
+      list.replaceWith(box);
+      details.classList.add("quiz-answer");
+      count += 1;
+    });
+    if (count > 1) {
+      const score = document.createElement("div");
+      score.className = "quiz-score";
+      score.innerHTML = '<p aria-live="polite"></p><button type="button" class="quiz-reset">Torna a començar</button>';
+      doc.appendChild(score);
+      updateScore(score);
+    }
+  }
+
+  function updateScore(score) {
+    const all = score.parentElement ? score.parentElement.querySelectorAll(".quiz") : [];
+    const done = [...all].filter(q => q.dataset.chosen);
+    const ok = done.filter(q => q.dataset.chosen === q.dataset.right).length;
+    score.querySelector("p").innerHTML = done.length
+      ? "<strong>" + ok + " de " + done.length + "</strong> encertades · " + (all.length - done.length) + " per respondre"
+      : all.length + " preguntes. Tria una opció per comprovar-la.";
+    score.querySelector(".quiz-reset").hidden = !done.length;
+  }
+
+  function answer(btn) {
+    const box = btn.closest(".quiz");
+    if (box.dataset.chosen) return;
+    const chosen = btn.dataset.letter;
+    const right = box.dataset.right;
+    box.dataset.chosen = chosen;
+    box.classList.add(chosen === right ? "is-right" : "is-wrong");
+    box.querySelectorAll(".quiz-opt").forEach(b => {
+      b.disabled = true;
+      if (b.dataset.letter === right) b.classList.add("right");
+      else if (b === btn) b.classList.add("wrong");
+    });
+    box.querySelector(".quiz-feedback").textContent = chosen === right
+      ? "Correcte!"
+      : "Incorrecte. La resposta correcta és la " + right + ".";
+    const details = box.nextElementSibling;
+    if (details && details.tagName === "DETAILS") details.open = true;
+    const score = main.querySelector(".quiz-score");
+    if (score) updateScore(score);
+  }
+
+  function resetQuiz() {
+    main.querySelectorAll(".quiz").forEach(box => {
+      delete box.dataset.chosen;
+      box.classList.remove("is-right", "is-wrong");
+      box.querySelectorAll(".quiz-opt").forEach(b => { b.disabled = false; b.classList.remove("right", "wrong"); });
+      box.querySelector(".quiz-feedback").textContent = "";
+      const details = box.nextElementSibling;
+      if (details && details.tagName === "DETAILS") details.open = false;
+    });
+    const score = main.querySelector(".quiz-score");
+    if (score) updateScore(score);
+    const first = main.querySelector(".quiz");
+    if (first) (first.previousElementSibling || first).scrollIntoView({ block: "center" });
+  }
+
   /* ---------- Pàgines ---------- */
   // Textos de strings.xml que apareixen al mateix tema, per a les vistes prèvies.
   function pageStrings(md) {
@@ -119,6 +212,7 @@
       wrap.appendChild(table);
     });
     doc.querySelectorAll('a[href^="http"]').forEach(a => { a.target = "_blank"; a.rel = "noopener noreferrer"; });
+    buildQuiz(doc);
     return doc;
   }
 
@@ -393,6 +487,8 @@
   /* ---------- Esdeveniments ---------- */
   document.addEventListener("click", e => {
     if (e.target.closest(".copy")) copy(e.target.closest(".copy"));
+    if (e.target.closest(".quiz-opt")) answer(e.target.closest(".quiz-opt"));
+    if (e.target.closest(".quiz-reset")) resetQuiz();
     const skip = e.target.closest(".skip");
     if (skip) { e.preventDefault(); main.focus(); }
     const link = e.target.closest('a[href^="#/"]');
