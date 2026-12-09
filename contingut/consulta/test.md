@@ -4,7 +4,9 @@ Preguntes d'opció múltiple per practicar la part teòrica, amb la resposta i u
 
 ## Com fer servir aquesta pàgina
 
-- Llegeix la pregunta, tria una opció i obre **Resposta** per comprovar-la.
+- Llegeix la pregunta i toca una opció: la web et diu si és correcta, marca la bona en verd i obre l'explicació.
+- Si vols veure la solució sense respondre, obre **Resposta**.
+- A baix de tot tens el recompte d'encerts i el botó **Torna a començar**.
 - Només hi ha **una** resposta correcta a cada pregunta.
 - Cada bloc acaba amb l'enllaç al tema dels apunts on s'explica.
 - Cada pregunta porta una marca de freqüència i el seu origen:
