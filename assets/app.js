@@ -71,6 +71,71 @@
     return box;
   }
 
+  // Codi per omplir: cada «[[resposta]]» passa a ser un camp de text.
+  // Es poden acceptar diverses respostes separades per «|»: «[[val|var]]».
+  const GAP = /\[\[([^\[\]]+)\]\]/g;
+  const sameCode = (a, b) => a.replace(/\s+/g, "") === b.replace(/\s+/g, "");
+
+  function fillBlock(code, lang) {
+    const answers = [];
+    const marked = code.replace(GAP, (_, a) => {
+      answers.push(a.split("|").map(x => x.trim()));
+      return "\uE000" + String.fromCharCode(96 + answers.length) + "\uE001";
+    });
+    const html = window.colorize(marked, lang).replace(/\uE000(?:<[^>]*>)?([a-z])(?:<\/span>)?\uE001/g, (_, c) => {
+      const i = c.charCodeAt(0) - 97;
+      const size = Math.max(3, ...answers[i].map(a => a.length)) + 1;
+      return '<input class="fill-gap" data-i="' + i + '" size="' + size + '" autocomplete="off" autocapitalize="off" ' +
+        'autocorrect="off" spellcheck="false" aria-label="Buit ' + (i + 1) + '">';
+    });
+    const box = document.createElement("div");
+    box.className = "code code-fill";
+    box.dataset.lang = lang;
+    box.dataset.right = "ok";
+    box.dataset.answers = JSON.stringify(answers);
+    box.innerHTML = '<div class="code-head"><span>' + esc(LANG_NAMES[lang] || lang) + " · omple els buits</span></div>" +
+      "<pre><code>" + html + "</code></pre>" +
+      '<div class="fill-bar"><button type="button" class="fill-check">Comprova</button>' +
+      '<button type="button" class="fill-show">Mostra la solució</button>' +
+      '<p class="quiz-feedback" aria-live="polite"></p></div>';
+    return box;
+  }
+
+  function checkFill(box, reveal) {
+    if (box.classList.contains("done")) return;
+    const answers = JSON.parse(box.dataset.answers);
+    const gaps = [...box.querySelectorAll(".fill-gap")];
+    const feedback = box.querySelector(".quiz-feedback");
+    const isRight = g => answers[g.dataset.i].some(a => sameCode(a, g.value));
+    if (!reveal && gaps.some(g => !g.value.trim())) {
+      box.classList.remove("is-right", "is-wrong");
+      feedback.textContent = "Omple tots els buits abans de comprovar.";
+      return;
+    }
+    const good = gaps.filter(isRight).length;
+    if (!box.dataset.chosen) box.dataset.chosen = !reveal && good === gaps.length ? "ok" : "ko";
+    gaps.forEach(g => {
+      const right = isRight(g);
+      if (reveal && !right) { g.value = answers[g.dataset.i][0]; g.classList.add("shown"); }
+      g.classList.toggle("right", right);
+      g.classList.toggle("wrong", !right && !reveal);
+    });
+    const finished = reveal || good === gaps.length;
+    box.classList.toggle("is-right", !reveal && finished);
+    box.classList.toggle("is-wrong", !finished || reveal);
+    feedback.textContent = reveal ? "Aquesta és la solució. Els buits en blau eren els que faltaven."
+      : finished ? "Correcte!" : good + " de " + gaps.length + " buits correctes. Corregeix els vermells i torna a comprovar.";
+    if (finished) {
+      box.classList.add("done");
+      gaps.forEach(g => { g.readOnly = true; });
+      box.querySelectorAll(".fill-bar button").forEach(b => { b.disabled = true; });
+      const details = box.nextElementSibling;
+      if (details && details.tagName === "DETAILS") details.open = true;
+    }
+    const score = main.querySelector(".quiz-score");
+    if (score) updateScore(score);
+  }
+
   async function copy(button) {
     const text = button.closest(".code").querySelector("code").textContent;
     let ok = false;
@@ -127,6 +192,7 @@
       details.classList.add("quiz-answer");
       count += 1;
     });
+    count += doc.querySelectorAll(".code-fill").length;
     if (count > 1) {
       const score = document.createElement("div");
       score.className = "quiz-score";
@@ -137,7 +203,7 @@
   }
 
   function updateScore(score) {
-    const all = score.parentElement ? score.parentElement.querySelectorAll(".quiz") : [];
+    const all = score.parentElement ? score.parentElement.querySelectorAll(".quiz, .code-fill") : [];
     const done = [...all].filter(q => q.dataset.chosen);
     const ok = done.filter(q => q.dataset.chosen === q.dataset.right).length;
     score.querySelector("p").innerHTML = done.length
@@ -176,9 +242,18 @@
       const details = box.nextElementSibling;
       if (details && details.tagName === "DETAILS") details.open = false;
     });
+    main.querySelectorAll(".code-fill").forEach(box => {
+      delete box.dataset.chosen;
+      box.classList.remove("is-right", "is-wrong", "done");
+      box.querySelectorAll(".fill-gap").forEach(g => { g.value = ""; g.readOnly = false; g.classList.remove("right", "wrong", "shown"); });
+      box.querySelectorAll(".fill-bar button").forEach(b => { b.disabled = false; });
+      box.querySelector(".quiz-feedback").textContent = "";
+      const details = box.nextElementSibling;
+      if (details && details.tagName === "DETAILS") details.open = false;
+    });
     const score = main.querySelector(".quiz-score");
     if (score) updateScore(score);
-    const first = main.querySelector(".quiz");
+    const first = main.querySelector(".quiz, .code-fill");
     if (first) (first.previousElementSibling || first).scrollIntoView({ block: "center" });
   }
 
@@ -193,13 +268,14 @@
   function renderMarkdown(md) {
     const doc = document.createElement("div");
     // marked només conserva la primera paraula del bloc: «```xml preview» passa a «xml-preview».
-    doc.innerHTML = window.marked.parse(md.replace(/^```xml preview[ \t]*$/gm, "```xml-preview"));
+    doc.innerHTML = window.marked.parse(md.replace(/^```xml preview[ \t]*$/gm, "```xml-preview").replace(/^```(kotlin|xml) fill[ \t]*$/gm, "```$1-fill"));
     const strings = pageStrings(md);
     const nextSlug = unique(new Map());
     doc.querySelectorAll("h2, h3").forEach(h => { h.id = nextSlug(h.textContent); });
     doc.querySelectorAll("pre > code").forEach(code => {
       const lang = (code.className.match(/language-(\w+)/) || [])[1] || "text";
       const text = code.textContent.replace(/\n$/, "");
+      if (code.classList.contains("language-" + lang + "-fill")) { code.parentElement.replaceWith(fillBlock(text, lang)); return; }
       const box = codeBlock(text, lang);
       const preview = code.classList.contains("language-xml-preview") && window.layoutPreview
         ? window.layoutPreview(box, text, strings) : null;
@@ -285,12 +361,12 @@
       '<button type="button" data-f="xml" aria-pressed="false">XML</button></div>';
     for (const page of pages.filter(p => !p.auto && !p.pending)) {
       const doc = renderMarkdown(await load(page.id));
-      const blocks = [...doc.querySelectorAll(".code")];
+      const blocks = [...doc.querySelectorAll(".code:not(.code-fill)")];
       if (!blocks.length) continue;
       const group = document.createElement("section");
       group.innerHTML = "<h2>" + esc(page.title) + "</h2>";
       let heading = null, title = null;
-      doc.querySelectorAll("h2, h3, .code").forEach(el => {
+      doc.querySelectorAll("h2, h3, .code:not(.code-fill)").forEach(el => {
         if (!el.classList.contains("code")) { heading = el; return; }
         const item = document.createElement("div");
         item.className = "snippet";
@@ -425,7 +501,7 @@
           const heading = plain(m[2]).trim();
           entry = { page, heading, slug: nextSlug(heading), text: "" };
         } else if (!line.startsWith("# ")) {
-          entry.text += (inCode ? line : plain(line)) + " ";
+          entry.text += (inCode ? line.replace(GAP, "___") : plain(line)) + " ";
         }
       }
       entries.push(entry);
@@ -489,6 +565,8 @@
     if (e.target.closest(".copy")) copy(e.target.closest(".copy"));
     if (e.target.closest(".quiz-opt")) answer(e.target.closest(".quiz-opt"));
     if (e.target.closest(".quiz-reset")) resetQuiz();
+    if (e.target.closest(".fill-check")) checkFill(e.target.closest(".code-fill"), false);
+    if (e.target.closest(".fill-show")) checkFill(e.target.closest(".code-fill"), true);
     const skip = e.target.closest(".skip");
     if (skip) { e.preventDefault(); main.focus(); }
     const link = e.target.closest('a[href^="#/"]');
@@ -516,6 +594,11 @@
     }
   });
   document.addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target.classList && e.target.classList.contains("fill-gap")) {
+      e.preventDefault();
+      checkFill(e.target.closest(".code-fill"), false);
+      return;
+    }
     if (e.key === "Escape") setMenu(false);
     const typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
     if ((e.key === "/" && !typing) || (e.key === "k" && (e.ctrlKey || e.metaKey))) { e.preventDefault(); openSearch(); }
@@ -525,6 +608,9 @@
     const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
     root.dataset.theme = dark ? "light" : "dark";
     try { localStorage.setItem("tema", root.dataset.theme); } catch (e) { /* sense emmagatzematge */ }
+  });
+  document.addEventListener("input", e => {
+    if (e.target.classList && e.target.classList.contains("fill-gap")) e.target.classList.remove("wrong");
   });
   window.addEventListener("scroll", spy, { passive: true });
   window.addEventListener("hashchange", route);

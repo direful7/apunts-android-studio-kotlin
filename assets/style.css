@@ -162,6 +162,23 @@ summary { cursor: pointer; font-weight: 650; }
 .quiz-reset { border: 1px solid var(--line); background: var(--soft); color: var(--blue); border-radius: 2rem; padding: .25rem .9rem; font-weight: 650; white-space: nowrap; }
 .quiz-reset:hover { border-color: var(--blue); }
 
+/* Codi per omplir */
+.fill-gap {
+  font: inherit; color: var(--ink); background: var(--bg); border: 1px dashed var(--blue); border-radius: .3rem;
+  padding: 0 .25rem; margin: 0 .05rem; max-width: 100%; line-height: 1.35;
+}
+.fill-gap:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-style: solid; }
+.fill-gap.right { border: 1.5px solid var(--ok); background: var(--ok-soft); }
+.fill-gap.wrong { border: 1.5px solid var(--bad); background: var(--bad-soft); }
+.fill-gap.shown { border: 1.5px solid var(--blue); background: var(--blue-soft); }
+.fill-gap[readonly] { cursor: default; }
+.fill-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; padding: .55rem .9rem; border-top: 1px solid var(--line); background: var(--bg); }
+.fill-bar button { border: 1px solid var(--line); background: var(--soft); color: var(--blue); border-radius: 2rem; padding: .25rem .9rem; font: inherit; font-weight: 650; cursor: pointer; }
+.fill-bar .fill-check { background: var(--blue); border-color: var(--blue); color: var(--bg); }
+.fill-bar button:hover:not(:disabled) { border-color: var(--blue); }
+.fill-bar button:disabled { opacity: .5; cursor: default; }
+.fill-bar .quiz-feedback { flex-basis: 100%; }
+
 /* Codi */
 .code { margin: 1rem 0 1.25rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--soft); overflow: hidden; }
 .code-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .2rem .35rem .2rem .9rem; border-bottom: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
@@ -321,6 +338,6 @@ mark { background: #ffe38a; color: #16213a; border-radius: .15rem; }
   .side { transition: transform .2s ease, visibility .2s; }
 }
 @media print {
-  .top, .side, .toc, .toc-inline, .pager, .copy, .quiz-score { display: none !important; }
+  .top, .side, .toc, .toc-inline, .pager, .copy, .quiz-score, .fill-bar { display: none !important; }
   .shell { display: block; }
 }
