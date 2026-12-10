@@ -33,6 +33,10 @@ Per mostrar un layout XML amb la vista prèvia del mòbil al costat, obre el blo
 
 Per fer una pregunta tipus test interactiva, escriu la pregunta, una llista d'opcions `- A) ...`, `- B) ...` i, just després, un `<details>` amb `<summary>Resposta</summary>` que comenci amb la lletra correcta en negreta (`**C.**`). La web converteix les opcions en botons que diuen si l'opció triada és correcta. Mira `contingut/consulta/test.md`.
 
+Afegeix al final del `<details>` una línia `Font:` amb l'enllaç a l'apartat dels apunts (`#/<tema>?h=<apartat>`) i a la documentació oficial.
+
+Per fer un exercici de completar codi, obre el bloc amb ` ```kotlin fill ` o ` ```xml fill ` i escriu cada buit entre claudàtors dobles: `[[match_parent]]`. Si s'accepten diverses respostes, separa-les amb `|`: `[[val|var]]`. Just després del bloc, posa un `<details>` amb l'explicació. Mira `contingut/consulta/completa-codi.md`.
+
 Quan un tema deixi d'estar pendent, treu `pending: true`. Quan hagis provat els exemples, treu `untested: true`.
 
 ## Publicar
