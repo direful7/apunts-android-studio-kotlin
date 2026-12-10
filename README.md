@@ -35,6 +35,8 @@ Per fer una pregunta tipus test interactiva, escriu la pregunta, una llista d'op
 
 Afegeix al final del `<details>` una línia `Font:` amb l'enllaç a l'apartat dels apunts (`#/<tema>?h=<apartat>`) i a la documentació oficial.
 
+Sota la `Font:`, afegeix `Fonts públiques:` i una llista amb dues pàgines públiques (Kotlin, Android Developers o codelabs) que expliquin el que diu la resposta. Enllaça l'apartat concret (`#ancora`) quan n'hi hagi i comprova que la pàgina respon i que l'àncora existeix.
+
 Per fer un exercici de completar codi, obre el bloc amb ` ```kotlin fill ` o ` ```xml fill ` i escriu cada buit entre claudàtors dobles: `[[match_parent]]`. Si s'accepten diverses respostes, separa-les amb `|`: `[[val|var]]`. Just després del bloc, posa un `<details>` amb l'explicació. Mira `contingut/consulta/completa-codi.md`.
 
 Quan un tema deixi d'estar pendent, treu `pending: true`. Quan hagis provat els exemples, treu `untested: true`.
