@@ -10,6 +10,7 @@ Preguntes d'opció múltiple per practicar la part teòrica, amb la resposta i u
 - Només hi ha **una** resposta correcta a cada pregunta.
 - Cada bloc acaba amb l'enllaç al tema dels apunts on s'explica.
 - Cada resposta porta una línia **Font** amb l'apartat dels apunts d'on surt la pregunta i la pàgina de la documentació oficial (Kotlin o Android Developers) on es pot ampliar.
+- Sota la **Font** hi ha **Fonts públiques**: enllaços a pàgines públiques (documentació de Kotlin, guies i referència d'Android Developers, codelabs) que expliquen el que diu la resposta. Les pots obrir per comprovar-la o ampliar-la.
 - Per practicar escrivint codi, ves a [Completa el codi](#/consulta/completa-codi).
 - Cada pregunta porta una marca de freqüència i el seu origen:
 
@@ -56,6 +57,11 @@ Si tens poc temps, repassa primer aquestes: 1, 2, 3, 7, 10, 12, 17, 21, 22, 23, 
 
 Font: [Fonaments › Variables: val i var](#/kotlin/fonaments?h=variables-val-i-var) · [Kotlin: Basic syntax](https://kotlinlang.org/docs/basic-syntax.html#variables)
 
+Fonts públiques:
+
+- [Kotlin Tour: Variables](https://kotlinlang.org/docs/kotlin-tour-hello-world.html#variables)
+- [Codelab Android: Variables en Kotlin](https://developer.android.com/codelabs/basic-android-kotlin-compose-variables)
+
 </details>
 
 **2. Quina és la capçalera correcta d'una funció que rep dos enters i retorna un enter?** ★★★ · Kahoot
@@ -71,6 +77,11 @@ Font: [Fonaments › Variables: val i var](#/kotlin/fonaments?h=variables-val-i-
 **A.** En Kotlin es fa servir `fun`, primer el nom del paràmetre i després el tipus (`a: Int`), i el tipus de retorn va al final, després de `:`. La C és l'ordre de Java i la D és Python.
 
 Font: [Funcions › Declarar i cridar una funció](#/kotlin/funcions?h=declarar-i-cridar-una-funcio) · [Kotlin: Functions](https://kotlinlang.org/docs/functions.html)
+
+Fonts públiques:
+
+- [Kotlin: Funcions (Basic syntax)](https://kotlinlang.org/docs/basic-syntax.html#functions)
+- [Kotlin Tour: Functions](https://kotlinlang.org/docs/kotlin-tour-functions.html)
 
 </details>
 
@@ -88,6 +99,11 @@ Font: [Funcions › Declarar i cridar una funció](#/kotlin/funcions?h=declarar-
 
 Font: [Fonaments › Valors nuls](#/kotlin/fonaments?h=valors-nuls) · [Kotlin: Null safety](https://kotlinlang.org/docs/null-safety.html)
 
+Fonts públiques:
+
+- [Kotlin: Operador de crida segura ?.](https://kotlinlang.org/docs/null-safety.html#safe-call-operator)
+- [Kotlin Tour: Null safety](https://kotlinlang.org/docs/kotlin-tour-null-safety.html)
+
 </details>
 
 **4. Si `nom` és `null`, quin valor té `val lletres = nom?.length ?: 0`?** ★★ · Kahoot, variant
@@ -104,6 +120,11 @@ Font: [Fonaments › Valors nuls](#/kotlin/fonaments?h=valors-nuls) · [Kotlin: 
 
 Font: [Fonaments › Valors nuls](#/kotlin/fonaments?h=valors-nuls) · [Kotlin: Null safety](https://kotlinlang.org/docs/null-safety.html)
 
+Fonts públiques:
+
+- [Kotlin: Operador Elvis ?:](https://kotlinlang.org/docs/null-safety.html#elvis-operator)
+- [Codelab Android: Nul·labilitat en Kotlin](https://developer.android.com/codelabs/basic-android-kotlin-compose-nullability)
+
 </details>
 
 **5. Què passa si escrius `nom!!.length` i `nom` és `null`?** ★★ · Nova
@@ -119,6 +140,11 @@ Font: [Fonaments › Valors nuls](#/kotlin/fonaments?h=valors-nuls) · [Kotlin: 
 **B.** `!!` vol dir «estic segur que no és null». Si t'equivoques, l'app es tanca. Per això és millor `?.` amb `?:`.
 
 Font: [Fonaments › Valors nuls](#/kotlin/fonaments?h=valors-nuls) · [Kotlin: Null safety](https://kotlinlang.org/docs/null-safety.html)
+
+Fonts públiques:
+
+- [Kotlin: Operador d'asserció no nul !!](https://kotlinlang.org/docs/null-safety.html#not-null-assertion-operator)
+- [Codelab Android: Nul·labilitat en Kotlin](https://developer.android.com/codelabs/basic-android-kotlin-compose-nullability)
 
 </details>
 
@@ -141,6 +167,11 @@ println("$ciutat té ${ciutat.length} lletres")
 
 Font: [Fonaments › Variables i text](#/kotlin/fonaments?h=variables-i-text) · [Kotlin: String templates](https://kotlinlang.org/docs/strings.html#string-templates)
 
+Fonts públiques:
+
+- [Kotlin: Plantilles de text (Basic syntax)](https://kotlinlang.org/docs/basic-syntax.html#string-templates)
+- [Kotlin Tour: String templates](https://kotlinlang.org/docs/kotlin-tour-hello-world.html#string-templates)
+
 </details>
 
 **7. Per a què serveix principalment una `data class`?** ★★★ · Kahoot
@@ -156,6 +187,11 @@ Font: [Fonaments › Variables i text](#/kotlin/fonaments?h=variables-i-text) ·
 **A.** El compilador genera `toString()`, `equals()`, `hashCode()`, `copy()` i les funcions `componentN()` a partir de les propietats del constructor. És el que es fa servir per al model d'una llista (`Llibre`, `Tasca`...).
 
 Font: [Classes i objectes › Data class](#/kotlin/classes-objectes?h=data-class) · [Kotlin: Data classes](https://kotlinlang.org/docs/data-classes.html)
+
+Fonts públiques:
+
+- [Codelab Android: Genèrics, objectes i extensions (data classes)](https://developer.android.com/codelabs/basic-android-kotlin-compose-generics)
+- [Kotlin Tour: Data classes](https://kotlinlang.org/docs/kotlin-tour-classes.html#data-classes)
 
 </details>
 
@@ -173,6 +209,11 @@ Font: [Classes i objectes › Data class](#/kotlin/classes-objectes?h=data-class
 
 Font: [Classes i objectes › Data class](#/kotlin/classes-objectes?h=data-class) · [Kotlin: Data classes](https://kotlinlang.org/docs/data-classes.html)
 
+Fonts públiques:
+
+- [Kotlin: Còpia d'una data class](https://kotlinlang.org/docs/data-classes.html#copying)
+- [Kotlin Tour: Copiar una instància](https://kotlinlang.org/docs/kotlin-tour-classes.html#copy-instance)
+
 </details>
 
 **9. Quina diferència hi ha entre `==` i `===`?** ★★ · Kahoot
@@ -188,6 +229,11 @@ Font: [Classes i objectes › Data class](#/kotlin/classes-objectes?h=data-class
 **A.** `==` crida `equals()`. `===` només és cert si les dues variables apunten al mateix objecte. Dues `data class` amb les mateixes dades són `==` però no `===`.
 
 Font: [Classes i objectes › Data class](#/kotlin/classes-objectes?h=data-class) · [Kotlin: Equality](https://kotlinlang.org/docs/equality.html)
+
+Fonts públiques:
+
+- [Kotlin: Igualtat estructural ==](https://kotlinlang.org/docs/equality.html#structural-equality)
+- [Kotlin: Igualtat referencial ===](https://kotlinlang.org/docs/equality.html#referential-equality)
 
 </details>
 
@@ -205,6 +251,11 @@ Font: [Classes i objectes › Data class](#/kotlin/classes-objectes?h=data-class
 
 Font: [Col·leccions › Llistes](#/kotlin/colleccions?h=llistes) · [Kotlin: Collections overview](https://kotlinlang.org/docs/collections-overview.html)
 
+Fonts públiques:
+
+- [Kotlin: Col·leccions de només lectura i mutables](https://kotlinlang.org/docs/collections-overview.html#read-only-and-mutable-collections)
+- [Kotlin Tour: Collections](https://kotlinlang.org/docs/kotlin-tour-collections.html)
+
 </details>
 
 **11. Per a què serveix el bloc `init` d'una classe?** ★★ · Kahoot
@@ -220,6 +271,11 @@ Font: [Col·leccions › Llistes](#/kotlin/colleccions?h=llistes) · [Kotlin: Co
 **B.** El codi d'`init` s'executa just després del constructor principal, cada vegada que es crea una instància. Kotlin no té destructors.
 
 Font: [Classes i objectes › El bloc init i els constructors secundaris](#/kotlin/classes-objectes?h=el-bloc-init-i-els-constructors-secundaris) · [Kotlin: Classes](https://kotlinlang.org/docs/classes.html)
+
+Fonts públiques:
+
+- [Kotlin: Blocs d'inicialització init](https://kotlinlang.org/docs/classes.html#initializer-blocks)
+- [Codelab Android: Classes i objectes en Kotlin](https://developer.android.com/codelabs/basic-android-kotlin-compose-classes-and-objects)
 
 </details>
 
@@ -237,6 +293,11 @@ Font: [Classes i objectes › El bloc init i els constructors secundaris](#/kotl
 
 Font: [Classes i objectes › Herència](#/kotlin/classes-objectes?h=herencia) · [Kotlin: Inheritance](https://kotlinlang.org/docs/inheritance.html)
 
+Fonts públiques:
+
+- [Kotlin Tour: Classes obertes i herència](https://kotlinlang.org/docs/kotlin-tour-intermediate-open-special-classes.html#open-classes)
+- [Codelab Android: Classes i objectes en Kotlin](https://developer.android.com/codelabs/basic-android-kotlin-compose-classes-and-objects)
+
 </details>
 
 **13. Escrius `class Gos : Animal()` i no compila: *This type is final*. Què hi falta?** ★★ · Kahoot, variant
@@ -253,6 +314,11 @@ Font: [Classes i objectes › Herència](#/kotlin/classes-objectes?h=herencia) �
 
 Font: [Classes i objectes › Herència](#/kotlin/classes-objectes?h=herencia) · [Kotlin: Inheritance](https://kotlinlang.org/docs/inheritance.html)
 
+Fonts públiques:
+
+- [Kotlin: La paraula clau open](https://kotlinlang.org/docs/inheritance.html#open-keyword)
+- [Kotlin: Sobreescriure mètodes](https://kotlinlang.org/docs/inheritance.html#overriding-methods)
+
 </details>
 
 **14. Quina diferència principal hi ha entre una `enum class` i una `sealed class`?** ★★ · Nova
@@ -268,6 +334,11 @@ Font: [Classes i objectes › Herència](#/kotlin/classes-objectes?h=herencia) �
 **B.** Les dues serveixen per a un conjunt tancat de casos, i el `when` pot comprovar que els has tractat tots sense `else`. La `sealed` és més flexible: cada cas pot ser una classe diferent amb les seves pròpies dades.
 
 Font: [Classes i objectes › Enum class](#/kotlin/classes-objectes?h=enum-class), [Classes i objectes › Sealed class i sealed interface](#/kotlin/classes-objectes?h=sealed-class-i-sealed-interface) · [Kotlin: Sealed classes](https://kotlinlang.org/docs/sealed-classes.html)
+
+Fonts públiques:
+
+- [Kotlin: Enum classes amb when](https://kotlinlang.org/docs/enum-classes.html#use-enum-constants-in-when-expressions)
+- [Kotlin: Sealed classes amb when](https://kotlinlang.org/docs/sealed-classes.html#use-sealed-classes-with-when-expression)
 
 </details>
 
@@ -291,6 +362,11 @@ object BicisRepository {
 
 Font: [Classes i objectes › Object i companion object](#/kotlin/classes-objectes?h=object-i-companion-object) · [Kotlin: Object declarations](https://kotlinlang.org/docs/object-declarations.html)
 
+Fonts públiques:
+
+- [Kotlin: Declaracions d'objecte](https://kotlinlang.org/docs/object-declarations.html#object-declarations-overview)
+- [Kotlin Tour: Objects](https://kotlinlang.org/docs/kotlin-tour-intermediate-objects.html)
+
 </details>
 
 **16. Per a què serveix el `companion object` amb una funció `newInstance()` dins d'un Fragment?** ★★ · Nova
@@ -306,6 +382,11 @@ Font: [Classes i objectes › Object i companion object](#/kotlin/classes-object
 **B.** El que hi ha dins de `companion object` es crida amb el nom de la classe, com els mètodes estàtics de Java. `newInstance` crea el Fragment i li posa un `Bundle` a `arguments`.
 
 Font: [Classes i objectes › Object i companion object](#/kotlin/classes-objectes?h=object-i-companion-object), [Fragments › El Fragment: SalutacioFragment.kt](#/android/fragments?h=el-fragment-salutaciofragment-kt) · [Kotlin: Object declarations](https://kotlinlang.org/docs/object-declarations.html)
+
+Fonts públiques:
+
+- [Kotlin: Companion objects](https://kotlinlang.org/docs/object-declarations.html#companion-objects)
+- [Android Developers: Fragment.setArguments (referència)](https://developer.android.com/reference/androidx/fragment/app/Fragment#setArguments(android.os.Bundle))
 
 </details>
 
@@ -323,6 +404,11 @@ Font: [Classes i objectes › Object i companion object](#/kotlin/classes-object
 
 Font: [Col·leccions › Filtrar, transformar i ordenar](#/kotlin/colleccions?h=filtrar-transformar-i-ordenar) · [Kotlin: Filtering collections](https://kotlinlang.org/docs/collection-filtering.html)
 
+Fonts públiques:
+
+- [Kotlin: Filtrar per predicat](https://kotlinlang.org/docs/collection-filtering.html#filter-by-predicate)
+- [Kotlin API: String.contains(ignoreCase)](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/contains.html)
+
 </details>
 
 **18. Què és `fun String.esCorreuValid(): Boolean`?** ★★ · Nova
@@ -338,6 +424,11 @@ Font: [Col·leccions › Filtrar, transformar i ordenar](#/kotlin/colleccions?h=
 **A.** Després la pots cridar com si fos de la classe: `campCorreu.text.toString().esCorreuValid()`. Dins de la funció, `this` és el text.
 
 Font: [Funcions › Funcions d'extensió](#/kotlin/funcions?h=funcions-d-extensio) · [Kotlin: Extensions](https://kotlinlang.org/docs/extensions.html)
+
+Fonts públiques:
+
+- [Kotlin: Funcions d'extensió](https://kotlinlang.org/docs/extensions.html#extension-functions)
+- [Kotlin Tour: Extension functions](https://kotlinlang.org/docs/kotlin-tour-intermediate-extension-functions.html)
 
 </details>
 
@@ -355,6 +446,11 @@ Font: [Funcions › Funcions d'extensió](#/kotlin/funcions?h=funcions-d-extensi
 
 Font: [Layouts amb XML › L'alternativa: view binding](#/android/layouts-xml?h=l-alternativa-view-binding) · [Kotlin: Properties](https://kotlinlang.org/docs/properties.html)
 
+Fonts públiques:
+
+- [Kotlin: Propietats lateinit](https://kotlinlang.org/docs/properties.html#late-initialized-properties-and-variables)
+- [Kotlin API: UninitializedPropertyAccessException](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-uninitialized-property-access-exception/)
+
 </details>
 
 **20. Quins valors pren `i` a `for (i in 0 until 4)`?** ★ · Nova
@@ -370,6 +466,11 @@ Font: [Layouts amb XML › L'alternativa: view binding](#/android/layouts-xml?h=
 **A.** `until` exclou el final. `0..4` sí que l'inclou. Per recórrer una llista és més clar `for (x in llista)`.
 
 Font: [Fonaments › Repetir amb for](#/kotlin/fonaments?h=repetir-amb-for) · [Kotlin: Ranges](https://kotlinlang.org/docs/ranges.html)
+
+Fonts públiques:
+
+- [Kotlin: Rangs i until](https://kotlinlang.org/docs/ranges.html#range)
+- [Kotlin: Bucles for](https://kotlinlang.org/docs/control-flow.html#for-loops)
 
 </details>
 
@@ -391,6 +492,11 @@ Temes relacionats: [Fonaments](#/kotlin/fonaments), [Funcions](#/kotlin/funcions
 
 Font: [Layouts amb XML › ConstraintLayout](#/android/layouts-xml?h=constraintlayout) · [Android Developers: ConstraintLayout](https://developer.android.com/develop/ui/views/layout/constraint-layout)
 
+Fonts públiques:
+
+- [Android Developers: Visió general de les restriccions](https://developer.android.com/develop/ui/views/layout/constraint-layout#constraints-overview)
+- [Android Developers: ConstraintLayout (referència)](https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintLayout)
+
 </details>
 
 **22. Quin valor de `layout_height` fa que una vista ocupi tota l'alçada lliure del seu contenidor?** ★★★ · Kahoot
@@ -406,6 +512,11 @@ Font: [Layouts amb XML › ConstraintLayout](#/android/layouts-xml?h=constraintl
 **C.** `match_parent` agafa la mida del pare. `0dp` només té aquest efecte dins d'un `ConstraintLayout` amb restriccions als dos costats, o amb `layout_weight` en un `LinearLayout`. `fill_content` no existeix.
 
 Font: [Layouts amb XML › Atributs comuns](#/android/layouts-xml?h=atributs-comuns) · [Android Developers: Layouts](https://developer.android.com/develop/ui/views/layout/declaring-layout)
+
+Fonts públiques:
+
+- [Android Developers: Mida, padding i marges](https://developer.android.com/develop/ui/views/layout/declaring-layout#SizePaddingMargins)
+- [Android Developers: ViewGroup.LayoutParams.MATCH_PARENT](https://developer.android.com/reference/android/view/ViewGroup.LayoutParams#MATCH_PARENT)
 
 </details>
 
@@ -423,6 +534,11 @@ Font: [Layouts amb XML › Atributs comuns](#/android/layouts-xml?h=atributs-com
 
 Font: [Layouts amb XML › Atributs comuns](#/android/layouts-xml?h=atributs-comuns) · [Android Developers: LinearLayout](https://developer.android.com/develop/ui/views/layout/linear)
 
+Fonts públiques:
+
+- [Android Developers: LinearLayout gravity (referència)](https://developer.android.com/reference/android/widget/LinearLayout#attr_android:gravity)
+- [Android Developers: LinearLayout.LayoutParams layout_gravity](https://developer.android.com/reference/android/widget/LinearLayout.LayoutParams#attr_android:layout_gravity)
+
 </details>
 
 **24. Quin atribut deixa espai entre dos elements seguits d'un `LinearLayout`?** ★★★ · Kahoot
@@ -438,6 +554,11 @@ Font: [Layouts amb XML › Atributs comuns](#/android/layouts-xml?h=atributs-com
 **B.** El marge és espai **fora** de la vista, entre ella i les veïnes. El *padding* és espai **dins** la vista, entre la vora i el contingut.
 
 Font: [Layouts amb XML › Atributs comuns](#/android/layouts-xml?h=atributs-comuns) · [Android Developers: Layouts](https://developer.android.com/develop/ui/views/layout/declaring-layout)
+
+Fonts públiques:
+
+- [Android Developers: Mida, padding i marges](https://developer.android.com/develop/ui/views/layout/declaring-layout#SizePaddingMargins)
+- [Android Developers: ViewGroup.MarginLayoutParams](https://developer.android.com/reference/android/view/ViewGroup.MarginLayoutParams)
 
 </details>
 
@@ -455,6 +576,11 @@ Font: [Layouts amb XML › Atributs comuns](#/android/layouts-xml?h=atributs-com
 
 Font: [Layouts amb XML › Atributs comuns](#/android/layouts-xml?h=atributs-comuns) · [Android Developers: Layouts](https://developer.android.com/develop/ui/views/layout/declaring-layout)
 
+Fonts públiques:
+
+- [Android Developers: Mida, padding i marges](https://developer.android.com/develop/ui/views/layout/declaring-layout#SizePaddingMargins)
+- [Android Developers: View padding (referència)](https://developer.android.com/reference/android/view/View#attr_android:padding)
+
 </details>
 
 **26. Què vol dir `app:layout_constraintStart_toStartOf="parent"`?** ★★★ · Kahoot
@@ -470,6 +596,11 @@ Font: [Layouts amb XML › Atributs comuns](#/android/layouts-xml?h=atributs-com
 **A.** Es llegeix «el meu inici, a l'inici del pare». Per centrar horitzontalment calen dues restriccions: `Start_toStartOf` i `End_toEndOf` al pare.
 
 Font: [Layouts amb XML › ConstraintLayout](#/android/layouts-xml?h=constraintlayout) · [Android Developers: ConstraintLayout](https://developer.android.com/develop/ui/views/layout/constraint-layout)
+
+Fonts públiques:
+
+- [Android Developers: Posició relativa al pare](https://developer.android.com/develop/ui/views/layout/constraint-layout#parent)
+- [Android Developers: Posicionament relatiu (ConstraintLayout)](https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintLayout)
 
 </details>
 
@@ -487,6 +618,11 @@ Font: [Layouts amb XML › ConstraintLayout](#/android/layouts-xml?h=constraintl
 
 Font: [Layouts amb XML › Atributs comuns](#/android/layouts-xml?h=atributs-comuns) · [Android Developers: Layouts](https://developer.android.com/develop/ui/views/layout/declaring-layout)
 
+Fonts públiques:
+
+- [Android Developers: Mida, padding i marges](https://developer.android.com/develop/ui/views/layout/declaring-layout#SizePaddingMargins)
+- [Android Developers: ViewGroup.LayoutParams.WRAP_CONTENT](https://developer.android.com/reference/android/view/ViewGroup.LayoutParams#WRAP_CONTENT)
+
 </details>
 
 **28. Quin atribut reparteix l'espai d'un `LinearLayout` de manera proporcional?** ★★★ · Kahoot
@@ -502,6 +638,11 @@ Font: [Layouts amb XML › Atributs comuns](#/android/layouts-xml?h=atributs-com
 **D.** L'espai que sobra es reparteix segons el pes de cada fill. `layout_padding` no existeix.
 
 Font: [Layouts amb XML › LinearLayout](#/android/layouts-xml?h=linearlayout) · [Android Developers: LinearLayout](https://developer.android.com/develop/ui/views/layout/linear)
+
+Fonts públiques:
+
+- [Android Developers: Pes del layout (layout_weight)](https://developer.android.com/develop/ui/views/layout/linear#Weight)
+- [Android Developers: LinearLayout.LayoutParams layout_weight](https://developer.android.com/reference/android/widget/LinearLayout.LayoutParams#attr_android:layout_weight)
 
 </details>
 
@@ -519,6 +660,11 @@ Font: [Layouts amb XML › LinearLayout](#/android/layouts-xml?h=linearlayout) �
 
 Font: [Layouts amb XML › LinearLayout](#/android/layouts-xml?h=linearlayout) · [Android Developers: LinearLayout](https://developer.android.com/develop/ui/views/layout/linear)
 
+Fonts públiques:
+
+- [Android Developers: Donar prioritat amb el pes](https://developer.android.com/develop/ui/views/layout/linear#prioritize-weight)
+- [Android Developers: Distribució igual (0dp i pes)](https://developer.android.com/develop/ui/views/layout/linear#equal-weight)
+
 </details>
 
 **30. Per a què serveix l'atribut `android:visibility`?** ★★ · Kahoot
@@ -534,6 +680,11 @@ Font: [Layouts amb XML › LinearLayout](#/android/layouts-xml?h=linearlayout) �
 **C.** Des del codi: `vista.visibility = View.GONE`, o amb `isVisible` de *core-ktx*.
 
 Font: [Components › Mostrar, amagar i desactivar](#/android/components?h=mostrar-amagar-i-desactivar) · [Android Developers: View](https://developer.android.com/reference/android/view/View)
+
+Fonts públiques:
+
+- [Android Developers: View visibility (referència)](https://developer.android.com/reference/android/view/View#attr_android:visibility)
+- [Android Developers: View.setVisibility](https://developer.android.com/reference/android/view/View#setVisibility(int))
 
 </details>
 
@@ -551,6 +702,11 @@ Font: [Components › Mostrar, amagar i desactivar](#/android/components?h=mostr
 
 Font: [Components › Mostrar, amagar i desactivar](#/android/components?h=mostrar-amagar-i-desactivar) · [Android Developers: View](https://developer.android.com/reference/android/view/View)
 
+Fonts públiques:
+
+- [Android Developers: View.GONE](https://developer.android.com/reference/android/view/View#GONE)
+- [Android Developers: View visibility (referència)](https://developer.android.com/reference/android/view/View#attr_android:visibility)
+
 </details>
 
 **32. I amb `visibility="invisible"`?** ★★ · Kahoot, variant
@@ -566,6 +722,11 @@ Font: [Components › Mostrar, amagar i desactivar](#/android/components?h=mostr
 **D.** Per fer que es vegi però no respongui, es fa servir `isEnabled = false`.
 
 Font: [Components › Mostrar, amagar i desactivar](#/android/components?h=mostrar-amagar-i-desactivar) · [Android Developers: View](https://developer.android.com/reference/android/view/View)
+
+Fonts públiques:
+
+- [Android Developers: View.INVISIBLE](https://developer.android.com/reference/android/view/View#INVISIBLE)
+- [Android Developers: View.setEnabled](https://developer.android.com/reference/android/view/View#setEnabled(boolean))
 
 </details>
 
@@ -583,6 +744,11 @@ Font: [Components › Mostrar, amagar i desactivar](#/android/components?h=mostr
 
 Font: [Layouts amb XML › LinearLayout](#/android/layouts-xml?h=linearlayout) · [Android Developers: LinearLayout](https://developer.android.com/develop/ui/views/layout/linear)
 
+Fonts públiques:
+
+- [Android Developers: LinearLayout orientation (referència)](https://developer.android.com/reference/android/widget/LinearLayout#attr_android:orientation)
+- [Android Developers: Layouts habituals (LinearLayout)](https://developer.android.com/develop/ui/views/layout/declaring-layout#CommonLayouts)
+
 </details>
 
 **34. Dins d'un `ConstraintLayout`, què vol dir `layout_width="0dp"`?** ★★ · Nova
@@ -598,6 +764,11 @@ Font: [Layouts amb XML › LinearLayout](#/android/layouts-xml?h=linearlayout) �
 **B.** Dins d'un `ConstraintLayout` no s'ha de fer servir `match_parent`: es posa `0dp` i restriccions a l'esquerra i a la dreta.
 
 Font: [Layouts amb XML › ConstraintLayout](#/android/layouts-xml?h=constraintlayout) · [Android Developers: ConstraintLayout](https://developer.android.com/develop/ui/views/layout/constraint-layout)
+
+Fonts públiques:
+
+- [Android Developers: Ajustar la mida de la vista](https://developer.android.com/develop/ui/views/layout/constraint-layout#adjust-the-view-size)
+- [Android Developers: Restriccions de dimensió (ConstraintLayout)](https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintLayout)
 
 </details>
 
@@ -615,6 +786,11 @@ Font: [Layouts amb XML › ConstraintLayout](#/android/layouts-xml?h=constraintl
 
 Font: [Layouts amb XML › ConstraintLayout](#/android/layouts-xml?h=constraintlayout) · [Android Developers: ConstraintLayout](https://developer.android.com/develop/ui/views/layout/constraint-layout)
 
+Fonts públiques:
+
+- [Android Developers: Ajustar el bias](https://developer.android.com/develop/ui/views/layout/constraint-layout#adjust-the-constraint-bias)
+- [Android Developers: Bias (ConstraintLayout)](https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintLayout)
+
 </details>
 
 **36. Què és una cadena (*chain*) en un `ConstraintLayout`?** ★ · Nova
@@ -630,6 +806,11 @@ Font: [Layouts amb XML › ConstraintLayout](#/android/layouts-xml?h=constraintl
 **C.** Per exemple, tres botons on cadascun té restriccions al de l'esquerra i al de la dreta. L'estil es tria a la primera vista amb `layout_constraintHorizontal_chainStyle`.
 
 Font: [Layouts amb XML › ConstraintLayout](#/android/layouts-xml?h=constraintlayout) · [Android Developers: ConstraintLayout](https://developer.android.com/develop/ui/views/layout/constraint-layout)
+
+Fonts públiques:
+
+- [Android Developers: Cadenes (chains)](https://developer.android.com/develop/ui/views/layout/constraint-layout#constrain-chain)
+- [Android Developers: Chains (ConstraintLayout)](https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintLayout)
 
 </details>
 
@@ -647,6 +828,11 @@ Font: [Layouts amb XML › ConstraintLayout](#/android/layouts-xml?h=constraintl
 
 Font: [Layouts amb XML › ConstraintLayout](#/android/layouts-xml?h=constraintlayout) · [Android Developers: ConstraintLayout](https://developer.android.com/develop/ui/views/layout/constraint-layout)
 
+Fonts públiques:
+
+- [Android Developers: Afegir una restricció](https://developer.android.com/develop/ui/views/layout/constraint-layout#add-a-constraint)
+- [Android Developers: Floating action button](https://developer.android.com/develop/ui/views/components/floating-action-button#CreateFAB)
+
 </details>
 
 **38. Quina unitat cal fer servir per a la mida del text?** ★★★ · Nova
@@ -662,6 +848,11 @@ Font: [Layouts amb XML › ConstraintLayout](#/android/layouts-xml?h=constraintl
 **B.** `sp` respecta la mida de lletra que l'usuari ha triat al mòbil, i això és bo per a l'accessibilitat. Per a les mides de les vistes i els marges es fa servir `dp`.
 
 Font: [Layouts amb XML › Mides i unitats](#/android/layouts-xml?h=mides-i-unitats) · [Android Developers: Densitats de pantalla](https://developer.android.com/training/multiscreen/screendensities)
+
+Fonts públiques:
+
+- [Android Developers: Unitats dp i sp](https://developer.android.com/training/multiscreen/screendensities#TaskUseDP)
+- [Android Developers: Dimensió (unitats)](https://developer.android.com/guide/topics/resources/more-resources#Dimension)
 
 </details>
 
@@ -683,6 +874,11 @@ Temes relacionats: [Layouts amb XML](#/android/layouts-xml), [Components](#/andr
 
 Font: [Temes i estils › Estils de vista](#/android/temes-estils?h=estils-de-vista) · [Android Developers: Estils i temes](https://developer.android.com/develop/ui/views/theming/themes)
 
+Fonts públiques:
+
+- [Android Developers: Estils i temes](https://developer.android.com/develop/ui/views/theming/themes#Styles)
+- [Android Developers: Recurs d'estil](https://developer.android.com/guide/topics/resources/style-resource)
+
 </details>
 
 **40. Com es fa servir el color `principal` de `colors.xml` des d'un layout?** ★★★ · Kahoot
@@ -698,6 +894,11 @@ Font: [Temes i estils › Estils de vista](#/android/temes-estils?h=estils-de-vi
 **A.** Sempre `@tipus/nom`: `@color/...`, `@string/...`, `@drawable/...`, `@dimen/...`.
 
 Font: [Recursos › Noms i accés](#/android/recursos?h=noms-i-acces) · [Android Developers: Color resources](https://developer.android.com/guide/topics/resources/more-resources)
+
+Fonts públiques:
+
+- [Android Developers: Accedir als recursos des de l'XML](https://developer.android.com/guide/topics/resources/providing-resources#Accessing)
+- [Android Developers: Recurs de color](https://developer.android.com/guide/topics/resources/more-resources#Color)
 
 </details>
 
@@ -715,6 +916,11 @@ Font: [Recursos › Noms i accés](#/android/recursos?h=noms-i-acces) · [Androi
 
 Font: [Recursos › Textos: strings.xml](#/android/recursos?h=textos-strings-xml) · [Android Developers: String resources](https://developer.android.com/guide/topics/resources/string-resource)
 
+Fonts públiques:
+
+- [Android Developers: Localitzar l'app](https://developer.android.com/guide/topics/resources/localization#move-strings-xml)
+- [Android Developers: Recursos alternatius](https://developer.android.com/guide/topics/resources/providing-resources#AlternativeResources)
+
 </details>
 
 **42. A quina carpeta van els fitxers XML de tipus *drawable*?** ★★ · Kahoot
@@ -730,6 +936,11 @@ Font: [Recursos › Textos: strings.xml](#/android/recursos?h=textos-strings-xml
 **A.** `res/mipmap` és per a la icona de l'app, `res/values` per a textos, colors i estils, i `res/layout` per a les pantalles.
 
 Font: [Recursos › La carpeta res](#/android/recursos?h=la-carpeta-res) · [Android Developers: Recursos](https://developer.android.com/guide/topics/resources/providing-resources)
+
+Fonts públiques:
+
+- [Android Developers: Tipus de recursos](https://developer.android.com/guide/topics/resources/providing-resources#ResourceTypes)
+- [Android Developers: Recursos drawable](https://developer.android.com/guide/topics/resources/drawable-resource)
 
 </details>
 
@@ -747,6 +958,11 @@ Font: [Recursos › La carpeta res](#/android/recursos?h=la-carpeta-res) · [And
 
 Font: [Recursos › Noms i accés](#/android/recursos?h=noms-i-acces) · [Android Developers: String resources](https://developer.android.com/guide/topics/resources/string-resource)
 
+Fonts públiques:
+
+- [Android Developers: Recurs de text (String)](https://developer.android.com/guide/topics/resources/string-resource#String)
+- [Android Developers: Accedir als recursos des del codi](https://developer.android.com/guide/topics/resources/providing-resources#ResourcesFromCode)
+
 </details>
 
 **44. Dins d'un ViewHolder vols posar al text el color `estat_lliure` de `colors.xml`. Quina línia és correcta?** ★★★ · Nova
@@ -762,6 +978,11 @@ Font: [Recursos › Noms i accés](#/android/recursos?h=noms-i-acces) · [Androi
 **A.** `R.color.estat_lliure` és un identificador, no un color: la B compila, però pinta un color equivocat. `ContextCompat.getColor` llegeix el color real, i el `context` d'un ViewHolder s'obté de la seva vista (`itemView.context`). La C no compila, i escriure colors al codi es valora negativament.
 
 Font: [Recursos › Colors: colors.xml](#/android/recursos?h=colors-colors-xml), [RecyclerView › Aspecte diferent segons la dada](#/android/recyclerview?h=aspecte-diferent-segons-la-dada) · [Android Developers: Color resources](https://developer.android.com/guide/topics/resources/more-resources)
+
+Fonts públiques:
+
+- [Android Developers: ContextCompat.getColor](https://developer.android.com/reference/androidx/core/content/ContextCompat#getColor(android.content.Context,int))
+- [Android Developers: RecyclerView.ViewHolder.itemView](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.ViewHolder#itemView())
 
 </details>
 
@@ -779,6 +1000,11 @@ Font: [Recursos › Colors: colors.xml](#/android/recursos?h=colors-colors-xml),
 
 Font: [Recursos › Textos: strings.xml](#/android/recursos?h=textos-strings-xml) · [Android Developers: String resources](https://developer.android.com/guide/topics/resources/string-resource)
 
+Fonts públiques:
+
+- [Android Developers: Formatar textos](https://developer.android.com/guide/topics/resources/string-resource#formatting-strings)
+- [Android Developers: Context.getString amb arguments](https://developer.android.com/reference/kotlin/android/content/Context#getstring_1)
+
 </details>
 
 **46. On va la icona que es veu a la pantalla d'inici del mòbil?** ★ · Nova
@@ -794,6 +1020,11 @@ Font: [Recursos › Textos: strings.xml](#/android/recursos?h=textos-strings-xml
 **D.** Les carpetes `mipmap` tenen la icona a diverses densitats de pantalla.
 
 Font: [Recursos › Tipus d'imatge i icones](#/android/recursos?h=tipus-d-imatge-i-icones) · [Android Developers: Icones de l'app](https://developer.android.com/studio/write/create-app-icons)
+
+Fonts públiques:
+
+- [Android Developers: Directoris mipmap](https://developer.android.com/training/multiscreen/screendensities#mipmap)
+- [Android Developers: Icones de l'app (Image Asset Studio)](https://developer.android.com/studio/write/create-app-icons#launcher)
 
 </details>
 
@@ -811,6 +1042,11 @@ Font: [Recursos › Tipus d'imatge i icones](#/android/recursos?h=tipus-d-imatge
 
 Font: [Temes i estils › Barra superior pròpia (Toolbar)](#/android/temes-estils?h=barra-superior-propia-toolbar) · [Android Developers: App bar](https://developer.android.com/develop/ui/views/components/appbar/setting-up)
 
+Fonts públiques:
+
+- [Android Developers: Afegir una Toolbar](https://developer.android.com/develop/ui/views/components/appbar/setting-up#add-toolbar)
+- [Android Developers: AppCompatActivity.setSupportActionBar](https://developer.android.com/reference/androidx/appcompat/app/AppCompatActivity#setSupportActionBar(androidx.appcompat.widget.Toolbar))
+
 </details>
 
 **48. Per a què serveix la carpeta `res/values-night`?** ★ · Nova
@@ -826,6 +1062,11 @@ Font: [Temes i estils › Barra superior pròpia (Toolbar)](#/android/temes-esti
 **C.** Android tria sol la carpeta: amb el mode fosc activat, fa servir els valors de `values-night`.
 
 Font: [Temes i estils › Mode fosc](#/android/temes-estils?h=mode-fosc) · [Android Developers: Tema fosc](https://developer.android.com/develop/ui/views/theming/darktheme)
+
+Fonts públiques:
+
+- [Android Developers: Temes i estils en mode fosc](https://developer.android.com/develop/ui/views/theming/darktheme#themes-styles)
+- [Android Developers: Qualificador night](https://developer.android.com/guide/topics/resources/providing-resources#AlternativeResources)
 
 </details>
 
@@ -847,6 +1088,11 @@ Temes relacionats: [Recursos](#/android/recursos), [Temes i estils](#/android/te
 
 Font: [Primera app › AndroidManifest.xml](#/android/primera-app?h=androidmanifest-xml) · [Android Developers: App manifest](https://developer.android.com/guide/topics/manifest/manifest-intro)
 
+Fonts públiques:
+
+- [Android Developers: Declarar components al manifest](https://developer.android.com/guide/topics/manifest/manifest-intro#components)
+- [Android Developers: Permisos al manifest](https://developer.android.com/guide/topics/manifest/manifest-intro#perms)
+
 </details>
 
 **50. Què hi ha al fitxer `local.properties`?** ★★ · Kahoot
@@ -862,6 +1108,11 @@ Font: [Primera app › AndroidManifest.xml](#/android/primera-app?h=androidmanif
 **D.** És propi de cada ordinador i no s'ha de pujar al repositori (ja surt al `.gitignore`).
 
 Font: [Primera app › Configuració de Gradle](#/android/primera-app?h=configuracio-de-gradle) · [Android Developers: Configurar la compilació](https://developer.android.com/build)
+
+Fonts públiques:
+
+- [Android Developers: Fitxers de propietats de Gradle](https://developer.android.com/build#properties-files)
+- [Android Developers: Configurar la ruta de l'SDK (local.properties)](https://developer.android.com/build#properties-files)
 
 </details>
 
@@ -879,6 +1130,11 @@ Font: [Primera app › Configuració de Gradle](#/android/primera-app?h=configur
 
 Font: [Primera app › Configuració de Gradle](#/android/primera-app?h=configuracio-de-gradle) · [Android Developers: Dependències](https://developer.android.com/build/dependencies)
 
+Fonts públiques:
+
+- [Android Developers: Configuracions de dependències](https://developer.android.com/build/dependencies#dependency_configurations)
+- [Android Developers: Proves locals (JUnit)](https://developer.android.com/training/testing/local-tests)
+
 </details>
 
 **52. On afegeixes la dependència d'una biblioteca, com Material Components?** ★★ · Kahoot, variant
@@ -894,6 +1150,11 @@ Font: [Primera app › Configuració de Gradle](#/android/primera-app?h=configur
 **C.** Després cal prémer **Sync Now**. Els projectes nous en posen la versió al catàleg `gradle/libs.versions.toml` i la criden amb `libs.material`.
 
 Font: [Primera app › Configuració de Gradle](#/android/primera-app?h=configuracio-de-gradle), [Components › Preparar el projecte](#/android/components?h=preparar-el-projecte) · [Android Developers: Dependències](https://developer.android.com/build/dependencies)
+
+Fonts públiques:
+
+- [Android Developers: Afegir una dependència](https://developer.android.com/build/dependencies#add-dependency)
+- [Android Developers: Catàlegs de versions](https://developer.android.com/build/migrate-to-catalogs)
 
 </details>
 
@@ -911,6 +1172,11 @@ Font: [Primera app › Configuració de Gradle](#/android/primera-app?h=configur
 
 Font: [Primera app › AndroidManifest.xml](#/android/primera-app?h=androidmanifest-xml) · [Android Developers: Intents i filtres](https://developer.android.com/guide/components/intents-filters)
 
+Fonts públiques:
+
+- [Android Developers: Exemple de filtres (MAIN i LAUNCHER)](https://developer.android.com/guide/components/intents-filters#ExampleFilters)
+- [Android Developers: Element intent-filter](https://developer.android.com/guide/topics/manifest/intent-filter-element)
+
 </details>
 
 **54. L'app es tanca en obrir-se. On mires primer quina és la causa?** ★★ · Nova
@@ -926,6 +1192,11 @@ Font: [Primera app › AndroidManifest.xml](#/android/primera-app?h=androidmanif
 **C.** Filtra per *Error* o busca *FATAL*. La primera línia que apunta a un fitxer teu sol ser on és el problema.
 
 Font: [Android Studio › Logcat](#/android/android-studio?h=logcat) · [Android Developers: Logcat](https://developer.android.com/studio/debug/logcat)
+
+Fonts públiques:
+
+- [Android Developers: Bloquejos i reinicis al Logcat](https://developer.android.com/studio/debug/logcat#app-crashes-restarts)
+- [Android Developers: Diagnosticar bloquejos](https://developer.android.com/topic/performance/issues/crash)
 
 </details>
 
@@ -947,6 +1218,11 @@ Temes relacionats: [Primera app](#/android/primera-app), [Android Studio](#/andr
 
 Font: [Menús › Barra de navegació inferior](#/android/menus?h=barra-de-navegacio-inferior) · [Android Developers: BottomNavigationView](https://developer.android.com/reference/com/google/android/material/bottomnavigation/BottomNavigationView)
 
+Fonts públiques:
+
+- [Android Developers: BottomNavigationView (referència)](https://developer.android.com/reference/com/google/android/material/bottomnavigation/BottomNavigationView)
+- [Android Developers: Recurs de menú](https://developer.android.com/guide/topics/resources/menu-resource)
+
 </details>
 
 **56. Quin mètode detecta l'opció triada en un `BottomNavigationView`?** ★★★ · Kahoot
@@ -962,6 +1238,11 @@ Font: [Menús › Barra de navegació inferior](#/android/menus?h=barra-de-naveg
 **D.** Rep el `MenuItem` triat; es mira el seu `itemId` amb un `when` i es retorna `true`.
 
 Font: [Menús › Respondre als clics](#/android/menus?h=respondre-als-clics) · [Android Developers: BottomNavigationView](https://developer.android.com/reference/com/google/android/material/bottomnavigation/BottomNavigationView)
+
+Fonts públiques:
+
+- [Android Developers: NavigationBarView.setOnItemSelectedListener](https://developer.android.com/reference/com/google/android/material/navigation/NavigationBarView#setOnItemSelectedListener(com.google.android.material.navigation.NavigationBarView.OnItemSelectedListener))
+- [Android Developers: NavigationBarView.OnItemSelectedListener](https://developer.android.com/reference/com/google/android/material/navigation/NavigationBarView.OnItemSelectedListener)
 
 </details>
 
@@ -979,6 +1260,11 @@ Font: [Menús › Respondre als clics](#/android/menus?h=respondre-als-clics) ·
 
 Font: [Components › Targetes (cards)](#/android/components?h=targetes-cards) · [Android Developers: CardView](https://developer.android.com/develop/ui/views/layout/cardview)
 
+Fonts públiques:
+
+- [Android Developers: Crear una CardView](https://developer.android.com/develop/ui/views/layout/cardview#CardView)
+- [Android Developers: MaterialCardView (referència)](https://developer.android.com/reference/com/google/android/material/card/MaterialCardView)
+
 </details>
 
 **58. Una opció del menú de la Toolbar ha de sortir com a icona si hi cap, i una altra sempre dins del menú de tres punts. Quins valors de `app:showAsAction` fas servir?** ★★★ · Nova
@@ -995,6 +1281,11 @@ Font: [Components › Targetes (cards)](#/android/components?h=targetes-cards) �
 
 Font: [Menús › El menú: res/menu/menu_principal.xml](#/android/menus?h=el-menu-res-menu-menu-principal-xml) · [Android Developers: Menús](https://developer.android.com/develop/ui/views/components/menus)
 
+Fonts públiques:
+
+- [Android Developers: Recurs de menú (showAsAction)](https://developer.android.com/guide/topics/resources/menu-resource)
+- [Android Developers: Menú d'opcions](https://developer.android.com/develop/ui/views/components/menus#options-menu)
+
 </details>
 
 **59. A l'Activity, quin mètode crea les opcions del menú de la barra i quin respon als clics?** ★★★ · Nova
@@ -1010,6 +1301,11 @@ Font: [Menús › El menú: res/menu/menu_principal.xml](#/android/menus?h=el-me
 **C.** A `onCreateOptionsMenu` es fa `menuInflater.inflate(R.menu.menu_principal, menu)` i es retorna `true`. A `onOptionsItemSelected` es fa un `when (item.itemId)`. Abans, cal `setSupportActionBar(toolbar)`.
 
 Font: [Menús › La lògica: MainActivity.kt](#/android/menus?h=la-logica-mainactivity-kt) · [Android Developers: Menús](https://developer.android.com/develop/ui/views/components/menus)
+
+Fonts públiques:
+
+- [Android Developers: Respondre als clics del menú](https://developer.android.com/develop/ui/views/components/menus#RespondingOptionsMenu)
+- [Android Developers: Activity.onCreateOptionsMenu](https://developer.android.com/reference/android/app/Activity#onCreateOptionsMenu(android.view.Menu))
 
 </details>
 
@@ -1031,6 +1327,11 @@ Toast.makeText(this, R.string.versio, Toast.LENGTH_SHORT)
 
 Font: [Components › Toast](#/android/components?h=toast) · [Android Developers: Toasts](https://developer.android.com/guide/topics/ui/notifiers/toasts)
 
+Fonts públiques:
+
+- [Android Developers: Mostrar un Toast](https://developer.android.com/guide/topics/ui/notifiers/toasts#show-toast)
+- [Android Developers: Toast.makeText](https://developer.android.com/reference/android/widget/Toast#makeText(android.content.Context,%20java.lang.CharSequence,%20int))
+
 </details>
 
 **61. Per a què serveix `android:contentDescription` en un `ImageView` o un botó amb només icona?** ★★★ · Nova
@@ -1046,6 +1347,11 @@ Font: [Components › Toast](#/android/components?h=toast) · [Android Developer
 **B.** És una de les mesures d'accessibilitat més demanades. Si la imatge és només decorativa, es posa `@null`. A l'examen també es mira el contrast i que les zones tàctils facin com a mínim 48dp.
 
 Font: [Disseny d'interfície › Accessibilitat](#/android/disseny-ui?h=accessibilitat) · [Android Developers: Accessibilitat](https://developer.android.com/guide/topics/ui/accessibility/apps)
+
+Fonts públiques:
+
+- [Android Developers: Descriure cada element de la interfície](https://developer.android.com/guide/topics/ui/accessibility/apps#describe-ui-element)
+- [Android Developers: Etiquetar els elements](https://developer.android.com/guide/topics/ui/accessibility/principles#label-elements)
 
 </details>
 
@@ -1063,6 +1369,11 @@ Font: [Disseny d'interfície › Accessibilitat](#/android/disseny-ui?h=accessib
 
 Font: [Components › Toast](#/android/components?h=toast) · [Android Developers: Snackbar](https://developer.android.com/develop/ui/views/notifications/snackbar)
 
+Fonts públiques:
+
+- [Android Developers: Snackbar (referència)](https://developer.android.com/reference/com/google/android/material/snackbar/Snackbar)
+- [Android Developers: Alternatives als Toasts](https://developer.android.com/guide/topics/ui/notifiers/toasts#alternatives_to_using_toasts)
+
 </details>
 
 **63. Què fan `shrink()` i `extend()` en un `ExtendedFloatingActionButton`?** ★ · Nova
@@ -1078,6 +1389,11 @@ Font: [Components › Toast](#/android/components?h=toast) · [Android Developer
 **A.** Es fa servir amb un `OnScrollListener` de la llista: en baixar (`dy > 0`) s'encongeix i en pujar s'estén. La propietat `isExtended` diu com està.
 
 Font: [Components › Botons](#/android/components?h=botons) · [Android Developers: Floating action button](https://developer.android.com/develop/ui/views/components/floating-action-button)
+
+Fonts públiques:
+
+- [Android Developers: ExtendedFloatingActionButton.shrink](https://developer.android.com/reference/com/google/android/material/floatingactionbutton/ExtendedFloatingActionButton#shrink())
+- [Android Developers: ExtendedFloatingActionButton.extend](https://developer.android.com/reference/com/google/android/material/floatingactionbutton/ExtendedFloatingActionButton#extend())
 
 </details>
 
@@ -1099,6 +1415,11 @@ Temes relacionats: [Menús](#/android/menus), [Components](#/android/components)
 
 Font: [RecyclerView › Per a què serveix](#/android/recyclerview?h=per-a-que-serveix) · [Android Developers: RecyclerView](https://developer.android.com/develop/ui/views/layout/recyclerview)
 
+Fonts públiques:
+
+- [Android Developers: Llistes dinàmiques amb RecyclerView](https://developer.android.com/develop/ui/views/layout/recyclerview#create_dynamic_lists_with_recyclerview)
+- [Android Developers: RecyclerView (referència)](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView)
+
 </details>
 
 **65. Quin mètode de l'Adapter crea un ViewHolder nou?** ★★★ · Kahoot
@@ -1114,6 +1435,11 @@ Font: [RecyclerView › Per a què serveix](#/android/recyclerview?h=per-a-que-s
 **A.** Hi **infla** el layout de la fila i el posa dins d'un ViewHolder nou. Si falta aquest mètode, la classe no compila: és un dels tres obligatoris.
 
 Font: [RecyclerView › L'adaptador: TascaAdapter.kt](#/android/recyclerview?h=l-adaptador-tascaadapter-kt) · [Android Developers: RecyclerView](https://developer.android.com/develop/ui/views/layout/recyclerview)
+
+Fonts públiques:
+
+- [Android Developers: Implementar l'adaptador](https://developer.android.com/develop/ui/views/layout/recyclerview#implement-adapter)
+- [Android Developers: RecyclerView.Adapter.onCreateViewHolder](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.Adapter#onCreateViewHolder(android.view.ViewGroup,int))
 
 </details>
 
@@ -1131,6 +1457,11 @@ Font: [RecyclerView › L'adaptador: TascaAdapter.kt](#/android/recyclerview?h=l
 
 Font: [RecyclerView › L'adaptador: TascaAdapter.kt](#/android/recyclerview?h=l-adaptador-tascaadapter-kt) · [Android Developers: RecyclerView](https://developer.android.com/develop/ui/views/layout/recyclerview)
 
+Fonts públiques:
+
+- [Android Developers: Implementar l'adaptador](https://developer.android.com/develop/ui/views/layout/recyclerview#implement-adapter)
+- [Android Developers: RecyclerView.Adapter.getItemCount](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.Adapter#getItemCount())
+
 </details>
 
 **67. Per a què serveix el `LayoutManager` d'un `RecyclerView`?** ★★★ · Kahoot
@@ -1146,6 +1477,11 @@ Font: [RecyclerView › L'adaptador: TascaAdapter.kt](#/android/recyclerview?h=l
 **B.** `LinearLayoutManager`, `GridLayoutManager` o `StaggeredGridLayoutManager`. Es pot posar des del codi o a l'XML amb `app:layoutManager`.
 
 Font: [RecyclerView › Com funciona](#/android/recyclerview?h=com-funciona) · [Android Developers: RecyclerView](https://developer.android.com/develop/ui/views/layout/recyclerview)
+
+Fonts públiques:
+
+- [Android Developers: Classes clau de RecyclerView](https://developer.android.com/develop/ui/views/layout/recyclerview#key-classes)
+- [Android Developers: Planificar el layout](https://developer.android.com/develop/ui/views/layout/recyclerview#plan-your-layout)
 
 </details>
 
@@ -1163,6 +1499,11 @@ Font: [RecyclerView › Com funciona](#/android/recyclerview?h=com-funciona) · 
 
 Font: [RecyclerView › L'adaptador: TascaAdapter.kt](#/android/recyclerview?h=l-adaptador-tascaadapter-kt) · [Android Developers: RecyclerView](https://developer.android.com/develop/ui/views/layout/recyclerview)
 
+Fonts públiques:
+
+- [Android Developers: Implementar l'adaptador](https://developer.android.com/develop/ui/views/layout/recyclerview#implement-adapter)
+- [Android Developers: RecyclerView.Adapter.onBindViewHolder](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.Adapter#onBindViewHolder(VH,int))
+
 </details>
 
 **69. Quin és l'avantatge principal del reciclatge de vistes?** ★★ · Kahoot
@@ -1179,6 +1520,11 @@ Font: [RecyclerView › L'adaptador: TascaAdapter.kt](#/android/recyclerview?h=l
 
 Font: [RecyclerView › Com funciona](#/android/recyclerview?h=com-funciona) · [Android Developers: RecyclerView](https://developer.android.com/develop/ui/views/layout/recyclerview)
 
+Fonts públiques:
+
+- [Android Developers: Llistes dinàmiques amb RecyclerView](https://developer.android.com/develop/ui/views/layout/recyclerview#create_dynamic_lists_with_recyclerview)
+- [Android Developers: RecyclerView (referència)](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView)
+
 </details>
 
 **70. La llista surt buida i no hi ha cap error. Quina és la causa més probable?** ★★★ · Nova
@@ -1194,6 +1540,11 @@ Font: [RecyclerView › Com funciona](#/android/recyclerview?h=com-funciona) · 
 **C.** Sense `layoutManager`, el `RecyclerView` no sap com col·locar les files i només deixa un avís al Logcat.
 
 Font: [RecyclerView › Errors habituals](#/android/recyclerview?h=errors-habituals) · [Android Developers: RecyclerView](https://developer.android.com/develop/ui/views/layout/recyclerview)
+
+Fonts públiques:
+
+- [Android Developers: Planificar el layout](https://developer.android.com/develop/ui/views/layout/recyclerview#plan-your-layout)
+- [Android Developers: RecyclerView.setLayoutManager](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView#setLayoutManager(androidx.recyclerview.widget.RecyclerView.LayoutManager))
 
 </details>
 
@@ -1217,6 +1568,11 @@ if (bici.estat == Estat.Llogada) {
 
 Font: [RecyclerView › Aspecte diferent segons la dada](#/android/recyclerview?h=aspecte-diferent-segons-la-dada) · [Android Developers: RecyclerView](https://developer.android.com/develop/ui/views/layout/recyclerview)
 
+Fonts públiques:
+
+- [Android Developers: RecyclerView.Adapter.onBindViewHolder](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.Adapter#onBindViewHolder(VH,int))
+- [Android Developers: Implementar l'adaptador](https://developer.android.com/develop/ui/views/layout/recyclerview#implement-adapter)
+
 </details>
 
 **72. Canvies la llista de dades d'un `RecyclerView.Adapter` normal. Què has de fer perquè es vegi el canvi?** ★★ · Nova
@@ -1232,6 +1588,11 @@ Font: [RecyclerView › Aspecte diferent segons la dada](#/android/recyclerview?
 **B.** `notifyDataSetChanged()` ho redibuixa tot. Un `ListAdapter` amb `submitList` calcula sol quines files han canviat i és més eficient.
 
 Font: [RecyclerView › Quan la llista canvia: ListAdapter](#/android/recyclerview?h=quan-la-llista-canvia-listadapter) · [Android Developers: ListAdapter](https://developer.android.com/reference/androidx/recyclerview/widget/ListAdapter)
+
+Fonts públiques:
+
+- [Android Developers: RecyclerView.Adapter.notifyDataSetChanged](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.Adapter#notifyDataSetChanged())
+- [Android Developers: ListAdapter.submitList](https://developer.android.com/reference/androidx/recyclerview/widget/ListAdapter#submitList(java.util.List%3CT%3E))
 
 </details>
 
@@ -1249,6 +1610,11 @@ Font: [RecyclerView › Quan la llista canvia: ListAdapter](#/android/recyclervi
 
 Font: [RecyclerView › El clic amb una interfície](#/android/recyclerview?h=el-clic-amb-una-interficie) · [Android Developers: RecyclerView](https://developer.android.com/develop/ui/views/layout/recyclerview)
 
+Fonts públiques:
+
+- [Android Developers: RecyclerView.Adapter.onBindViewHolder](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.Adapter#onBindViewHolder(VH,int))
+- [Android Developers: Implementar l'adaptador](https://developer.android.com/develop/ui/views/layout/recyclerview#implement-adapter)
+
 </details>
 
 **74. L'adaptador rep un `OnBiciClickListener` pel constructor. Des del Fragment que conté la llista, què has de fer?** ★★★ · Nova
@@ -1264,6 +1630,11 @@ Font: [RecyclerView › El clic amb una interfície](#/android/recyclerview?h=el
 **D.** `BicisAdapter(this)` passa el mateix Fragment com a listener. Quan l'adaptador crida `listener.onBiciClick(bici)`, s'executa el codi del Fragment.
 
 Font: [RecyclerView › El clic amb una interfície](#/android/recyclerview?h=el-clic-amb-una-interficie), [RecyclerView › La llista dins d'un Fragment](#/android/recyclerview?h=la-llista-dins-d-un-fragment) · [Android Developers: RecyclerView](https://developer.android.com/develop/ui/views/layout/recyclerview)
+
+Fonts públiques:
+
+- [Kotlin: Interfícies](https://kotlinlang.org/docs/interfaces.html#implementing-interfaces)
+- [Kotlin: Expressions this](https://kotlinlang.org/docs/this-expressions.html)
 
 </details>
 
@@ -1285,6 +1656,11 @@ Tema relacionat: [RecyclerView](#/android/recyclerview)
 
 Font: [Fragments › Per a què serveix](#/android/fragments?h=per-a-que-serveix) · [Android Developers: Fragments](https://developer.android.com/guide/fragments)
 
+Fonts públiques:
+
+- [Android Developers: Afegir un Fragment a una Activity](https://developer.android.com/guide/fragments/create#add)
+- [Android Developers: Modularitat amb Fragments](https://developer.android.com/guide/fragments#modularity)
+
 </details>
 
 **76. En un Fragment, a quin mètode es busquen les vistes i es configura la llista?** ★★★ · Nova
@@ -1300,6 +1676,11 @@ Font: [Fragments › Per a què serveix](#/android/fragments?h=per-a-que-serveix
 **D.** `onCreateView` només infla i retorna la vista. A `onViewCreated` la vista ja existeix i és el lloc per fer `findViewById`, configurar l'adaptador i els *listeners*.
 
 Font: [Fragments › Cicle de vida: dues vides](#/android/fragments?h=cicle-de-vida-dues-vides) · [Android Developers: Cicle de vida del Fragment](https://developer.android.com/guide/fragments/lifecycle)
+
+Fonts públiques:
+
+- [Android Developers: Fragment.onViewCreated](https://developer.android.com/reference/androidx/fragment/app/Fragment#onViewCreated(android.view.View,android.os.Bundle))
+- [Android Developers: Fragment creat i vista inicialitzada](https://developer.android.com/guide/fragments/lifecycle#fragment_created_and_view_initialized)
 
 </details>
 
@@ -1317,6 +1698,11 @@ Font: [Fragments › Cicle de vida: dues vides](#/android/fragments?h=cicle-de-v
 
 Font: [Fragments › Transaccions: canviar de Fragment](#/android/fragments?h=transaccions-canviar-de-fragment) · [Android Developers: Crear un Fragment](https://developer.android.com/guide/fragments/create)
 
+Fonts públiques:
+
+- [Android Developers: Afegir un Fragment des del codi](https://developer.android.com/guide/fragments/create#add-programmatic)
+- [Android Developers: Canvis de configuració](https://developer.android.com/guide/topics/resources/runtime-changes)
+
 </details>
 
 **78. Obres el detall amb `replace(...).commit()`. En prémer Enrere, l'app es tanca en lloc de tornar a la llista. Què falta?** ★★★ · Nova
@@ -1332,6 +1718,11 @@ Font: [Fragments › Transaccions: canviar de Fragment](#/android/fragments?h=tr
 **D.** `addToBackStack` desa el pas a la pila. Llavors el botó Enrere del sistema i `parentFragmentManager.popBackStack()` (per a un botó «Tornar») tornen a la llista.
 
 Font: [Fragments › La pila d'enrere](#/android/fragments?h=la-pila-d-enrere) · [Android Developers: FragmentManager](https://developer.android.com/guide/fragments/fragmentmanager)
+
+Fonts públiques:
+
+- [Android Developers: Transaccions i pila d'enrere](https://developer.android.com/guide/fragments/fragmentmanager#perform)
+- [Android Developers: FragmentTransaction.addToBackStack](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction#addToBackStack(java.lang.String))
 
 </details>
 
@@ -1349,6 +1740,11 @@ Font: [Fragments › La pila d'enrere](#/android/fragments?h=la-pila-d-enrere) �
 
 Font: [Fragments › El Fragment: SalutacioFragment.kt](#/android/fragments?h=el-fragment-salutaciofragment-kt) · [Android Developers: Crear un Fragment](https://developer.android.com/guide/fragments/create)
 
+Fonts públiques:
+
+- [Android Developers: Fragment.setArguments](https://developer.android.com/reference/androidx/fragment/app/Fragment#setArguments(android.os.Bundle))
+- [Android Developers: Constructor per defecte del Fragment](https://developer.android.com/reference/androidx/fragment/app/Fragment#Fragment())
+
 </details>
 
 **80. Com s'obre una altra Activity des del codi?** ★★ · Nova
@@ -1365,6 +1761,11 @@ Font: [Fragments › El Fragment: SalutacioFragment.kt](#/android/fragments?h=el
 
 Font: [Navegació › Intent explícit](#/android/navegacio?h=intent-explicit) · [Android Developers: Intents i filtres](https://developer.android.com/guide/components/intents-filters)
 
+Fonts públiques:
+
+- [Android Developers: Exemple d'Intent explícit](https://developer.android.com/guide/components/intents-filters#ExampleExplicit)
+- [Android Developers: Intent (referència)](https://developer.android.com/reference/android/content/Intent)
+
 </details>
 
 **81. Dins d'un Fragment, quin gestor fas servir per canviar el Fragment del contenidor de l'Activity?** ★★ · Nova
@@ -1380,6 +1781,11 @@ Font: [Navegació › Intent explícit](#/android/navegacio?h=intent-explicit) �
 **A.** `parentFragmentManager` és el gestor de l'Activity que conté el Fragment. A l'Activity mateixa és `supportFragmentManager`.
 
 Font: [Fragments › Context i gestor dins d'un Fragment](#/android/fragments?h=context-i-gestor-dins-d-un-fragment) · [Android Developers: FragmentManager](https://developer.android.com/guide/fragments/fragmentmanager)
+
+Fonts públiques:
+
+- [Android Developers: Accedir al FragmentManager](https://developer.android.com/guide/fragments/fragmentmanager#access)
+- [Android Developers: Fragment.getParentFragmentManager](https://developer.android.com/reference/androidx/fragment/app/Fragment#getParentFragmentManager())
 
 </details>
 
@@ -1401,6 +1807,11 @@ Temes relacionats: [Fragments](#/android/fragments), [Navegació](#/android/nave
 
 Font: [Arquitectura › Per a què serveix](#/android/arquitectura?h=per-a-que-serveix) · [Android Developers: Guia d'arquitectura](https://developer.android.com/topic/architecture)
 
+Fonts públiques:
+
+- [Android Developers: Capa d'interfície (UI layer)](https://developer.android.com/topic/architecture#ui-layer)
+- [Android Developers: Avantatges del ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel#viewmodel-benefits)
+
 </details>
 
 **83. Què passa amb el ViewModel quan l'usuari gira el mòbil?** ★★★ · Nova
@@ -1416,6 +1827,11 @@ Font: [Arquitectura › Per a què serveix](#/android/arquitectura?h=per-a-que-s
 **B.** És el seu gran avantatge. Només s'esborra quan la pantalla es tanca del tot.
 
 Font: [Arquitectura › Com funciona](#/android/arquitectura?h=com-funciona), [Cicle de vida › Canvis de configuració](#/android/cicle-de-vida?h=canvis-de-configuracio) · [Android Developers: ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel)
+
+Fonts públiques:
+
+- [Android Developers: Cicle de vida del ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel#lifecycle)
+- [Android Developers: Persistència del ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel#persistence)
 
 </details>
 
@@ -1433,6 +1849,11 @@ Font: [Arquitectura › Com funciona](#/android/arquitectura?h=com-funciona), [C
 
 Font: [Arquitectura › LiveData](#/android/arquitectura?h=livedata) · [Android Developers: LiveData](https://developer.android.com/topic/libraries/architecture/livedata)
 
+Fonts públiques:
+
+- [Android Developers: Visió general de LiveData](https://developer.android.com/topic/libraries/architecture/livedata#livedata_overview)
+- [Android Developers: Avantatges de LiveData](https://developer.android.com/topic/libraries/architecture/livedata#the_advantages_of_using_livedata)
+
 </details>
 
 **85. Per què es declara `private val _error = MutableLiveData<String>()` i `val error: LiveData<String> get() = _error`?** ★★ · Nova
@@ -1448,6 +1869,11 @@ Font: [Arquitectura › LiveData](#/android/arquitectura?h=livedata) · [Android
 **D.** És encapsulació: la vista no pot fer `error.value = ...`. El guió baix només és una convenció de noms.
 
 Font: [Arquitectura › El ViewModel: MarcadorViewModel.kt](#/android/arquitectura?h=el-viewmodel-marcadorviewmodel-kt) · [Android Developers: LiveData](https://developer.android.com/topic/libraries/architecture/livedata)
+
+Fonts públiques:
+
+- [Android Developers: Actualitzar objectes LiveData](https://developer.android.com/topic/libraries/architecture/livedata#update_livedata_objects)
+- [Kotlin: Backing properties](https://kotlinlang.org/docs/properties.html#backing-properties)
 
 </details>
 
@@ -1465,6 +1891,11 @@ Font: [Arquitectura › El ViewModel: MarcadorViewModel.kt](#/android/arquitectu
 
 Font: [Arquitectura › La interfície: MainActivity.kt](#/android/arquitectura?h=la-interficie-mainactivity-kt) · [Android Developers: LiveData](https://developer.android.com/topic/libraries/architecture/livedata)
 
+Fonts públiques:
+
+- [Android Developers: Observar objectes LiveData](https://developer.android.com/topic/libraries/architecture/livedata#observe_livedata_objects)
+- [Android Developers: LiveData.observe](https://developer.android.com/reference/androidx/lifecycle/LiveData#observe(androidx.lifecycle.LifecycleOwner,androidx.lifecycle.Observer%3C?%20super%20T%3E))
+
 </details>
 
 **87. Com s'obté el ViewModel en una Activity, de manera que sobrevisqui als girs?** ★★ · Nova
@@ -1481,6 +1912,11 @@ Font: [Arquitectura › La interfície: MainActivity.kt](#/android/arquitectura?
 
 Font: [Arquitectura › La interfície: MainActivity.kt](#/android/arquitectura?h=la-interficie-mainactivity-kt) · [Android Developers: ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel)
 
+Fonts públiques:
+
+- [Android Developers: ComponentActivity.viewModels (by viewModels)](https://developer.android.com/reference/kotlin/androidx/activity/package-summary#(androidx.activity.ComponentActivity).viewModels(kotlin.Function0,kotlin.Function0))
+- [Android Developers: ViewModelProvider (referència)](https://developer.android.com/reference/androidx/lifecycle/ViewModelProvider)
+
 </details>
 
 **88. Què NO ha de guardar mai un ViewModel?** ★★ · Nova
@@ -1496,6 +1932,11 @@ Font: [Arquitectura › La interfície: MainActivity.kt](#/android/arquitectura?
 **B.** El ViewModel viu més que l'Activity. Si en guarda una referència, l'Activity vella no es pot alliberar de la memòria.
 
 Font: [Arquitectura › Com funciona](#/android/arquitectura?h=com-funciona) · [Android Developers: ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel)
+
+Fonts públiques:
+
+- [Android Developers: Bones pràctiques del ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel#best-practices)
+- [Android Developers: Cicle de vida del ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel#lifecycle)
 
 </details>
 
