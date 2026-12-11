@@ -6,7 +6,7 @@ Preguntes d'opció múltiple per practicar la part teòrica, amb la resposta i u
 
 - Llegeix la pregunta i toca una opció: la web et diu si és correcta, marca la bona en verd i obre l'explicació.
 - Si vols veure la solució sense respondre, obre **Resposta**.
-- A baix de tot hi ha la secció **Extra**, plegada: toca la fletxa del costat del nom per obrir-la. Té més preguntes de pràctica i compten al recompte.
+- A baix de tot hi ha la secció **Extra**, plegada: toca la fletxa del costat del nom per obrir-la. Té les 25 preguntes extra del full de pràctica i, a part, 6 preguntes generades per Claude. Totes compten al recompte.
 - A baix de tot tens el recompte d'encerts i el botó **Torna a començar**.
 - Només hi ha **una** resposta correcta a cada pregunta.
 - Cada bloc acaba amb l'enllaç al tema dels apunts on s'explica.
@@ -27,6 +27,7 @@ Preguntes d'opció múltiple per practicar la part teòrica, amb la resposta i u
 | Kahoot, variant | Una pregunta del Kahoot canviada: un altre exemple o una altra manera de preguntar-ho |
 | Nova | No surt al Kahoot. Ve de les activitats, de la prova pràctica o dels apunts |
 | Full de pràctica | Una pregunta del full de preguntes i respostes de pràctica (secció **Extra**) |
+| Generada per Claude | No surt al full ni al Kahoot: l'ha escrita Claude a partir dels apunts. Van a part, al final de la secció **Extra** |
 
 ## Com s'ha calculat la freqüència
 
@@ -1954,7 +1955,9 @@ Tema relacionat: [Arquitectura](#/android/arquitectura)
 <details class="extra">
 <summary><h2>Extra</h2></summary>
 
-Preguntes de repàs addicionals. Les preguntes 89 a 113 són les preguntes 1 a 25 del full de pràctica (origen **Full de pràctica**). Les 89 a 95 surten del full imprès, amb les opcions originals; a la 95 només es llegien les dues primeres opcions, i les altres dues s'han completat. De la 96 a la 113 el full només donava la resposta correcta, de manera que les altres opcions s'han afegit per poder-les respondre aquí. Les preguntes 114 a 119 són noves i cobreixen temes dels apunts que encara no sortien al test.
+Aquí hi ha **25 preguntes extra** del full de pràctica (89 a 113) i, a sota, **6 preguntes generades per Claude** (114 a 119), separades i marcades a part.
+
+Les 89 a 113 són les preguntes 1 a 25 del full de pràctica (origen **Full de pràctica**). Les 89 a 95 surten del full imprès, amb les opcions originals; a la 95 només es llegien les dues primeres opcions, i les altres dues s'han completat. De la 96 a la 113 el full només donava la resposta correcta, de manera que les altres opcions s'han afegit per poder-les respondre aquí.
 
 **89. Com es declara correctament una variable que pot ser `null` a Kotlin?** ★★ · Full de pràctica
 
@@ -2481,7 +2484,11 @@ Fonts públiques:
 
 </details>
 
-**114. Obres una Activity per primera vegada. En quin ordre es criden els mètodes del seu cicle de vida?** ★★ · Nova
+### Preguntes generades per Claude (no del full)
+
+<p class="generades-nota">Aquestes 6 preguntes no surten al full de pràctica. Les ha escrites Claude a partir dels apunts per cobrir temes que encara no sortien al test. Compten al recompte, però no formen part de les 25 extra del full.</p>
+
+**114. Obres una Activity per primera vegada. En quin ordre es criden els mètodes del seu cicle de vida?** ★★ · <span class="tag tag-ia">Generada per Claude</span>
 
 - A) `onStart` → `onCreate` → `onResume`
 - B) `onResume` → `onStart` → `onCreate`
@@ -2502,7 +2509,7 @@ Fonts públiques:
 
 </details>
 
-**115. Amb view binding activat, quina classe es genera per al layout `activity_detall.xml`?** ★★ · Nova
+**115. Amb view binding activat, quina classe es genera per al layout `activity_detall.xml`?** ★★ · <span class="tag tag-ia">Generada per Claude</span>
 
 - A) `ActivityDetallBinding`
 - B) `DetallActivityBinding`
@@ -2523,7 +2530,7 @@ Fonts públiques:
 
 </details>
 
-**116. `MainActivity` obre `DetallActivity` i li ha de passar el nom d'un producte. Com ho fas?** ★★ · Nova
+**116. `MainActivity` obre `DetallActivity` i li ha de passar el nom d'un producte. Com ho fas?** ★★ · <span class="tag tag-ia">Generada per Claude</span>
 
 - A) Guardant el nom en una variable `var` de `MainActivity` i llegint-la des de `DetallActivity`.
 - B) Amb `intent.putExtra("producte", nom)` abans de `startActivity`, i `intent.getStringExtra("producte")` a la destinació.
@@ -2544,7 +2551,7 @@ Fonts públiques:
 
 </details>
 
-**117. Quin tipus d'Intent fas servir per obrir una pàgina web al navegador del mòbil?** ★ · Nova
+**117. Quin tipus d'Intent fas servir per obrir una pàgina web al navegador del mòbil?** ★ · <span class="tag tag-ia">Generada per Claude</span>
 
 - A) Un intent explícit: `Intent(this, NavegadorActivity::class.java)`
 - B) Un `Toast` amb l'adreça.
@@ -2565,7 +2572,7 @@ Fonts públiques:
 
 </details>
 
-**118. Quants fills directes pot tenir un `ScrollView`?** ★ · Nova
+**118. Quants fills directes pot tenir un `ScrollView`?** ★ · <span class="tag tag-ia">Generada per Claude</span>
 
 - A) Un de sol: normalment un `LinearLayout` amb la resta d'elements a dins.
 - B) Tants com calgui.
@@ -2586,7 +2593,7 @@ Fonts públiques:
 
 </details>
 
-**119. Fas servir un `ListAdapter`. Com li dones una llista nova perquè actualitzi només les files que han canviat?** ★ · Nova
+**119. Fas servir un `ListAdapter`. Com li dones una llista nova perquè actualitzi només les files que han canviat?** ★ · <span class="tag tag-ia">Generada per Claude</span>
 
 - A) Canviant la llista i cridant `notifyDataSetChanged()`.
 - B) Creant un adaptador nou cada vegada.

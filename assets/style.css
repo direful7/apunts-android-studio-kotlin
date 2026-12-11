@@ -347,3 +347,6 @@ mark { background: #ffe38a; color: #16213a; border-radius: .15rem; }
   .top, .side, .toc, .toc-inline, .pager, .copy, .quiz-score, .fill-bar { display: none !important; }
   .shell { display: block; }
 }
+details.extra h3:has(+ .generades-nota) { margin-top: 2.5rem; padding-top: 1rem; border-top: 2px dashed var(--consulta); color: var(--consulta); }
+.generades-nota { background: var(--soft); border-left: 4px solid var(--consulta); padding: .6rem .8rem; border-radius: .3rem; color: var(--muted); }
+.tag.tag-ia { color: var(--consulta); border-color: var(--consulta); font-weight: 600; }
