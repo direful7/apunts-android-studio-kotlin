@@ -1954,19 +1954,145 @@ Tema relacionat: [Arquitectura](#/android/arquitectura)
 <details class="extra">
 <summary><h2>Extra</h2></summary>
 
-Preguntes de repàs addicionals. Les preguntes 89 a 107 són les preguntes 7 a 25 del full de pràctica (origen **Full de pràctica**): el full només donava la resposta correcta, de manera que les altres opcions s'han afegit per poder-les respondre aquí. La 89 no tenia enunciat i s'ha deduït de la resposta. Les preguntes 108 a 113 són noves i cobreixen temes dels apunts que encara no sortien al test.
+Preguntes de repàs addicionals. Les preguntes 89 a 113 són les preguntes 1 a 25 del full de pràctica (origen **Full de pràctica**). Les 89 a 95 surten del full imprès, amb les opcions originals; a la 95 només es llegien les dues primeres opcions, i les altres dues s'han completat. De la 96 a la 113 el full només donava la resposta correcta, de manera que les altres opcions s'han afegit per poder-les respondre aquí. Les preguntes 114 a 119 són noves i cobreixen temes dels apunts que encara no sortien al test.
 
-**89. Què és un atribut en un element d'un layout XML?** ★★ · Full de pràctica
+**89. Com es declara correctament una variable que pot ser `null` a Kotlin?** ★★ · Full de pràctica
 
-- A) Un contenidor que agrupa i col·loca altres vistes.
-- B) Una característica que descriu les propietats d'un element de la interfície d'usuari (UI).
-- C) Una classe de Kotlin que respon als clics de la vista.
-- D) Un recurs de text guardat a `strings.xml`.
+- A) `var name: String?`
+- B) `val name: String`
+- C) `var name: String!`
+- D) `val name = null`
 
 <details>
 <summary>Resposta</summary>
 
-**B.** Cada atribut (`android:id`, `layout_width`, `text`, `padding`...) dona valor a una propietat de la vista: la mida, el text, el color, la posició. El contenidor de la A és un `ViewGroup`.
+**A.** El `?` després del tipus el fa *nullable*: `name` pot guardar un text o `null`. La B és un `String` normal, que no accepta `null`. La C no compila: `String!` és un tipus que només mostra el compilador quan el valor ve de Java, no es pot escriure. La D compila, però el tipus queda `Nothing?` i només podrà valer `null`.
+
+Font: [Fonaments › Valors nuls](#/kotlin/fonaments?h=valors-nuls) · [Kotlin: Null safety](https://kotlinlang.org/docs/null-safety.html)
+
+Fonts públiques:
+
+- [Kotlin: Tipus que admeten null i tipus que no](https://kotlinlang.org/docs/null-safety.html#nullable-types-and-non-nullable-types)
+- [Kotlin: Kotlin tour, null safety](https://kotlinlang.org/docs/kotlin-tour-null-safety.html)
+
+</details>
+
+**90. Quina paraula clau s'utilitza per definir un objecte únic a tota l'aplicació?** ★★ · Full de pràctica
+
+- A) `single`
+- B) `object`
+- C) `companion`
+- D) `unique`
+
+<details>
+<summary>Resposta</summary>
+
+**B.** `object` declara la classe i la seva única instància alhora (un *singleton*), i s'hi accedeix pel nom: `BicisRepository.bicis`. `companion` només s'escriu davant d'`object` (`companion object`) per lligar-lo a una classe. `single` i `unique` no són paraules clau de Kotlin.
+
+Font: [Classes i objectes › Object i companion object](#/kotlin/classes-objectes?h=object-i-companion-object) · [Kotlin: Object declarations](https://kotlinlang.org/docs/object-declarations.html)
+
+Fonts públiques:
+
+- [Kotlin: Declaracions d'objecte](https://kotlinlang.org/docs/object-declarations.html#object-declarations-overview)
+- [Kotlin: Companion objects](https://kotlinlang.org/docs/object-declarations.html#companion-objects)
+
+</details>
+
+**91. Quina és la sintaxi correcta per capturar un clic a un menú dins una activitat?** ★★ · Full de pràctica
+
+- A) `onMenuItemClick()`
+- B) `onCreateOptionsMenu()`
+- C) `onPrepareOptionsMenu()`
+- D) `onOptionsItemSelected()`
+
+<details>
+<summary>Resposta</summary>
+
+**D.** L'Activity rep el clic a `onOptionsItemSelected(item)` i hi fa un `when (item.itemId)` per saber quina opció s'ha tocat. `onCreateOptionsMenu` infla el menú, `onPrepareOptionsMenu` el modifica abans de mostrar-lo, i `onMenuItemClick` és del *listener* d'un menú emergent (`PopupMenu`), no de l'Activity.
+
+Font: [Menús › La lògica: MainActivity.kt](#/android/menus?h=la-logica-mainactivity-kt) · [Android Developers: Menús](https://developer.android.com/develop/ui/views/components/menus)
+
+Fonts públiques:
+
+- [Android Developers: Respondre als clics del menú d'opcions](https://developer.android.com/develop/ui/views/components/menus#RespondingOptionsMenu)
+- [Android Developers: Activity.onOptionsItemSelected](https://developer.android.com/reference/android/app/Activity#onOptionsItemSelected(android.view.MenuItem))
+
+</details>
+
+**92. Quina estructura controla l'execució basada en múltiples condicions a Kotlin?** ★★ · Full de pràctica
+
+- A) `if-else`
+- B) `when`
+- C) `switch`
+- D) `choose`
+
+<details>
+<summary>Resposta</summary>
+
+**B.** `when` compara un valor amb diverses branques (`1 ->`, `in 2..5 ->`, `else ->`) i és el que substitueix el `switch` de Java. Kotlin no té `switch` ni `choose`. Un `if-else` encadenat també funciona, però per a moltes condicions la forma pròpia de Kotlin és `when`.
+
+Font: [Fonaments › Decidir amb if i when](#/kotlin/fonaments?h=decidir-amb-if-i-when) · [Kotlin: Conditions and loops](https://kotlinlang.org/docs/control-flow.html)
+
+Fonts públiques:
+
+- [Kotlin: Expressions i sentències when](https://kotlinlang.org/docs/control-flow.html#when-expressions-and-statements)
+- [Kotlin: Basic syntax, when](https://kotlinlang.org/docs/basic-syntax.html#when-expression)
+
+</details>
+
+**93. Per què s'utilitzen `data class` quan volem modelar un ítem?** ★★ · Full de pràctica
+
+- A) Perquè provenen de dades d'una BBDD.
+- B) No hi ha cap diferència amb una classe normal.
+- C) Ens permeten guardar-les fàcilment a la BBDD.
+- D) Ens permeten fer còpies d'elles mateixes.
+
+<details>
+<summary>Resposta</summary>
+
+**D.** El compilador genera `copy()` (a més de `toString()`, `equals()`, `hashCode()` i `componentN()`), i amb `copy(estat = "fet")` tens un ítem nou amb un sol camp canviat. La B és falsa per això mateix. Una `data class` no té res a veure amb cap base de dades: no hi ve ni hi es guarda sola.
+
+Font: [Classes i objectes › Data class](#/kotlin/classes-objectes?h=data-class) · [Kotlin: Data classes](https://kotlinlang.org/docs/data-classes.html)
+
+Fonts públiques:
+
+- [Kotlin: Còpia amb copy()](https://kotlinlang.org/docs/data-classes.html#copying)
+- [Kotlin: Kotlin tour, data classes](https://kotlinlang.org/docs/kotlin-tour-classes.html#data-classes)
+
+</details>
+
+**94. Quin és l'ús principal de la funció `findViewById` a Android?** ★★ · Full de pràctica
+
+- A) Crear una nova activitat.
+- B) Referenciar un element de la interfície gràfica d'usuari (UI) per codi.
+- C) Definir les dependències del projecte.
+- D) Executar una animació.
+
+<details>
+<summary>Resposta</summary>
+
+**B.** `findViewById<Button>(R.id.botoSaludar)` busca al layout la vista amb aquest `android:id` i la retorna, per poder-li canviar el text o posar-li un *listener*. Una activitat nova s'obre amb un `Intent` i les dependències van a `build.gradle.kts`. Avui es recomana view binding, que fa la mateixa feina sense errors d'`id` ni de tipus.
+
+Font: [Layouts amb XML › La lògica: MainActivity.kt](#/android/layouts-xml?h=la-logica-mainactivity-kt) · [Android Developers: Layouts](https://developer.android.com/develop/ui/views/layout/declaring-layout)
+
+Fonts públiques:
+
+- [Android Developers: L'id d'una vista](https://developer.android.com/develop/ui/views/layout/declaring-layout#id)
+- [Android Developers: Activity.findViewById](https://developer.android.com/reference/android/app/Activity#findViewById(int))
+
+</details>
+
+**95. Què és un "atribut" en el context de la creació d'interfícies d'usuari (UI) a Android?** ★★ · Full de pràctica
+
+- A) Una etiqueta utilitzada per a l'estil d'un element gràfic.
+- B) Un tipus de base de dades per a emmagatzemar la informació de la interfície.
+- C) Una característica que descriu les propietats d'un element de la interfície d'usuari (UI).
+- D) Un contenidor que agrupa i col·loca altres vistes.
+
+<details>
+<summary>Resposta</summary>
+
+**C.** Cada atribut (`android:id`, `layout_width`, `text`, `padding`...) dona valor a una propietat de la vista: la mida, el text, el color, la posició. Un estil sí que agrupa atributs, però l'atribut no és l'estil. El contenidor de la D és un `ViewGroup`.
 
 Font: [Layouts amb XML › Atributs comuns](#/android/layouts-xml?h=atributs-comuns) · [Android Developers: Layouts](https://developer.android.com/develop/ui/views/layout/declaring-layout)
 
@@ -1977,7 +2103,7 @@ Fonts públiques:
 
 </details>
 
-**90. Què representa un *layout* en Android?** ★★ · Full de pràctica
+**96. Què representa un *layout* en Android?** ★★ · Full de pràctica
 
 - A) Un fitxer que defineix l'aparença d'una activitat o d'una vista.
 - B) La classe que guarda les dades d'una pantalla quan es gira el mòbil.
@@ -1998,7 +2124,7 @@ Fonts públiques:
 
 </details>
 
-**91. Quin atribut ajusta l'espai entre el contingut d'una vista i la seva vora interna?** ★★ · Full de pràctica
+**97. Quin atribut ajusta l'espai entre el contingut d'una vista i la seva vora interna?** ★★ · Full de pràctica
 
 - A) `layout_margin`
 - B) `layout_gravity`
@@ -2019,7 +2145,7 @@ Fonts públiques:
 
 </details>
 
-**92. En un `LinearLayout`, què controla l'atribut `orientation`?** ★★ · Full de pràctica
+**98. En un `LinearLayout`, què controla l'atribut `orientation`?** ★★ · Full de pràctica
 
 - A) Si la pantalla es pot girar o no.
 - B) La direcció en què es distribueixen els elements.
@@ -2040,7 +2166,7 @@ Fonts públiques:
 
 </details>
 
-**93. Quin atribut d'un `ConstraintLayout` vincula un element amb la part superior del contenidor?** ★★ · Full de pràctica
+**99. Quin atribut d'un `ConstraintLayout` vincula un element amb la part superior del contenidor?** ★★ · Full de pràctica
 
 - A) `layout_alignParentTop`
 - B) `layout_gravity="top"`
@@ -2061,7 +2187,7 @@ Fonts públiques:
 
 </details>
 
-**94. En un `LinearLayout` horitzontal, com fas que un element ocupi tot l'espai disponible restant?** ★★ · Full de pràctica
+**100. En un `LinearLayout` horitzontal, com fas que un element ocupi tot l'espai disponible restant?** ★★ · Full de pràctica
 
 - A) Configurant l'atribut `layout_width` amb el valor `0dp` (i donant-li `layout_weight`).
 - B) Configurant l'atribut `layout_width` amb el valor `wrap_content`.
@@ -2082,7 +2208,7 @@ Fonts públiques:
 
 </details>
 
-**95. Quin atribut estableix l'alineació d'un element dins d'un `LinearLayout`?** ★★ · Full de pràctica
+**101. Quin atribut estableix l'alineació d'un element dins d'un `LinearLayout`?** ★★ · Full de pràctica
 
 - A) `gravity`
 - B) `orientation`
@@ -2103,7 +2229,7 @@ Fonts públiques:
 
 </details>
 
-**96. Què fa l'atribut `layout_weight` en un `LinearLayout`?** ★★ · Full de pràctica
+**102. Què fa l'atribut `layout_weight` en un `LinearLayout`?** ★★ · Full de pràctica
 
 - A) Defineix el gruix de la vora de l'element.
 - B) Estableix la mida relativa d'un element en relació amb el seu contenidor.
@@ -2124,7 +2250,7 @@ Fonts públiques:
 
 </details>
 
-**97. Quina classe s'utilitza per crear una barra de menú inferior?** ★★ · Full de pràctica
+**103. Quina classe s'utilitza per crear una barra de menú inferior?** ★★ · Full de pràctica
 
 - A) `MaterialToolbar`
 - B) `BottomNavigationView`
@@ -2145,7 +2271,7 @@ Fonts públiques:
 
 </details>
 
-**98. En quin component es recomana carregar un Fragment?** ★★ · Full de pràctica
+**104. En quin component es recomana carregar un Fragment?** ★★ · Full de pràctica
 
 - A) `FragmentContainerView`
 - B) `ScrollView`
@@ -2166,7 +2292,7 @@ Fonts públiques:
 
 </details>
 
-**99. Quin mètode afegeix un Fragment a l'historial de navegació (la pila d'enrere)?** ★★ · Full de pràctica
+**105. Quin mètode afegeix un Fragment a l'historial de navegació (la pila d'enrere)?** ★★ · Full de pràctica
 
 - A) `commit()`
 - B) `replace()`
@@ -2187,7 +2313,7 @@ Fonts públiques:
 
 </details>
 
-**100. Quina classe gestiona la llista de dades dins d'un `RecyclerView`?** ★★ · Full de pràctica
+**106. Quina classe gestiona la llista de dades dins d'un `RecyclerView`?** ★★ · Full de pràctica
 
 - A) L'adaptador (`RecyclerAdapter`, una classe que hereta de `RecyclerView.Adapter`).
 - B) El `LayoutManager`.
@@ -2208,7 +2334,7 @@ Fonts públiques:
 
 </details>
 
-**101. Quina és la funció principal del `ViewHolder` en un `RecyclerView`?** ★★ · Full de pràctica
+**107. Quina és la funció principal del `ViewHolder` en un `RecyclerView`?** ★★ · Full de pràctica
 
 - A) Decidir si la llista es mostra en vertical o en graella.
 - B) Descarregar les dades d'internet.
@@ -2229,7 +2355,7 @@ Fonts públiques:
 
 </details>
 
-**102. Com se sap quin layout s'utilitza com a plantilla de cada fila d'un `RecyclerView`?** ★★ · Full de pràctica
+**108. Com se sap quin layout s'utilitza com a plantilla de cada fila d'un `RecyclerView`?** ★★ · Full de pràctica
 
 - A) Mirant l'atribut `android:layout` del `RecyclerView` a l'XML.
 - B) Examinant el codi de la classe Adapter, a la funció `onCreateViewHolder()`.
@@ -2250,7 +2376,7 @@ Fonts públiques:
 
 </details>
 
-**103. Què representa un *drawable* a Android?** ★★ · Full de pràctica
+**109. Què representa un *drawable* a Android?** ★★ · Full de pràctica
 
 - A) Recursos d'imatge o gràfics.
 - B) Una vista que es pot dibuixar amb el dit.
@@ -2271,7 +2397,7 @@ Fonts públiques:
 
 </details>
 
-**104. Quina és la diferència entre *margin* i *padding*?** ★★ · Full de pràctica
+**110. Quina és la diferència entre *margin* i *padding*?** ★★ · Full de pràctica
 
 - A) Són el mateix, però *margin* es fa servir en vertical i *padding* en horitzontal.
 - B) *Margin* és dins del contingut i *padding*, fora de l'element.
@@ -2292,7 +2418,7 @@ Fonts públiques:
 
 </details>
 
-**105. On es defineixen els textos literals que fa servir l'aplicació?** ★★ · Full de pràctica
+**111. On es defineixen els textos literals que fa servir l'aplicació?** ★★ · Full de pràctica
 
 - A) `values/colors.xml`
 - B) `values/strings.xml`
@@ -2313,7 +2439,7 @@ Fonts públiques:
 
 </details>
 
-**106. Què és Gradle en el context d'Android?** ★★ · Full de pràctica
+**112. Què és Gradle en el context d'Android?** ★★ · Full de pràctica
 
 - A) El llenguatge de programació de les apps Android.
 - B) L'emulador que fa córrer l'app a l'ordinador.
@@ -2334,7 +2460,7 @@ Fonts públiques:
 
 </details>
 
-**107. Com s'afegeix una dependència a una app Android amb Gradle?** ★★ · Full de pràctica
+**113. Com s'afegeix una dependència a una app Android amb Gradle?** ★★ · Full de pràctica
 
 - A) Copiant el codi de la biblioteca dins de `MainActivity.kt`.
 - B) Declarant-la a l'`AndroidManifest.xml`.
@@ -2355,7 +2481,7 @@ Fonts públiques:
 
 </details>
 
-**108. Obres una Activity per primera vegada. En quin ordre es criden els mètodes del seu cicle de vida?** ★★ · Nova
+**114. Obres una Activity per primera vegada. En quin ordre es criden els mètodes del seu cicle de vida?** ★★ · Nova
 
 - A) `onStart` → `onCreate` → `onResume`
 - B) `onResume` → `onStart` → `onCreate`
@@ -2376,7 +2502,7 @@ Fonts públiques:
 
 </details>
 
-**109. Amb view binding activat, quina classe es genera per al layout `activity_detall.xml`?** ★★ · Nova
+**115. Amb view binding activat, quina classe es genera per al layout `activity_detall.xml`?** ★★ · Nova
 
 - A) `ActivityDetallBinding`
 - B) `DetallActivityBinding`
@@ -2397,7 +2523,7 @@ Fonts públiques:
 
 </details>
 
-**110. `MainActivity` obre `DetallActivity` i li ha de passar el nom d'un producte. Com ho fas?** ★★ · Nova
+**116. `MainActivity` obre `DetallActivity` i li ha de passar el nom d'un producte. Com ho fas?** ★★ · Nova
 
 - A) Guardant el nom en una variable `var` de `MainActivity` i llegint-la des de `DetallActivity`.
 - B) Amb `intent.putExtra("producte", nom)` abans de `startActivity`, i `intent.getStringExtra("producte")` a la destinació.
@@ -2418,7 +2544,7 @@ Fonts públiques:
 
 </details>
 
-**111. Quin tipus d'Intent fas servir per obrir una pàgina web al navegador del mòbil?** ★ · Nova
+**117. Quin tipus d'Intent fas servir per obrir una pàgina web al navegador del mòbil?** ★ · Nova
 
 - A) Un intent explícit: `Intent(this, NavegadorActivity::class.java)`
 - B) Un `Toast` amb l'adreça.
@@ -2439,7 +2565,7 @@ Fonts públiques:
 
 </details>
 
-**112. Quants fills directes pot tenir un `ScrollView`?** ★ · Nova
+**118. Quants fills directes pot tenir un `ScrollView`?** ★ · Nova
 
 - A) Un de sol: normalment un `LinearLayout` amb la resta d'elements a dins.
 - B) Tants com calgui.
@@ -2460,7 +2586,7 @@ Fonts públiques:
 
 </details>
 
-**113. Fas servir un `ListAdapter`. Com li dones una llista nova perquè actualitzi només les files que han canviat?** ★ · Nova
+**119. Fas servir un `ListAdapter`. Com li dones una llista nova perquè actualitzi només les files que han canviat?** ★ · Nova
 
 - A) Canviant la llista i cridant `notifyDataSetChanged()`.
 - B) Creant un adaptador nou cada vegada.
