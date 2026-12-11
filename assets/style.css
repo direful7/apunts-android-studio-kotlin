@@ -109,6 +109,12 @@ main { padding: 2rem clamp(1rem, 4vw, 3.5rem) 4rem; min-width: 0; }
 .toc a.active { border-left-color: var(--blue); color: var(--blue); }
 .toc-inline { display: none; margin: 0 0 1.5rem; border: 1px solid var(--line); border-radius: .6rem; padding: .5rem .9rem; }
 .toc-inline summary { cursor: pointer; font-weight: 650; }
+details.extra { margin-top: 2.5rem; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 1rem 0 0; }
+details.extra > summary { list-style: none; display: flex; align-items: center; gap: .5rem; }
+details.extra > summary::-webkit-details-marker { display: none; }
+details.extra > summary::before { content: "▶"; font-size: .95rem; color: var(--ink); transition: transform .15s; }
+details.extra[open] > summary::before { transform: rotate(90deg); }
+details.extra > summary h2 { margin: 0; padding: 0; border: 0; }
 .toc-inline ul { list-style: none; padding: 0; margin: .5rem 0 0; }
 .toc-inline a { display: block; padding: .3rem 0; }
 .toc-inline a.h3 { padding-left: 1rem; }
