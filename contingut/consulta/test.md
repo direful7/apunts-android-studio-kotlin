@@ -6,6 +6,7 @@ Preguntes d'opció múltiple per practicar la part teòrica, amb la resposta i u
 
 - Llegeix la pregunta i toca una opció: la web et diu si és correcta, marca la bona en verd i obre l'explicació.
 - Si vols veure la solució sense respondre, obre **Resposta**.
+- A baix de tot hi ha la secció **Extra**, plegada: toca la fletxa del costat del nom per obrir-la. Té més preguntes de pràctica i compten al recompte.
 - A baix de tot tens el recompte d'encerts i el botó **Torna a començar**.
 - Només hi ha **una** resposta correcta a cada pregunta.
 - Cada bloc acaba amb l'enllaç al tema dels apunts on s'explica.
@@ -17,7 +18,7 @@ Preguntes d'opció múltiple per practicar la part teòrica, amb la resposta i u
 | Marca | Què vol dir |
 | --- | --- |
 | ★★★ | **Molt probable.** Ha sortit al Kahoot de pràctica i, a més, es treballa a les activitats o a la prova pràctica |
-| ★★ | **Probable.** Ha sortit al Kahoot o a les activitats, o és la mateixa idea preguntada d'una altra manera |
+| ★★ | **Probable.** Ha sortit al Kahoot, a les activitats o al full de pràctica, o és la mateixa idea preguntada d'una altra manera |
 | ★ | **Possible.** És del temari, però no ha sortit a cap material de pràctica |
 
 | Origen | Què vol dir |
@@ -25,6 +26,7 @@ Preguntes d'opció múltiple per practicar la part teòrica, amb la resposta i u
 | Kahoot | La mateixa idea que una pregunta del Kahoot, redactada de nou |
 | Kahoot, variant | Una pregunta del Kahoot canviada: un altre exemple o una altra manera de preguntar-ho |
 | Nova | No surt al Kahoot. Ve de les activitats, de la prova pràctica o dels apunts |
+| Full de pràctica | Una pregunta del full de preguntes i respostes de pràctica (secció **Extra**) |
 
 ## Com s'ha calculat la freqüència
 
@@ -1948,3 +1950,535 @@ Tema relacionat: [Arquitectura](#/android/arquitectura)
 - [Android Developers: Layouts](https://developer.android.com/develop/ui/views/layout/declaring-layout)
 - [Android Developers: RecyclerView](https://developer.android.com/develop/ui/views/layout/recyclerview)
 - [Android Developers: ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel)
+
+<details class="extra">
+<summary><h2>Extra</h2></summary>
+
+Preguntes de repàs addicionals. Les preguntes 89 a 107 són les preguntes 7 a 25 del full de pràctica (origen **Full de pràctica**): el full només donava la resposta correcta, de manera que les altres opcions s'han afegit per poder-les respondre aquí. La 89 no tenia enunciat i s'ha deduït de la resposta. Les preguntes 108 a 113 són noves i cobreixen temes dels apunts que encara no sortien al test.
+
+**89. Què és un atribut en un element d'un layout XML?** ★★ · Full de pràctica
+
+- A) Un contenidor que agrupa i col·loca altres vistes.
+- B) Una característica que descriu les propietats d'un element de la interfície d'usuari (UI).
+- C) Una classe de Kotlin que respon als clics de la vista.
+- D) Un recurs de text guardat a `strings.xml`.
+
+<details>
+<summary>Resposta</summary>
+
+**B.** Cada atribut (`android:id`, `layout_width`, `text`, `padding`...) dona valor a una propietat de la vista: la mida, el text, el color, la posició. El contenidor de la A és un `ViewGroup`.
+
+Font: [Layouts amb XML › Atributs comuns](#/android/layouts-xml?h=atributs-comuns) · [Android Developers: Layouts](https://developer.android.com/develop/ui/views/layout/declaring-layout)
+
+Fonts públiques:
+
+- [Android Developers: Atributs d'un layout](https://developer.android.com/develop/ui/views/layout/declaring-layout#attributes)
+- [Android Developers: Recurs de layout](https://developer.android.com/guide/topics/resources/layout-resource)
+
+</details>
+
+**90. Què representa un *layout* en Android?** ★★ · Full de pràctica
+
+- A) Un fitxer que defineix l'aparença d'una activitat o d'una vista.
+- B) La classe que guarda les dades d'una pantalla quan es gira el mòbil.
+- C) El fitxer on es declaren les Activities i els permisos de l'app.
+- D) Una llista de colors i textos de l'app.
+
+<details>
+<summary>Resposta</summary>
+
+**A.** El layout és l'estructura visual de la pantalla, normalment en un XML de `res/layout/` que l'Activity carrega amb `setContentView`. La B és el ViewModel, la C l'`AndroidManifest.xml` i la D són els recursos de `values/`.
+
+Font: [Layouts amb XML › Com funciona](#/android/layouts-xml?h=com-funciona) · [Android Developers: Layouts](https://developer.android.com/develop/ui/views/layout/declaring-layout)
+
+Fonts públiques:
+
+- [Android Developers: Escriure el layout en XML](https://developer.android.com/develop/ui/views/layout/declaring-layout#write)
+- [Android Developers: Carregar el layout](https://developer.android.com/develop/ui/views/layout/declaring-layout#load)
+
+</details>
+
+**91. Quin atribut ajusta l'espai entre el contingut d'una vista i la seva vora interna?** ★★ · Full de pràctica
+
+- A) `layout_margin`
+- B) `layout_gravity`
+- C) `padding`
+- D) `layout_weight`
+
+<details>
+<summary>Resposta</summary>
+
+**C.** El *padding* és espai **dins** la vista, entre la vora i el contingut. El marge (`layout_margin`) és espai **fora**, entre la vista i les veïnes.
+
+Font: [Layouts amb XML › Atributs comuns](#/android/layouts-xml?h=atributs-comuns) · [Android Developers: Layouts](https://developer.android.com/develop/ui/views/layout/declaring-layout)
+
+Fonts públiques:
+
+- [Android Developers: Mida, padding i marges](https://developer.android.com/develop/ui/views/layout/declaring-layout#SizePaddingMargins)
+- [Android Developers: View padding (referència)](https://developer.android.com/reference/android/view/View#attr_android:padding)
+
+</details>
+
+**92. En un `LinearLayout`, què controla l'atribut `orientation`?** ★★ · Full de pràctica
+
+- A) Si la pantalla es pot girar o no.
+- B) La direcció en què es distribueixen els elements.
+- C) L'alineació del text dins de cada element.
+- D) L'ordre en què es dibuixen els elements, d'endavant cap enrere.
+
+<details>
+<summary>Resposta</summary>
+
+**B.** Amb `vertical` els fills van un sota l'altre i amb `horizontal`, un al costat de l'altre. No té res a veure amb girar el mòbil.
+
+Font: [Layouts amb XML › LinearLayout](#/android/layouts-xml?h=linearlayout) · [Android Developers: LinearLayout](https://developer.android.com/develop/ui/views/layout/linear)
+
+Fonts públiques:
+
+- [Android Developers: LinearLayout orientation (referència)](https://developer.android.com/reference/android/widget/LinearLayout#attr_android:orientation)
+- [Android Developers: Layouts habituals (LinearLayout)](https://developer.android.com/develop/ui/views/layout/declaring-layout#CommonLayouts)
+
+</details>
+
+**93. Quin atribut d'un `ConstraintLayout` vincula un element amb la part superior del contenidor?** ★★ · Full de pràctica
+
+- A) `layout_alignParentTop`
+- B) `layout_gravity="top"`
+- C) `layout_constraintBottom_toTopOf`
+- D) `layout_constraintTop_toTopOf`
+
+<details>
+<summary>Resposta</summary>
+
+**D.** `app:layout_constraintTop_toTopOf="parent"` enganxa la part de dalt de la vista a la part de dalt del pare. La A és de `RelativeLayout`, la B de `LinearLayout` i `FrameLayout`, i la C posaria la vista **per sobre** de l'altre element.
+
+Font: [Layouts amb XML › ConstraintLayout](#/android/layouts-xml?h=constraintlayout) · [Android Developers: ConstraintLayout](https://developer.android.com/develop/ui/views/layout/constraint-layout)
+
+Fonts públiques:
+
+- [Android Developers: Posició relativa al pare](https://developer.android.com/develop/ui/views/layout/constraint-layout#parent)
+- [Android Developers: ConstraintLayout.LayoutParams topToTop](https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintLayout.LayoutParams#topToTop)
+
+</details>
+
+**94. En un `LinearLayout` horitzontal, com fas que un element ocupi tot l'espai disponible restant?** ★★ · Full de pràctica
+
+- A) Configurant l'atribut `layout_width` amb el valor `0dp` (i donant-li `layout_weight`).
+- B) Configurant l'atribut `layout_width` amb el valor `wrap_content`.
+- C) Posant `gravity="fill"` al `LinearLayout`.
+- D) Posant `padding="0dp"` a l'element.
+
+<details>
+<summary>Resposta</summary>
+
+**A.** Amb `layout_width="0dp"` i `layout_weight="1"`, l'element es queda l'espai que no fan servir els altres. El `0dp` sol no n'hi ha prou: sense pes, la vista no ocuparia res.
+
+Font: [Layouts amb XML › LinearLayout](#/android/layouts-xml?h=linearlayout) · [Android Developers: LinearLayout](https://developer.android.com/develop/ui/views/layout/linear)
+
+Fonts públiques:
+
+- [Android Developers: Donar prioritat amb el pes](https://developer.android.com/develop/ui/views/layout/linear#prioritize-weight)
+- [Android Developers: LinearLayout.LayoutParams layout_weight](https://developer.android.com/reference/android/widget/LinearLayout.LayoutParams#attr_android:layout_weight)
+
+</details>
+
+**95. Quin atribut estableix l'alineació d'un element dins d'un `LinearLayout`?** ★★ · Full de pràctica
+
+- A) `gravity`
+- B) `orientation`
+- C) `layout_gravity`
+- D) `textAlignment`
+
+<details>
+<summary>Resposta</summary>
+
+**C.** `layout_gravity` col·loca **la vista** dins del seu pare. `gravity` col·loca **el contingut** dins de la vista, i `textAlignment` només alinea el text.
+
+Font: [Layouts amb XML › Atributs comuns](#/android/layouts-xml?h=atributs-comuns) · [Android Developers: LinearLayout](https://developer.android.com/develop/ui/views/layout/linear)
+
+Fonts públiques:
+
+- [Android Developers: LinearLayout.LayoutParams layout_gravity](https://developer.android.com/reference/android/widget/LinearLayout.LayoutParams#attr_android:layout_gravity)
+- [Android Developers: LinearLayout gravity (referència)](https://developer.android.com/reference/android/widget/LinearLayout#attr_android:gravity)
+
+</details>
+
+**96. Què fa l'atribut `layout_weight` en un `LinearLayout`?** ★★ · Full de pràctica
+
+- A) Defineix el gruix de la vora de l'element.
+- B) Estableix la mida relativa d'un element en relació amb el seu contenidor.
+- C) Indica l'ordre en què es dibuixen els elements.
+- D) Fixa la mida mínima del text en `sp`.
+
+<details>
+<summary>Resposta</summary>
+
+**B.** El pes reparteix l'espai lliure del `LinearLayout` en proporció: dos elements amb `layout_weight="1"` es queden la meitat cadascun. Per repartir tota la mida, es posa la dimensió a `0dp`.
+
+Font: [Layouts amb XML › LinearLayout](#/android/layouts-xml?h=linearlayout) · [Android Developers: LinearLayout](https://developer.android.com/develop/ui/views/layout/linear)
+
+Fonts públiques:
+
+- [Android Developers: Pes del layout (layout_weight)](https://developer.android.com/develop/ui/views/layout/linear#Weight)
+- [Android Developers: Distribució igual (0dp i pes)](https://developer.android.com/develop/ui/views/layout/linear#equal-weight)
+
+</details>
+
+**97. Quina classe s'utilitza per crear una barra de menú inferior?** ★★ · Full de pràctica
+
+- A) `MaterialToolbar`
+- B) `BottomNavigationView`
+- C) `TabLayout`
+- D) `PopupMenu`
+
+<details>
+<summary>Resposta</summary>
+
+**B.** `BottomNavigationView` mostra de tres a cinc destinacions a baix de la pantalla, a partir d'un fitxer de `res/menu/`. La `MaterialToolbar` és la barra de dalt, `TabLayout` fa pestanyes i `PopupMenu` és un menú emergent.
+
+Font: [Menús › Barra de navegació inferior](#/android/menus?h=barra-de-navegacio-inferior) · [Android Developers: BottomNavigationView](https://developer.android.com/reference/com/google/android/material/bottomnavigation/BottomNavigationView)
+
+Fonts públiques:
+
+- [Android Developers: BottomNavigationView (referència)](https://developer.android.com/reference/com/google/android/material/bottomnavigation/BottomNavigationView)
+- [Android Developers: NavigationBarView.setOnItemSelectedListener](https://developer.android.com/reference/com/google/android/material/navigation/NavigationBarView#setOnItemSelectedListener(com.google.android.material.navigation.NavigationBarView.OnItemSelectedListener))
+
+</details>
+
+**98. En quin component es recomana carregar un Fragment?** ★★ · Full de pràctica
+
+- A) `FragmentContainerView`
+- B) `ScrollView`
+- C) `RecyclerView`
+- D) Directament a l'`AndroidManifest.xml`
+
+<details>
+<summary>Resposta</summary>
+
+**A.** El `FragmentContainerView` és el forat del layout de l'Activity on es dibuixa el Fragment. Pot carregar-ne un de fix amb `android:name` o quedar buit perquè el codi hi faci `replace`.
+
+Font: [Fragments › On es posa el Fragment](#/android/fragments?h=on-es-posa-el-fragment) · [Android Developers: Crear un Fragment](https://developer.android.com/guide/fragments/create)
+
+Fonts públiques:
+
+- [Android Developers: Afegir un Fragment des de l'XML](https://developer.android.com/guide/fragments/create#add-xml)
+- [Android Developers: FragmentContainerView (referència)](https://developer.android.com/reference/androidx/fragment/app/FragmentContainerView)
+
+</details>
+
+**99. Quin mètode afegeix un Fragment a l'historial de navegació (la pila d'enrere)?** ★★ · Full de pràctica
+
+- A) `commit()`
+- B) `replace()`
+- C) `popBackStack()`
+- D) `addToBackStack()`
+
+<details>
+<summary>Resposta</summary>
+
+**D.** `addToBackStack(null)` desa la transacció a la pila: en prémer Enrere es desfà i torna el Fragment anterior. `commit()` executa la transacció i `popBackStack()` fa el contrari: treu l'última de la pila.
+
+Font: [Fragments › La pila d'enrere](#/android/fragments?h=la-pila-d-enrere) · [Android Developers: FragmentManager](https://developer.android.com/guide/fragments/fragmentmanager)
+
+Fonts públiques:
+
+- [Android Developers: FragmentTransaction.addToBackStack](https://developer.android.com/reference/androidx/fragment/app/FragmentTransaction#addToBackStack(java.lang.String))
+- [Android Developers: Transaccions i pila d'enrere](https://developer.android.com/guide/fragments/fragmentmanager#perform)
+
+</details>
+
+**100. Quina classe gestiona la llista de dades dins d'un `RecyclerView`?** ★★ · Full de pràctica
+
+- A) L'adaptador (`RecyclerAdapter`, una classe que hereta de `RecyclerView.Adapter`).
+- B) El `LayoutManager`.
+- C) El `ViewHolder`.
+- D) L'`Activity`.
+
+<details>
+<summary>Resposta</summary>
+
+**A.** L'adaptador rep la llista, diu quants elements hi ha (`getItemCount`) i omple cada fila (`onBindViewHolder`). Al full apareix com a `RecyclerAdapter`: és el nom de la classe pròpia, que hereta de `RecyclerView.Adapter`. El `LayoutManager` només col·loca les files.
+
+Font: [RecyclerView › Com funciona](#/android/recyclerview?h=com-funciona) · [Android Developers: RecyclerView](https://developer.android.com/develop/ui/views/layout/recyclerview)
+
+Fonts públiques:
+
+- [Android Developers: Classes clau de RecyclerView](https://developer.android.com/develop/ui/views/layout/recyclerview#key-classes)
+- [Android Developers: Implementar l'adaptador](https://developer.android.com/develop/ui/views/layout/recyclerview#implement-adapter)
+
+</details>
+
+**101. Quina és la funció principal del `ViewHolder` en un `RecyclerView`?** ★★ · Full de pràctica
+
+- A) Decidir si la llista es mostra en vertical o en graella.
+- B) Descarregar les dades d'internet.
+- C) Vincular les dades amb les vistes.
+- D) Comptar quants elements té la llista.
+
+<details>
+<summary>Resposta</summary>
+
+**C.** El ViewHolder guarda les vistes d'una fila (els `TextView`, `ImageView`...) perquè l'adaptador hi posi les dades a `onBindViewHolder` sense buscar-les cada vegada. La A és feina del `LayoutManager` i la D, de `getItemCount`.
+
+Font: [RecyclerView › Com funciona](#/android/recyclerview?h=com-funciona) · [Android Developers: RecyclerView](https://developer.android.com/develop/ui/views/layout/recyclerview)
+
+Fonts públiques:
+
+- [Android Developers: RecyclerView.ViewHolder (referència)](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.ViewHolder)
+- [Android Developers: Implementar l'adaptador](https://developer.android.com/develop/ui/views/layout/recyclerview#implement-adapter)
+
+</details>
+
+**102. Com se sap quin layout s'utilitza com a plantilla de cada fila d'un `RecyclerView`?** ★★ · Full de pràctica
+
+- A) Mirant l'atribut `android:layout` del `RecyclerView` a l'XML.
+- B) Examinant el codi de la classe Adapter, a la funció `onCreateViewHolder()`.
+- C) Mirant el `LayoutManager` que s'ha configurat a l'Activity.
+- D) Al fitxer `AndroidManifest.xml`.
+
+<details>
+<summary>Resposta</summary>
+
+**B.** A `onCreateViewHolder` s'infla el layout de la fila, per exemple `ItemTascaBinding.inflate(...)` o `inflate(R.layout.item_tasca, parent, false)`. El `LayoutManager` diu on van les files, no com són.
+
+Font: [RecyclerView › L'adaptador: TascaAdapter.kt](#/android/recyclerview?h=l-adaptador-tascaadapter-kt) · [Android Developers: RecyclerView](https://developer.android.com/develop/ui/views/layout/recyclerview)
+
+Fonts públiques:
+
+- [Android Developers: RecyclerView.Adapter.onCreateViewHolder](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.Adapter#onCreateViewHolder(android.view.ViewGroup,int))
+- [Android Developers: Planificar el layout](https://developer.android.com/develop/ui/views/layout/recyclerview#plan-your-layout)
+
+</details>
+
+**103. Què representa un *drawable* a Android?** ★★ · Full de pràctica
+
+- A) Recursos d'imatge o gràfics.
+- B) Una vista que es pot dibuixar amb el dit.
+- C) Un fitxer amb els textos de l'app.
+- D) Una animació entre dues Activities.
+
+<details>
+<summary>Resposta</summary>
+
+**A.** Un *drawable* és qualsevol cosa que es pot dibuixar: imatges PNG o JPG, vectors XML, formes amb fons arrodonit... Van a `res/drawable/` i es fan servir amb `@drawable/nom`.
+
+Font: [Recursos › Tipus d'imatge i icones](#/android/recursos?h=tipus-d-imatge-i-icones) · [Android Developers: Recursos drawable](https://developer.android.com/guide/topics/resources/drawable-resource)
+
+Fonts públiques:
+
+- [Android Developers: Visió general dels drawables](https://developer.android.com/develop/ui/views/graphics/drawables)
+- [Android Developers: Drawable (referència)](https://developer.android.com/reference/android/graphics/drawable/Drawable)
+
+</details>
+
+**104. Quina és la diferència entre *margin* i *padding*?** ★★ · Full de pràctica
+
+- A) Són el mateix, però *margin* es fa servir en vertical i *padding* en horitzontal.
+- B) *Margin* és dins del contingut i *padding*, fora de l'element.
+- C) *Padding* només funciona en botons i *margin* en qualsevol vista.
+- D) *Padding* és dins del contingut i *margin*, fora de l'element.
+
+<details>
+<summary>Resposta</summary>
+
+**D.** El *padding* separa la vora de la vista del seu contingut. El *margin* separa la vista de les veïnes o del pare. Si la vista té fons de color, el *padding* queda pintat i el *margin* no.
+
+Font: [Layouts amb XML › Atributs comuns](#/android/layouts-xml?h=atributs-comuns) · [Android Developers: Layouts](https://developer.android.com/develop/ui/views/layout/declaring-layout)
+
+Fonts públiques:
+
+- [Android Developers: Mida, padding i marges](https://developer.android.com/develop/ui/views/layout/declaring-layout#SizePaddingMargins)
+- [Android Developers: ViewGroup.MarginLayoutParams layout_margin](https://developer.android.com/reference/android/view/ViewGroup.MarginLayoutParams#attr_android:layout_margin)
+
+</details>
+
+**105. On es defineixen els textos literals que fa servir l'aplicació?** ★★ · Full de pràctica
+
+- A) `values/colors.xml`
+- B) `values/strings.xml`
+- C) `layout/activity_main.xml`
+- D) `AndroidManifest.xml`
+
+<details>
+<summary>Resposta</summary>
+
+**B.** Els textos van a `res/values/strings.xml` i es fan servir amb `@string/nom` des de l'XML o `getString(R.string.nom)` des del codi. Així es poden traduir i canviar en un sol lloc.
+
+Font: [Recursos › Textos: strings.xml](#/android/recursos?h=textos-strings-xml) · [Android Developers: String resources](https://developer.android.com/guide/topics/resources/string-resource)
+
+Fonts públiques:
+
+- [Android Developers: Recurs de text (String)](https://developer.android.com/guide/topics/resources/string-resource#String)
+- [Android Developers: Localitzar l'app](https://developer.android.com/guide/topics/resources/localization#move-strings-xml)
+
+</details>
+
+**106. Què és Gradle en el context d'Android?** ★★ · Full de pràctica
+
+- A) El llenguatge de programació de les apps Android.
+- B) L'emulador que fa córrer l'app a l'ordinador.
+- C) Una eina de construcció i automatització de projectes.
+- D) La base de dades interna del mòbil.
+
+<details>
+<summary>Resposta</summary>
+
+**C.** Gradle compila el codi, baixa les dependències i empaqueta l'app (APK o AAB). La seva configuració és als fitxers `build.gradle.kts` (o `build.gradle` en projectes antics).
+
+Font: [Primera app › Configuració de Gradle](#/android/primera-app?h=configuracio-de-gradle) · [Android Developers: Configurar la compilació](https://developer.android.com/build)
+
+Fonts públiques:
+
+- [Android Developers: Visió general de la compilació amb Gradle](https://developer.android.com/build/gradle-build-overview)
+- [Android Developers: Configurar la compilació](https://developer.android.com/build)
+
+</details>
+
+**107. Com s'afegeix una dependència a una app Android amb Gradle?** ★★ · Full de pràctica
+
+- A) Copiant el codi de la biblioteca dins de `MainActivity.kt`.
+- B) Declarant-la a l'`AndroidManifest.xml`.
+- C) Especificant-la al fitxer `build.gradle` (o `build.gradle.kts`) del mòdul.
+- D) Afegint-la a `local.properties`.
+
+<details>
+<summary>Resposta</summary>
+
+**C.** Es declara al bloc `dependencies` de `app/build.gradle.kts`, per exemple `implementation(libs.material)` o `implementation("com.google.android.material:material:1.14.0")`, i després es sincronitza el projecte.
+
+Font: [Primera app › Configuració de Gradle](#/android/primera-app?h=configuracio-de-gradle) · [Android Developers: Dependències](https://developer.android.com/build/dependencies)
+
+Fonts públiques:
+
+- [Android Developers: Afegir una dependència](https://developer.android.com/build/dependencies#add-dependency)
+- [Android Developers: Dependències externes a Gradle](https://developer.android.com/build/gradle-build-overview#external-dependencies)
+
+</details>
+
+**108. Obres una Activity per primera vegada. En quin ordre es criden els mètodes del seu cicle de vida?** ★★ · Nova
+
+- A) `onStart` → `onCreate` → `onResume`
+- B) `onResume` → `onStart` → `onCreate`
+- C) `onCreate` → `onResume` → `onStart`
+- D) `onCreate` → `onStart` → `onResume`
+
+<details>
+<summary>Resposta</summary>
+
+**D.** `onCreate` prepara la pantalla i carrega el layout, `onStart` la fa visible i `onResume` la deixa a punt perquè l'usuari hi interactuï. En sortir es fa el camí contrari: `onPause`, `onStop` i, si es tanca, `onDestroy`.
+
+Font: [Cicle de vida › Com funciona](#/android/cicle-de-vida?h=com-funciona) · [Android Developers: Cicle de vida de l'Activity](https://developer.android.com/guide/components/activities/activity-lifecycle)
+
+Fonts públiques:
+
+- [Android Developers: Callbacks del cicle de vida](https://developer.android.com/guide/components/activities/activity-lifecycle#lifecycle-callbacks)
+- [Android Developers: Activity.onResume](https://developer.android.com/reference/android/app/Activity#onResume())
+
+</details>
+
+**109. Amb view binding activat, quina classe es genera per al layout `activity_detall.xml`?** ★★ · Nova
+
+- A) `ActivityDetallBinding`
+- B) `DetallActivityBinding`
+- C) `activity_detallBinding`
+- D) `ActivityDetall`
+
+<details>
+<summary>Resposta</summary>
+
+**A.** El nom surt del **fitxer**, no de l'Activity: cada paraula amb majúscula, sense `_`, i `Binding` al final. Després s'hi accedeix amb `ActivityDetallBinding.inflate(layoutInflater)` i `setContentView(binding.root)`.
+
+Font: [View binding › Com funciona](#/android/view-binding?h=com-funciona) · [Android Developers: View binding](https://developer.android.com/topic/libraries/view-binding)
+
+Fonts públiques:
+
+- [Android Developers: Ús del view binding](https://developer.android.com/topic/libraries/view-binding#usage)
+- [Android Developers: Activar el view binding](https://developer.android.com/topic/libraries/view-binding#setup)
+
+</details>
+
+**110. `MainActivity` obre `DetallActivity` i li ha de passar el nom d'un producte. Com ho fas?** ★★ · Nova
+
+- A) Guardant el nom en una variable `var` de `MainActivity` i llegint-la des de `DetallActivity`.
+- B) Amb `intent.putExtra("producte", nom)` abans de `startActivity`, i `intent.getStringExtra("producte")` a la destinació.
+- C) Amb `setContentView(R.layout.activity_detall)` i el nom com a segon paràmetre.
+- D) Escrivint el nom a `strings.xml` des del codi.
+
+<details>
+<summary>Resposta</summary>
+
+**B.** Els **extras** són dades amb una clau que viatgen dins de l'`Intent`. La pantalla de destinació les llegeix amb la mateixa clau. Convé guardar la clau en una constant per no equivocar-se.
+
+Font: [Navegació › Intent explícit](#/android/navegacio?h=intent-explicit) · [Android Developers: Intents i filtres](https://developer.android.com/guide/components/intents-filters)
+
+Fonts públiques:
+
+- [Android Developers: Intent.putExtra](https://developer.android.com/reference/android/content/Intent#putExtra(java.lang.String,%20java.lang.String))
+- [Android Developers: Intent.getStringExtra](https://developer.android.com/reference/android/content/Intent#getStringExtra(java.lang.String))
+
+</details>
+
+**111. Quin tipus d'Intent fas servir per obrir una pàgina web al navegador del mòbil?** ★ · Nova
+
+- A) Un intent explícit: `Intent(this, NavegadorActivity::class.java)`
+- B) Un `Toast` amb l'adreça.
+- C) Un intent implícit: `Intent(Intent.ACTION_VIEW, Uri.parse(adreca))`
+- D) Un Fragment amb `addToBackStack()`.
+
+<details>
+<summary>Resposta</summary>
+
+**C.** Un intent **implícit** diu **què** vols fer (veure una adreça) i el sistema busca l'app que ho pot fer. L'explícit només serveix per obrir classes de la teva app. Convé capturar `ActivityNotFoundException` per si no hi ha cap app que ho pugui obrir.
+
+Font: [Navegació › Intent implícit](#/android/navegacio?h=intent-implicit) · [Android Developers: Intents i filtres](https://developer.android.com/guide/components/intents-filters)
+
+Fonts públiques:
+
+- [Android Developers: Tipus d'intents](https://developer.android.com/guide/components/intents-filters#Types)
+- [Android Developers: Intent.ACTION_VIEW](https://developer.android.com/reference/android/content/Intent#ACTION_VIEW)
+
+</details>
+
+**112. Quants fills directes pot tenir un `ScrollView`?** ★ · Nova
+
+- A) Un de sol: normalment un `LinearLayout` amb la resta d'elements a dins.
+- B) Tants com calgui.
+- C) Exactament dos: la capçalera i el contingut.
+- D) Cap: el contingut es passa des del codi.
+
+<details>
+<summary>Resposta</summary>
+
+**A.** El `ScrollView` només admet **un fill directe**. S'hi posa un contenidor (sovint un `LinearLayout` vertical amb alçada `wrap_content`) i els elements van dins d'aquest contenidor.
+
+Font: [Layouts amb XML › ScrollView](#/android/layouts-xml?h=scrollview) · [Android Developers: ScrollView](https://developer.android.com/reference/android/widget/ScrollView)
+
+Fonts públiques:
+
+- [Android Developers: ScrollView (referència)](https://developer.android.com/reference/android/widget/ScrollView)
+- [Android Developers: Layouts habituals](https://developer.android.com/develop/ui/views/layout/declaring-layout#CommonLayouts)
+
+</details>
+
+**113. Fas servir un `ListAdapter`. Com li dones una llista nova perquè actualitzi només les files que han canviat?** ★ · Nova
+
+- A) Canviant la llista i cridant `notifyDataSetChanged()`.
+- B) Creant un adaptador nou cada vegada.
+- C) Cridant `getItemCount()` amb la llista nova.
+- D) Amb `submitList(llistaNova)`: el `DiffUtil.ItemCallback` compara les dues llistes.
+
+<details>
+<summary>Resposta</summary>
+
+**D.** `submitList` passa la llista nova i `DiffUtil` calcula les diferències amb `areItemsTheSame` (mateix element, per l'`id`) i `areContentsTheSame` (es veu igual). Només es redibuixen les files que canvien, i amb animació.
+
+Font: [RecyclerView › Quan la llista canvia: ListAdapter](#/android/recyclerview?h=quan-la-llista-canvia-listadapter) · [Android Developers: ListAdapter](https://developer.android.com/reference/androidx/recyclerview/widget/ListAdapter)
+
+Fonts públiques:
+
+- [Android Developers: ListAdapter.submitList](https://developer.android.com/reference/androidx/recyclerview/widget/ListAdapter#submitList(java.util.List%3CT%3E))
+- [Android Developers: DiffUtil.ItemCallback](https://developer.android.com/reference/androidx/recyclerview/widget/DiffUtil.ItemCallback)
+
+</details>
+
+</details>

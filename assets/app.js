@@ -495,7 +495,7 @@
       let inCode = false;
       for (const line of md.split("\n")) {
         if (line.startsWith("```")) { inCode = !inCode; continue; }
-        const m = !inCode && line.match(/^(#{2,3})\s+(.*)$/);
+        const m = !inCode && (line.match(/^(#{2,3})\s+(.*)$/) || line.match(/^<summary><(h[23])>(.*?)<\/h[23]><\/summary>$/));
         if (m) {
           entries.push(entry);
           const heading = plain(m[2]).trim();
