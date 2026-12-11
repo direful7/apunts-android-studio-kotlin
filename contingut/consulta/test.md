@@ -6,7 +6,7 @@ Preguntes d'opció múltiple per practicar la part teòrica, amb la resposta i u
 
 - Llegeix la pregunta i toca una opció: la web et diu si és correcta, marca la bona en verd i obre l'explicació.
 - Si vols veure la solució sense respondre, obre **Resposta**.
-- A baix de tot hi ha la secció **Extra**, plegada: toca la fletxa del costat del nom per obrir-la. Té les 25 preguntes extra del full de pràctica i, a part, 6 preguntes generades per Claude. Totes compten al recompte.
+- A baix de tot hi ha la secció **Extra**, plegada: toca la fletxa del costat del nom per obrir-la. Té 31 preguntes extra (89 a 119). Totes compten al recompte.
 - A baix de tot tens el recompte d'encerts i el botó **Torna a començar**.
 - Només hi ha **una** resposta correcta a cada pregunta.
 - Cada bloc acaba amb l'enllaç al tema dels apunts on s'explica.
@@ -18,7 +18,7 @@ Preguntes d'opció múltiple per practicar la part teòrica, amb la resposta i u
 | Marca | Què vol dir |
 | --- | --- |
 | ★★★ | **Molt probable.** Ha sortit al Kahoot de pràctica i, a més, es treballa a les activitats o a la prova pràctica |
-| ★★ | **Probable.** Ha sortit al Kahoot, a les activitats o al full de pràctica, o és la mateixa idea preguntada d'una altra manera |
+| ★★ | **Probable.** Ha sortit al Kahoot o a les activitats, o és la mateixa idea preguntada d'una altra manera |
 | ★ | **Possible.** És del temari, però no ha sortit a cap material de pràctica |
 
 | Origen | Què vol dir |
@@ -26,8 +26,6 @@ Preguntes d'opció múltiple per practicar la part teòrica, amb la resposta i u
 | Kahoot | La mateixa idea que una pregunta del Kahoot, redactada de nou |
 | Kahoot, variant | Una pregunta del Kahoot canviada: un altre exemple o una altra manera de preguntar-ho |
 | Nova | No surt al Kahoot. Ve de les activitats, de la prova pràctica o dels apunts |
-| Full de pràctica | Una pregunta del full de preguntes i respostes de pràctica (secció **Extra**) |
-| Generada per Claude | No surt al full ni al Kahoot: l'ha escrita Claude a partir dels apunts. Van a part, al final de la secció **Extra** |
 
 ## Com s'ha calculat la freqüència
 
@@ -1955,11 +1953,7 @@ Tema relacionat: [Arquitectura](#/android/arquitectura)
 <details class="extra">
 <summary><h2>Extra</h2></summary>
 
-Aquí hi ha **25 preguntes extra** del full de pràctica (89 a 113) i, a sota, **6 preguntes generades per Claude** (114 a 119), separades i marcades a part.
-
-Les 89 a 113 són les preguntes 1 a 25 del full de pràctica (origen **Full de pràctica**). Les 89 a 95 surten del full imprès, amb les opcions originals; a la 95 només es llegien les dues primeres opcions, i les altres dues s'han completat. De la 96 a la 113 el full només donava la resposta correcta, de manera que les altres opcions s'han afegit per poder-les respondre aquí.
-
-**89. Com es declara correctament una variable que pot ser `null` a Kotlin?** ★★ · Full de pràctica
+**89. Com es declara correctament una variable que pot ser `null` a Kotlin?** ★★ · fl
 
 - A) `var name: String?`
 - B) `val name: String`
@@ -1980,7 +1974,7 @@ Fonts públiques:
 
 </details>
 
-**90. Quina paraula clau s'utilitza per definir un objecte únic a tota l'aplicació?** ★★ · Full de pràctica
+**90. Quina paraula clau s'utilitza per definir un objecte únic a tota l'aplicació?** ★★ · fl
 
 - A) `single`
 - B) `object`
@@ -2001,7 +1995,7 @@ Fonts públiques:
 
 </details>
 
-**91. Quina és la sintaxi correcta per capturar un clic a un menú dins una activitat?** ★★ · Full de pràctica
+**91. Quina és la sintaxi correcta per capturar un clic a un menú dins una activitat?** ★★ · fl
 
 - A) `onMenuItemClick()`
 - B) `onCreateOptionsMenu()`
@@ -2022,7 +2016,7 @@ Fonts públiques:
 
 </details>
 
-**92. Quina estructura controla l'execució basada en múltiples condicions a Kotlin?** ★★ · Full de pràctica
+**92. Quina estructura controla l'execució basada en múltiples condicions a Kotlin?** ★★ · fl
 
 - A) `if-else`
 - B) `when`
@@ -2043,7 +2037,7 @@ Fonts públiques:
 
 </details>
 
-**93. Per què s'utilitzen `data class` quan volem modelar un ítem?** ★★ · Full de pràctica
+**93. Per què s'utilitzen `data class` quan volem modelar un ítem?** ★★ · fl
 
 - A) Perquè provenen de dades d'una BBDD.
 - B) No hi ha cap diferència amb una classe normal.
@@ -2064,7 +2058,7 @@ Fonts públiques:
 
 </details>
 
-**94. Quin és l'ús principal de la funció `findViewById` a Android?** ★★ · Full de pràctica
+**94. Quin és l'ús principal de la funció `findViewById` a Android?** ★★ · fl
 
 - A) Crear una nova activitat.
 - B) Referenciar un element de la interfície gràfica d'usuari (UI) per codi.
@@ -2085,7 +2079,7 @@ Fonts públiques:
 
 </details>
 
-**95. Què és un "atribut" en el context de la creació d'interfícies d'usuari (UI) a Android?** ★★ · Full de pràctica
+**95. Què és un "atribut" en el context de la creació d'interfícies d'usuari (UI) a Android?** ★★ · fl
 
 - A) Una etiqueta utilitzada per a l'estil d'un element gràfic.
 - B) Un tipus de base de dades per a emmagatzemar la informació de la interfície.
@@ -2106,7 +2100,7 @@ Fonts públiques:
 
 </details>
 
-**96. Què representa un *layout* en Android?** ★★ · Full de pràctica
+**96. Què representa un *layout* en Android?** ★★ · fl
 
 - A) Un fitxer que defineix l'aparença d'una activitat o d'una vista.
 - B) La classe que guarda les dades d'una pantalla quan es gira el mòbil.
@@ -2127,7 +2121,7 @@ Fonts públiques:
 
 </details>
 
-**97. Quin atribut ajusta l'espai entre el contingut d'una vista i la seva vora interna?** ★★ · Full de pràctica
+**97. Quin atribut ajusta l'espai entre el contingut d'una vista i la seva vora interna?** ★★ · fl
 
 - A) `layout_margin`
 - B) `layout_gravity`
@@ -2148,7 +2142,7 @@ Fonts públiques:
 
 </details>
 
-**98. En un `LinearLayout`, què controla l'atribut `orientation`?** ★★ · Full de pràctica
+**98. En un `LinearLayout`, què controla l'atribut `orientation`?** ★★ · fl
 
 - A) Si la pantalla es pot girar o no.
 - B) La direcció en què es distribueixen els elements.
@@ -2169,7 +2163,7 @@ Fonts públiques:
 
 </details>
 
-**99. Quin atribut d'un `ConstraintLayout` vincula un element amb la part superior del contenidor?** ★★ · Full de pràctica
+**99. Quin atribut d'un `ConstraintLayout` vincula un element amb la part superior del contenidor?** ★★ · fl
 
 - A) `layout_alignParentTop`
 - B) `layout_gravity="top"`
@@ -2190,7 +2184,7 @@ Fonts públiques:
 
 </details>
 
-**100. En un `LinearLayout` horitzontal, com fas que un element ocupi tot l'espai disponible restant?** ★★ · Full de pràctica
+**100. En un `LinearLayout` horitzontal, com fas que un element ocupi tot l'espai disponible restant?** ★★ · fl
 
 - A) Configurant l'atribut `layout_width` amb el valor `0dp` (i donant-li `layout_weight`).
 - B) Configurant l'atribut `layout_width` amb el valor `wrap_content`.
@@ -2211,7 +2205,7 @@ Fonts públiques:
 
 </details>
 
-**101. Quin atribut estableix l'alineació d'un element dins d'un `LinearLayout`?** ★★ · Full de pràctica
+**101. Quin atribut estableix l'alineació d'un element dins d'un `LinearLayout`?** ★★ · fl
 
 - A) `gravity`
 - B) `orientation`
@@ -2232,7 +2226,7 @@ Fonts públiques:
 
 </details>
 
-**102. Què fa l'atribut `layout_weight` en un `LinearLayout`?** ★★ · Full de pràctica
+**102. Què fa l'atribut `layout_weight` en un `LinearLayout`?** ★★ · fl
 
 - A) Defineix el gruix de la vora de l'element.
 - B) Estableix la mida relativa d'un element en relació amb el seu contenidor.
@@ -2253,7 +2247,7 @@ Fonts públiques:
 
 </details>
 
-**103. Quina classe s'utilitza per crear una barra de menú inferior?** ★★ · Full de pràctica
+**103. Quina classe s'utilitza per crear una barra de menú inferior?** ★★ · fl
 
 - A) `MaterialToolbar`
 - B) `BottomNavigationView`
@@ -2274,7 +2268,7 @@ Fonts públiques:
 
 </details>
 
-**104. En quin component es recomana carregar un Fragment?** ★★ · Full de pràctica
+**104. En quin component es recomana carregar un Fragment?** ★★ · fl
 
 - A) `FragmentContainerView`
 - B) `ScrollView`
@@ -2295,7 +2289,7 @@ Fonts públiques:
 
 </details>
 
-**105. Quin mètode afegeix un Fragment a l'historial de navegació (la pila d'enrere)?** ★★ · Full de pràctica
+**105. Quin mètode afegeix un Fragment a l'historial de navegació (la pila d'enrere)?** ★★ · fl
 
 - A) `commit()`
 - B) `replace()`
@@ -2316,7 +2310,7 @@ Fonts públiques:
 
 </details>
 
-**106. Quina classe gestiona la llista de dades dins d'un `RecyclerView`?** ★★ · Full de pràctica
+**106. Quina classe gestiona la llista de dades dins d'un `RecyclerView`?** ★★ · fl
 
 - A) L'adaptador (`RecyclerAdapter`, una classe que hereta de `RecyclerView.Adapter`).
 - B) El `LayoutManager`.
@@ -2337,7 +2331,7 @@ Fonts públiques:
 
 </details>
 
-**107. Quina és la funció principal del `ViewHolder` en un `RecyclerView`?** ★★ · Full de pràctica
+**107. Quina és la funció principal del `ViewHolder` en un `RecyclerView`?** ★★ · fl
 
 - A) Decidir si la llista es mostra en vertical o en graella.
 - B) Descarregar les dades d'internet.
@@ -2358,7 +2352,7 @@ Fonts públiques:
 
 </details>
 
-**108. Com se sap quin layout s'utilitza com a plantilla de cada fila d'un `RecyclerView`?** ★★ · Full de pràctica
+**108. Com se sap quin layout s'utilitza com a plantilla de cada fila d'un `RecyclerView`?** ★★ · fl
 
 - A) Mirant l'atribut `android:layout` del `RecyclerView` a l'XML.
 - B) Examinant el codi de la classe Adapter, a la funció `onCreateViewHolder()`.
@@ -2379,7 +2373,7 @@ Fonts públiques:
 
 </details>
 
-**109. Què representa un *drawable* a Android?** ★★ · Full de pràctica
+**109. Què representa un *drawable* a Android?** ★★ · fl
 
 - A) Recursos d'imatge o gràfics.
 - B) Una vista que es pot dibuixar amb el dit.
@@ -2400,7 +2394,7 @@ Fonts públiques:
 
 </details>
 
-**110. Quina és la diferència entre *margin* i *padding*?** ★★ · Full de pràctica
+**110. Quina és la diferència entre *margin* i *padding*?** ★★ · fl
 
 - A) Són el mateix, però *margin* es fa servir en vertical i *padding* en horitzontal.
 - B) *Margin* és dins del contingut i *padding*, fora de l'element.
@@ -2421,7 +2415,7 @@ Fonts públiques:
 
 </details>
 
-**111. On es defineixen els textos literals que fa servir l'aplicació?** ★★ · Full de pràctica
+**111. On es defineixen els textos literals que fa servir l'aplicació?** ★★ · fl
 
 - A) `values/colors.xml`
 - B) `values/strings.xml`
@@ -2442,7 +2436,7 @@ Fonts públiques:
 
 </details>
 
-**112. Què és Gradle en el context d'Android?** ★★ · Full de pràctica
+**112. Què és Gradle en el context d'Android?** ★★ · fl
 
 - A) El llenguatge de programació de les apps Android.
 - B) L'emulador que fa córrer l'app a l'ordinador.
@@ -2463,7 +2457,7 @@ Fonts públiques:
 
 </details>
 
-**113. Com s'afegeix una dependència a una app Android amb Gradle?** ★★ · Full de pràctica
+**113. Com s'afegeix una dependència a una app Android amb Gradle?** ★★ · fl
 
 - A) Copiant el codi de la biblioteca dins de `MainActivity.kt`.
 - B) Declarant-la a l'`AndroidManifest.xml`.
@@ -2484,11 +2478,7 @@ Fonts públiques:
 
 </details>
 
-### Preguntes generades per Claude (no del full)
-
-<p class="generades-nota">Aquestes 6 preguntes no surten al full de pràctica. Les ha escrites Claude a partir dels apunts per cobrir temes que encara no sortien al test. Compten al recompte, però no formen part de les 25 extra del full.</p>
-
-**114. Obres una Activity per primera vegada. En quin ordre es criden els mètodes del seu cicle de vida?** ★★ · <span class="tag tag-ia">Generada per Claude</span>
+**114. Obres una Activity per primera vegada. En quin ordre es criden els mètodes del seu cicle de vida?** ★★ · cld
 
 - A) `onStart` → `onCreate` → `onResume`
 - B) `onResume` → `onStart` → `onCreate`
@@ -2509,7 +2499,7 @@ Fonts públiques:
 
 </details>
 
-**115. Amb view binding activat, quina classe es genera per al layout `activity_detall.xml`?** ★★ · <span class="tag tag-ia">Generada per Claude</span>
+**115. Amb view binding activat, quina classe es genera per al layout `activity_detall.xml`?** ★★ · cld
 
 - A) `ActivityDetallBinding`
 - B) `DetallActivityBinding`
@@ -2530,7 +2520,7 @@ Fonts públiques:
 
 </details>
 
-**116. `MainActivity` obre `DetallActivity` i li ha de passar el nom d'un producte. Com ho fas?** ★★ · <span class="tag tag-ia">Generada per Claude</span>
+**116. `MainActivity` obre `DetallActivity` i li ha de passar el nom d'un producte. Com ho fas?** ★★ · cld
 
 - A) Guardant el nom en una variable `var` de `MainActivity` i llegint-la des de `DetallActivity`.
 - B) Amb `intent.putExtra("producte", nom)` abans de `startActivity`, i `intent.getStringExtra("producte")` a la destinació.
@@ -2551,7 +2541,7 @@ Fonts públiques:
 
 </details>
 
-**117. Quin tipus d'Intent fas servir per obrir una pàgina web al navegador del mòbil?** ★ · <span class="tag tag-ia">Generada per Claude</span>
+**117. Quin tipus d'Intent fas servir per obrir una pàgina web al navegador del mòbil?** ★ · cld
 
 - A) Un intent explícit: `Intent(this, NavegadorActivity::class.java)`
 - B) Un `Toast` amb l'adreça.
@@ -2572,7 +2562,7 @@ Fonts públiques:
 
 </details>
 
-**118. Quants fills directes pot tenir un `ScrollView`?** ★ · <span class="tag tag-ia">Generada per Claude</span>
+**118. Quants fills directes pot tenir un `ScrollView`?** ★ · cld
 
 - A) Un de sol: normalment un `LinearLayout` amb la resta d'elements a dins.
 - B) Tants com calgui.
@@ -2593,7 +2583,7 @@ Fonts públiques:
 
 </details>
 
-**119. Fas servir un `ListAdapter`. Com li dones una llista nova perquè actualitzi només les files que han canviat?** ★ · <span class="tag tag-ia">Generada per Claude</span>
+**119. Fas servir un `ListAdapter`. Com li dones una llista nova perquè actualitzi només les files que han canviat?** ★ · cld
 
 - A) Canviant la llista i cridant `notifyDataSetChanged()`.
 - B) Creant un adaptador nou cada vegada.
