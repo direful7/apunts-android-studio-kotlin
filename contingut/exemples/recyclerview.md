@@ -2,7 +2,7 @@
 
 Exercicis resolts amb Kotlin per mostrar una llista, pintar cada fila segons les dades i reaccionar quan se'n toca una.
 
-> Exemples adaptats d'un recull públic d'exercicis de pràctica (l'enllaç és al final de la pàgina). Els enunciats estan redactats de nou, el codi s'ha revisat i els textos són en català. Encara no s'han provat a Android Studio.
+> Exemples adaptats d'un recull públic d'exercicis de pràctica (la font és al final de la pàgina). Els enunciats estan redactats de nou, el codi s'ha revisat i els textos són en català. Encara no s'han provat a Android Studio.
 
 ## Com fer-los servir
 
@@ -417,7 +417,7 @@ Tema relacionat: [Funcions](#/kotlin/funcions)
 
 ## Fonts públiques
 
-- [Recull públic d'exercicis d'Android (origen dels exemples)](https://github.com/Llucfuez/EjerciciosAndroid)
+- Recull públic d'exercicis d'Android *EjerciciosAndroid* (origen dels exemples)
 - [Crear llistes dinàmiques amb RecyclerView](https://developer.android.com/develop/ui/views/layout/recyclerview)
 - [RecyclerView.Adapter](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.Adapter)
 - [Interfícies en Kotlin](https://kotlinlang.org/docs/interfaces.html#implementing-interfaces)

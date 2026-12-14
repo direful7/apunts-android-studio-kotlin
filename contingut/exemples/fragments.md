@@ -2,7 +2,7 @@
 
 Exercicis resolts amb Kotlin per mostrar Fragments, canviar-los, tornar enrere i passar-los dades.
 
-> Exemples adaptats d'un recull públic d'exercicis de pràctica (l'enllaç és al final de la pàgina). Els enunciats estan redactats de nou, el codi s'ha revisat i els textos són en català. Encara no s'han provat a Android Studio.
+> Exemples adaptats d'un recull públic d'exercicis de pràctica (la font és al final de la pàgina). Els enunciats estan redactats de nou, el codi s'ha revisat i els textos són en català. Encara no s'han provat a Android Studio.
 
 ## Com fer-los servir
 
@@ -459,7 +459,7 @@ Tema relacionat: [Fragments](#/android/fragments)
 
 ## Fonts públiques
 
-- [Recull públic d'exercicis d'Android (origen dels exemples)](https://github.com/Llucfuez/EjerciciosAndroid)
+- Recull públic d'exercicis d'Android *EjerciciosAndroid* (origen dels exemples)
 - [Crear un Fragment](https://developer.android.com/guide/fragments/create)
 - [FragmentManager](https://developer.android.com/guide/fragments/fragmentmanager)
 - [Cicle de vida d'un Fragment](https://developer.android.com/guide/fragments/lifecycle)

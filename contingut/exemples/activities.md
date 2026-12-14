@@ -2,7 +2,7 @@
 
 Exercicis resolts amb Kotlin per llegir el que escriu l'usuari, reaccionar a botons i passar d'una pantalla a una altra.
 
-> Exemples adaptats d'un recull públic d'exercicis de pràctica (l'enllaç és al final de la pàgina). Els enunciats estan redactats de nou, el codi s'ha revisat i els textos són en català. Encara no s'han provat a Android Studio.
+> Exemples adaptats d'un recull públic d'exercicis de pràctica (la font és al final de la pàgina). Els enunciats estan redactats de nou, el codi s'ha revisat i els textos són en català. Encara no s'han provat a Android Studio.
 
 ## Com fer-los servir
 
@@ -773,7 +773,7 @@ Tema relacionat: [Components](#/android/components)
 
 ## Fonts públiques
 
-- [Recull públic d'exercicis d'Android (origen dels exemples)](https://github.com/Llucfuez/EjerciciosAndroid)
+- Recull públic d'exercicis d'Android *EjerciciosAndroid* (origen dels exemples)
 - [Intents i filtres d'intents](https://developer.android.com/guide/components/intents-filters)
 - [Menús](https://developer.android.com/develop/ui/views/components/menus)
 - [Diàlegs](https://developer.android.com/develop/ui/views/components/dialogs)
