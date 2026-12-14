@@ -39,6 +39,13 @@ window.SITE = {
       ]
     },
     {
+      id: "exemples",
+      title: "Exemples d'exercicis",
+      pages: [
+        { id: "exemples/activities", title: "Activities i esdeveniments", desc: "14 exercicis resolts: formularis, Intents, menús i diàlegs", untested: true }
+      ]
+    },
+    {
       id: "consulta",
       title: "Consulta",
       pages: [

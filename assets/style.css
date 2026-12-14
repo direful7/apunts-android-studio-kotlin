@@ -17,6 +17,7 @@
   --kotlin: #6a3fc8;
   --android: #0b7562;
   --consulta: #9a5a00;
+  --exemples: #b02a5b;
   --blueprint: #1d46b8;
   --c-key: #7a2fc2;
   --c-str: #0b6b3a;
@@ -34,7 +35,7 @@
   :root:not([data-theme="light"]) {
     color-scheme: dark;
     --bg: #121826; --soft: #1a2234; --ink: #e8ecf6; --muted: #a7b1c8; --line: #2b354d;
-    --blue: #92adff; --blue-soft: #222f55; --kotlin: #c0a6ff; --android: #62d3ba; --consulta: #e9b565;
+    --blue: #92adff; --blue-soft: #222f55; --kotlin: #c0a6ff; --android: #62d3ba; --consulta: #e9b565; --exemples: #ff8fb4;
     --blueprint: #1b3a8f;
     --c-key: #d0a8ff; --c-str: #8bdc9f; --c-com: #8d98b3; --c-num: #ffb77a; --c-type: #93b4ff; --c-fn: #f4c08c;
     --ok: #6fd796; --ok-soft: #173627; --bad: #ff8a8a; --bad-soft: #3d1d24;
@@ -43,7 +44,7 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #121826; --soft: #1a2234; --ink: #e8ecf6; --muted: #a7b1c8; --line: #2b354d;
-  --blue: #92adff; --blue-soft: #222f55; --kotlin: #c0a6ff; --android: #62d3ba; --consulta: #e9b565;
+  --blue: #92adff; --blue-soft: #222f55; --kotlin: #c0a6ff; --android: #62d3ba; --consulta: #e9b565; --exemples: #ff8fb4;
   --blueprint: #1b3a8f;
   --c-key: #d0a8ff; --c-str: #8bdc9f; --c-com: #8d98b3; --c-num: #ffb77a; --c-type: #93b4ff; --c-fn: #f4c08c;
   --ok: #6fd796; --ok-soft: #173627; --bad: #ff8a8a; --bad-soft: #3d1d24;
@@ -97,6 +98,7 @@ kbd { font: .8rem var(--mono); border: 1px solid var(--line); border-radius: .3r
 [data-section="kotlin"] { --tone: var(--kotlin); }
 [data-section="android"] { --tone: var(--android); }
 [data-section="consulta"] { --tone: var(--consulta); }
+[data-section="exemples"] { --tone: var(--exemples); }
 
 main { padding: 2rem clamp(1rem, 4vw, 3.5rem) 4rem; min-width: 0; }
 .doc { max-width: 46rem; }
