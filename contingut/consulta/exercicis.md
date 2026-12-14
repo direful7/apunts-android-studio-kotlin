@@ -4,6 +4,8 @@ Prova de resoldre'ls abans d'obrir la solució.
 
 Per preparar l'examen tens també les [preguntes tipus test](#/consulta/test) i un [simulacre de la prova pràctica](#/consulta/practica).
 
+Si vols més exercicis d'Android resolts i ordenats per tema, mira la secció d'exemples: [Activities](#/exemples/activities), [Fragments](#/exemples/fragments) i [RecyclerView](#/exemples/recyclerview).
+
 ## Comptar aprovats
 
 A partir d'una llista de notes, mostra quantes són un 5 o més.

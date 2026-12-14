@@ -39,6 +39,15 @@ window.SITE = {
       ]
     },
     {
+      id: "exemples",
+      title: "Exemples d'exercicis",
+      pages: [
+        { id: "exemples/activities", title: "Activities i esdeveniments", desc: "14 exercicis resolts: formularis, Intents, menús i diàlegs", untested: true },
+        { id: "exemples/fragments", title: "Fragments", desc: "7 exercicis resolts: canviar, tornar enrere i passar dades", untested: true },
+        { id: "exemples/recyclerview", title: "RecyclerView", desc: "5 exercicis resolts: llistes, colors per fila i clics", untested: true }
+      ]
+    },
+    {
       id: "consulta",
       title: "Consulta",
       pages: [
