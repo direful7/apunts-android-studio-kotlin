@@ -878,7 +878,7 @@ Temes relacionats: [Arquitectura](#/android/arquitectura), [Menús](#/android/me
 - Cap avís de *Hardcoded string* ni d'accessibilitat a la inspecció de codi (**Code > Inspect Code**).
 - Un *commit* per pas, amb un missatge curt que digui quin pas és.
 
-Per practicar la teoria, tens les [preguntes tipus test](#/consulta/test).
+Per fer un altre simulacre, passa a la [segona prova pràctica](#/consulta/practica-2). Per practicar la teoria, tens les [preguntes tipus test](#/consulta/test).
 
 ## Fonts públiques
 

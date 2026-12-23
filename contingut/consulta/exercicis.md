@@ -2,7 +2,7 @@
 
 Prova de resoldre'ls abans d'obrir la solució.
 
-Per preparar l'examen tens també les [preguntes tipus test](#/consulta/test) i un [simulacre de la prova pràctica](#/consulta/practica).
+Per preparar l'examen tens també les [preguntes tipus test](#/consulta/test) i dos simulacres de la prova pràctica: el [primer](#/consulta/practica) i el [segon](#/consulta/practica-2).
 
 Si vols més exercicis d'Android resolts i ordenats per tema, mira la secció d'exemples: [Activities](#/exemples/activities), [Fragments](#/exemples/fragments) i [RecyclerView](#/exemples/recyclerview).
 

@@ -56,6 +56,7 @@ window.SITE = {
         { id: "consulta/test", title: "Preguntes tipus test", desc: "88 preguntes amb resposta i freqüència probable" },
         { id: "consulta/completa-codi", title: "Completa el codi", desc: "20 exercicis de Kotlin pur per omplir buits" },
         { id: "consulta/practica", title: "Prova pràctica", desc: "Què pot sortir i simulacre amb solucions", untested: true },
+        { id: "consulta/practica-2", title: "Prova pràctica 2", desc: "Segona prova: xips, navegació inferior i formulari", untested: true },
         { id: "consulta/recursos", title: "Recursos públics", desc: "Presentacions i documentació oficial" }
       ]
     }
